@@ -17,6 +17,8 @@
   document.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("[data-track]");
     if (el) track("contact_click", { channel: el.getAttribute("data-track") });
+    var cs = e.target.closest && e.target.closest("[data-case]");
+    if (cs) track("case_study_opened", { project: cs.getAttribute("data-case") });
   });
 
   /* ---------- graceful degradation if CDNs fail ---------- */
@@ -102,13 +104,14 @@
     var chars = splitChars(el);
     heroChars = heroChars.concat(Array.prototype.slice.call(chars));
   });
-  gsap.set(heroChars, { yPercent: 115 });
-  gsap.set("[data-hero-fade]", { opacity: 0, y: 24 });
+  if (heroChars.length) gsap.set(heroChars, { yPercent: 115 });
+  if (document.querySelector("[data-hero-fade]")) gsap.set("[data-hero-fade]", { opacity: 0, y: 24 });
 
   /* ============================================================
      PRELOADER → HERO INTRO
      ============================================================ */
   function heroIntro() {
+    if (!heroChars.length) return;
     var tl = gsap.timeline({ defaults: { ease: "expo.out" } });
     tl.to(heroChars, { yPercent: 0, duration: 1.3, stagger: 0.04 })
       .to("[data-hero-fade]", { opacity: 1, y: 0, duration: 1, stagger: 0.07 }, "-=0.9");
@@ -116,28 +119,49 @@
 
   var preloader = document.getElementById("preloader");
 
+  // arriving from another page of this site (e.g. the case study's "All projects") means the visitor
+  // has already seen the intro, so they don't wait for it a second time
+  var cameFromSite = false;
+  try { cameFromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
+
+  // an address like samin.cloud/#contact lands on that section once the page is ready
+  function goToHash() {
+    if (!location.hash || location.hash.length < 2) return;
+    var t = null;
+    try { t = document.querySelector(location.hash); } catch (err) {}
+    if (!t) return;
+    if (lenis) lenis.scrollTo(t, { immediate: true, force: true });
+    else t.scrollIntoView();
+  }
+
   function finishLoad() {
     document.body.removeAttribute("data-loading");
     if (lenis) lenis.start();
     ScrollTrigger.refresh();
+    goToHash();
     heroIntro();
   }
 
   if (reduceMotion) {
-    preloader.style.display = "none";
+    if (preloader) preloader.style.display = "none";
     document.body.removeAttribute("data-loading");
-    gsap.set(heroChars, { yPercent: 0 });
-    gsap.set("[data-hero-fade]", { opacity: 1, y: 0 });
+    if (heroChars.length) gsap.set(heroChars, { yPercent: 0 });
+    if (document.querySelector("[data-hero-fade]")) gsap.set("[data-hero-fade]", { opacity: 1, y: 0 });
     if (lenis) lenis.start();
+    goToHash();
+  } else if (!preloader || cameFromSite) {
+    if (preloader) preloader.style.display = "none";
+    finishLoad();
   } else {
-    // ~2s total: name rises (0.9s), the line fades in under it, a short hold so it can be read,
-    // then the curtain lifts. The hero starts animating while the curtain is still moving.
+    // 1.8s total, curtain fully gone at the end: name rises (0.8s), the line fades in under it,
+    // a short hold so it can be read, then the curtain lifts (0.7s). The hero starts animating
+    // while the curtain is still moving.
     gsap.timeline({ onComplete: function () { preloader.style.display = "none"; } })
-      .to(".preloader__name", { y: 0, yPercent: 0, duration: 0.9, ease: "expo.out", startAt: { yPercent: 110 } })
-      .to(".preloader__tag", { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.3)
-      .to(".preloader__inner", { opacity: 0, duration: 0.3, ease: "power1.out" }, 1.35)
-      .to(preloader, { yPercent: -100, duration: 0.65, ease: "expo.inOut" }, 1.35)
-      .add(finishLoad, 1.6);
+      .to(".preloader__name", { y: 0, yPercent: 0, duration: 0.8, ease: "expo.out", startAt: { yPercent: 110 } })
+      .to(".preloader__tag", { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.25)
+      .to(".preloader__inner", { opacity: 0, duration: 0.25, ease: "power1.out" }, 1.1)
+      .to(preloader, { yPercent: -100, duration: 0.7, ease: "expo.inOut" }, 1.1)
+      .add(finishLoad, 1.3);
   }
 
   /* ============================================================
@@ -145,21 +169,30 @@
      ============================================================ */
   var cursor = document.getElementById("cursor");
   var cursorLabel = document.getElementById("cursorLabel");
+  var cursorTip = document.getElementById("cursorTip");
 
-  if (!isTouch) {
+  if (!isTouch && cursor) {
     var cx = gsap.quickTo(cursor, "x", { duration: 0.35, ease: "power3.out" });
     var cy = gsap.quickTo(cursor, "y", { duration: 0.35, ease: "power3.out" });
 
     window.addEventListener("mousemove", function (e) {
       cx(e.clientX); cy(e.clientY);
       cursor.classList.remove("is-hidden");
+      // near the right edge the tooltip flips to the left, so it never runs off-screen
+      cursor.classList.toggle("tip-left", e.clientX > window.innerWidth - 260);
     });
     document.documentElement.addEventListener("mouseleave", function () {
       cursor.classList.add("is-hidden");
     });
 
     document.addEventListener("mouseover", function (e) {
-      var labelled = e.target.closest("[data-cursor]");
+      // data-tip = small pill with a name; data-cursor = big circle with a verb (VIEW, DRAG, NEXT).
+      // They never show together: a tip wins.
+      var tipEl = e.target.closest("[data-tip]");
+      cursor.classList.toggle("has-tip", !!tipEl);
+      if (tipEl) cursorTip.textContent = tipEl.getAttribute("data-tip");
+
+      var labelled = tipEl ? null : e.target.closest("[data-cursor]");
       if (labelled) {
         cursorLabel.textContent = labelled.getAttribute("data-cursor");
         cursor.classList.add("is-active");
@@ -258,9 +291,9 @@
   /* ============================================================
      MARQUEE
      ============================================================ */
-  if (!reduceMotion) {
-    var track = document.getElementById("marqueeTrack");
-    gsap.to(track, { xPercent: -50, duration: 22, ease: "none", repeat: -1 });
+  var marqueeTrack = document.getElementById("marqueeTrack");
+  if (!reduceMotion && marqueeTrack) {
+    gsap.to(marqueeTrack, { xPercent: -50, duration: 22, ease: "none", repeat: -1 });
   }
 
   /* ============================================================
@@ -343,6 +376,56 @@
   });
 
   /* ============================================================
+     PHOTO STACK — a tap/click sends the front photo to the back
+     ============================================================ */
+  var stackEl = document.getElementById("photoStack");
+  if (stackEl) {
+    var cards = Array.prototype.slice.call(stackEl.querySelectorAll(".photo-stack__card"));
+    var countEl = document.getElementById("photoCount");
+    // where each place in the deck sits: 0 = front, then two peeking behind, then one hidden at the back
+    var SLOTS = [
+      { x: 0,   xPercent: 0, y: 0,   rotation: 0,    scale: 1,     opacity: 1 },
+      { x: 20,  xPercent: 0, y: -10, rotation: 3.5,  scale: 0.965, opacity: 1 },
+      { x: -22, xPercent: 0, y: -18, rotation: -3.5, scale: 0.93,  opacity: 0.9 },
+      { x: 0,   xPercent: 0, y: -24, rotation: 0,    scale: 0.9,   opacity: 0 }
+    ];
+    var order = cards.map(function (c, i) { return i; });   // card numbers, front to back
+    var shuffling = false;
+
+    function two(n) { return (n < 10 ? "0" : "") + n; }
+    function place(animate, skip) {
+      order.forEach(function (ci, pos) {
+        if (ci === skip) return;
+        var slot = Object.assign({}, SLOTS[Math.min(pos, SLOTS.length - 1)]);
+        // on a phone the fan is tighter: the back cards must not stick out past the screen edge,
+        // or the browser widens the whole page and it wobbles sideways
+        if (window.innerWidth < 520) { slot.x *= 0.4; slot.rotation *= 0.7; }
+        gsap.to(cards[ci], Object.assign({ zIndex: cards.length - pos, duration: animate ? 0.7 : 0,
+          ease: "expo.out", overwrite: "auto" }, slot));
+      });
+      cards.forEach(function (c, i) { c.setAttribute("aria-hidden", String(i !== order[0])); });
+      if (countEl) countEl.textContent = two(order[0] + 1) + " / " + two(cards.length);
+    }
+    place(false);
+
+    stackEl.addEventListener("click", function () {
+      if (shuffling || cards.length < 2) return;
+      var front = order.shift();
+      order.push(front);
+      if (reduceMotion) { place(false); return; }
+      shuffling = true;
+      place(true, front);   // the others step forward at once...
+      gsap.to(cards[front], {   // ...while the old front flies off, then waits unseen at the back
+        xPercent: 55, rotation: 10, opacity: 0, zIndex: cards.length + 1, duration: 0.35, ease: "power2.in",
+        onComplete: function () {
+          gsap.set(cards[front], Object.assign({ zIndex: 0 }, SLOTS[SLOTS.length - 1]));
+          shuffling = false;
+        }
+      });
+    });
+  }
+
+  /* ============================================================
      MAGNETIC ELEMENTS
      ============================================================ */
   if (!isTouch && !reduceMotion) {
@@ -383,8 +466,7 @@
     var items = TOOLS.map(function (tool, i) {
       var div = document.createElement("div");
       div.className = "sphere-item";
-      div.setAttribute("data-cursor", tool[0].toUpperCase());
-      div.title = tool[0];
+      div.setAttribute("data-tip", tool[0]);   // the cursor pill on a computer; tap-to-name on a phone
 
       var img = document.createElement("img");
       img.alt = tool[0];
@@ -453,22 +535,45 @@
     setRadius();
     window.addEventListener("resize", setRadius);
 
+    var tapItem = null, downX = 0, downY = 0;
+    var hintEl = document.getElementById("sphereHint");
+    var hintTimer = null;
+    // phones have no hover, so tapping a tool shows its name in the line under the sphere for a moment
+    function showToolName(name) {
+      if (!hintEl || !name) return;
+      hintEl.textContent = name.toUpperCase();
+      hintEl.classList.add("is-name");
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(function () {
+        hintEl.textContent = "DRAG TO SPIN";
+        hintEl.classList.remove("is-name");
+      }, 1800);
+    }
+
     sphereEl.addEventListener("pointerdown", function (e) {
       dragging = true;
-      lastPX = e.clientX; lastPY = e.clientY;
-      sphereEl.setPointerCapture(e.pointerId);
+      lastPX = downX = e.clientX; lastPY = downY = e.clientY;
+      tapItem = e.target.closest(".sphere-item");
+      // a mouse keeps hold of the drag; a finger must not, so the browser stays free to take a
+      // vertical swipe as page scroll (touch-action: pan-y) instead of the sphere swallowing it
+      if (e.pointerType !== "touch") sphereEl.setPointerCapture(e.pointerId);
     });
     sphereEl.addEventListener("pointermove", function (e) {
       if (!dragging) return;
       velY = (e.clientX - lastPX) * 0.0045;
-      velX = -(e.clientY - lastPY) * 0.003;
+      velX = e.pointerType === "touch" ? 0 : -(e.clientY - lastPY) * 0.003;
       rotY += velY;
       rotX += velX;
       rotX = Math.max(-1.25, Math.min(1.25, rotX));
       lastPX = e.clientX; lastPY = e.clientY;
     });
     function endDrag() { dragging = false; }
-    sphereEl.addEventListener("pointerup", endDrag);
+    sphereEl.addEventListener("pointerup", function (e) {
+      if (e.pointerType === "touch" && tapItem && Math.hypot(e.clientX - downX, e.clientY - downY) < 8) {
+        showToolName(tapItem.getAttribute("data-tip"));
+      }
+      endDrag();
+    });
     sphereEl.addEventListener("pointercancel", endDrag);
 
     function renderSphere() {
@@ -629,7 +734,7 @@
     });
   }
 
-  if (!reduceMotion) {
+  if (!reduceMotion && document.getElementById("heroCanvas")) {
     var threeScript = document.createElement("script");
     threeScript.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js";
     threeScript.async = true;
@@ -640,7 +745,7 @@
   /* ============================================================
      HERO PARALLAX ON SCROLL
      ============================================================ */
-  if (!reduceMotion) {
+  if (!reduceMotion && document.querySelector(".hero__center")) {
     gsap.to(".hero__center", {
       yPercent: 18, opacity: 0.25, ease: "none",
       scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true }
@@ -656,15 +761,17 @@
   var emailText = document.getElementById("emailText");
   if (emailBtn && !isTouch) {
     var emailTimer;
-    emailBtn.title = "Copy email address";
+    emailBtn.setAttribute("data-tip", "Copy email address");
     emailBtn.addEventListener("click", function (e) {
       e.preventDefault();
       function done() {
         emailBtn.style.minWidth = emailBtn.offsetWidth + "px"; // keep the pill's width steady
-        emailText.textContent = "Copied to clipboard ✓";
+        emailText.textContent = "Copied to clipboard";
+        emailBtn.classList.add("is-copied");
         clearTimeout(emailTimer);
         emailTimer = setTimeout(function () {
           emailText.textContent = EMAIL;
+          emailBtn.classList.remove("is-copied");
           emailBtn.style.minWidth = "";
         }, 2200);
       }

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!--
+  CASE-STUDY PAGE TEMPLATE  (this file is the GymDesk OS case study)
+
+  TO MAKE A NEW CASE STUDY
+  1. Copy this folder (e.g. gymdesk/ -> suppleos/) and edit index.html.
+  2. Change the title, description, canonical + og:url, and the content below.
+  3. Sections marked  hidden  stay invisible until you fill in the [brackets] and delete the word "hidden":
+     Role / Timeline (facts at a glance), Problem, Before, What I built, Result, Screenshots.
+  4. Real screenshots: put them in assets/, fill in the "case-shots" block, and delete the illustration frame above it.
+  5. On the home page, add a  link-arrow  to the new page at the end of that project's body (see GymDesk there).
+  Only write what is true: numbers, quotes and names must come from the real project.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymDesk OS — Case study — Samin Shorif</title>
+  <meta name="description" content="How GymDesk OS puts a gym's members, billing, attendance and daily operations in one dashboard. In use at 4 gyms, managing 700+ members. A case study by Samin Shorif." />
+  <meta name="theme-color" content="#0d0e0c" />
+  <meta property="og:title" content="GymDesk OS — Case study — Samin Shorif" />
+  <meta property="og:description" content="An all-in-one gym management platform, in use at 4 gyms and managing 700+ members." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://samin.cloud/gymdesk/" />
+  <meta property="og:site_name" content="Samin Shorif" />
+  <!-- TODO: a GymDesk-specific preview image (1200x630) would make this link stand out when pasted into LinkedIn/WhatsApp -->
+  <meta property="og:image" content="https://samin.cloud/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GymDesk OS — Case study — Samin Shorif" />
+  <meta name="twitter:description" content="An all-in-one gym management platform, in use at 4 gyms and managing 700+ members." />
+  <meta name="twitter:image" content="https://samin.cloud/assets/og-image.jpg" />
+  <link rel="canonical" href="https://samin.cloud/gymdesk/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e0c'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='32' font-weight='700' fill='%23d6fb41' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/case.css" />
+
+  <script src="../js/analytics.js"></script>
+</head>
+<body class="page-case">
+
+  <!-- ===================== CUSTOM CURSOR ===================== -->
+  <div class="cursor is-hidden" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__label" id="cursorLabel"></div>
+    <div class="cursor__tip" id="cursorTip"></div>
+  </div>
+
+  <!-- ===================== NAV (same as the home page; links go back to its sections) ===================== -->
+  <header class="nav" id="nav">
+    <a href="../" class="nav__logo" aria-label="Samin Shorif — home">
+      <span class="nav__logo-mark">S</span>
+      <span class="nav__logo-text">SAMIN&nbsp;SHORIF<em>©2026</em></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="../#projects"><span>Projects</span></a>
+      <a href="../#lab"><span>Lab</span></a>
+      <a href="../#about"><span>About</span></a>
+      <a href="../#stack"><span>Stack</span></a>
+      <a href="../#contact"><span>Contact</span></a>
+    </nav>
+
+    <a class="nav__cta btn btn--small" href="#contact" data-scroll-to="#contact" data-magnetic>
+      <span class="btn__text">Let's talk</span>
+    </a>
+
+    <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__links" aria-label="Mobile">
+      <a href="../#projects"><em>01</em>Projects</a>
+      <a href="../#lab"><em>02</em>Lab</a>
+      <a href="../#about"><em>03</em>About</a>
+      <a href="../#stack"><em>04</em>Stack</a>
+      <a href="../#contact"><em>05</em>Contact</a>
+    </nav>
+    <div class="menu__footer">
+      <a href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" data-track="whatsapp">
+        <svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#i-whatsapp-logo"/></svg>WhatsApp</a>
+      <a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener" data-track="linkedin">
+        <svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#i-linkedin-logo"/></svg>LinkedIn</a>
+      <a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener" data-track="github">
+        <svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#i-github-logo"/></svg>GitHub</a>
+      <a href="mailto:saminshorif.ai@gmail.com" data-track="email">
+        <svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#i-envelope-simple"/></svg>Email</a>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="case-head container">
+      <a class="case-back mono" href="../#projects">
+        <svg class="icon icon--sm" aria-hidden="true"><use href="../assets/sprite.svg#i-arrow-left"/></svg>All projects</a>
+      <p class="section__label mono" data-reveal>CASE&nbsp;STUDY</p>
+      <h1 class="case-title" data-reveal>GymDesk OS</h1>
+      <p class="case-lede" data-reveal>An all-in-one gym management platform — members, billing, attendance and
+        day-to-day operations in a single dashboard, so owners run the floor instead of spreadsheets.</p>
+
+      <dl class="case-meta" data-reveal>
+        <div><dt class="mono">Status</dt><dd><span class="status status--live"><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/sprite.svg#i-broadcast"/></svg>Live</span></dd></div>
+        <div><dt class="mono">Type</dt><dd>SaaS · B2B platform</dd></div>
+        <div><dt class="mono">Used by</dt><dd>4 gyms</dd></div>
+        <div hidden><dt class="mono">Role</dt><dd>[Your role, e.g. designed, built and runs it]</dd></div>
+        <div hidden><dt class="mono">Timeline</dt><dd>[e.g. first version in X weeks; live since month/year]</dd></div>
+      </dl>
+    </header>
+
+    <!-- ===================== VISUAL =====================
+         An illustration until real screenshots exist. When they do: fill in the .case-shots block and delete this frame. -->
+    <section class="case-visual container" data-reveal>
+      <div class="case-visual__frame" aria-hidden="true">
+        <svg viewBox="0 0 200 140" fill="none">
+          <rect x="10" y="12" width="42" height="116" rx="6" class="sv-panel"/>
+          <rect x="18" y="24" width="26" height="5" rx="2.5" class="sv-acc"/>
+          <rect x="18" y="38" width="26" height="4" rx="2" class="sv-dim"/>
+          <rect x="18" y="50" width="20" height="4" rx="2" class="sv-dim"/>
+          <rect x="18" y="62" width="24" height="4" rx="2" class="sv-dim"/>
+          <rect x="62" y="12" width="128" height="52" rx="6" class="sv-panel"/>
+          <path class="sv-line" d="M70 52 L88 40 L104 46 L122 30 L140 36 L158 24 L180 28"/>
+          <rect x="62" y="74" width="60" height="54" rx="6" class="sv-panel"/>
+          <rect x="70" y="112" width="8" height="8"  rx="2" class="sv-bar"/>
+          <rect x="84" y="100" width="8" height="20" rx="2" class="sv-bar"/>
+          <rect x="98" y="90"  width="8" height="30" rx="2" class="sv-acc"/>
+          <rect x="130" y="74" width="60" height="54" rx="6" class="sv-panel"/>
+          <circle cx="160" cy="98" r="14" class="sv-ring"/>
+          <path class="sv-acc-line" d="M160 84 A14 14 0 0 1 173 103"/>
+        </svg>
+      </div>
+      <!-- SCREENSHOTS (names blurred): delete "hidden", add images, delete the frame above
+      <div class="case-shots" hidden>
+        <img src="../assets/gymdesk-dashboard.jpg" width="1600" height="900" alt="GymDesk OS dashboard showing members and attendance" loading="lazy" />
+      </div> -->
+    </section>
+
+    <!-- ===================== PROOF ===================== -->
+    <section class="container" data-reveal>
+      <div class="case-proof">
+        <div><b>4</b><span class="mono">gyms use it</span></div>
+        <div><b>700+</b><span class="mono">members managed</span></div>
+      </div>
+    </section>
+
+    <!-- ===================== STORY: Problem → Before → What I built → Result =====================
+         Each block stays hidden until you fill it in and delete "hidden". -->
+    <div class="container">
+      <section class="case-section" data-reveal hidden>
+        <p class="case-section__label mono">01 — Problem</p>
+        <div><h2>[One sentence: what was costing gym owners time or money?]</h2><p>[Two or three sentences with specifics: how often it happened, what it cost.]</p></div>
+      </section>
+
+      <section class="case-section" data-reveal hidden>
+        <p class="case-section__label mono">02 — Before</p>
+        <div><h2>[What they used before]</h2><p>[Paper, Excel, WhatsApp, other software? What broke down about it?]</p></div>
+      </section>
+
+      <section class="case-section" data-reveal hidden>
+        <p class="case-section__label mono">03 — What I built</p>
+        <div>
+          <h2>[One sentence: the system, in plain words]</h2>
+          <ul class="case-list">
+            <li><strong>[Feature]</strong> — [the problem it fixes]</li>
+            <li><strong>[Feature]</strong> — [the problem it fixes]</li>
+            <li><strong>[Feature]</strong> — [the problem it fixes]</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" data-reveal hidden>
+        <p class="case-section__label mono">04 — Result</p>
+        <div><h2>[What's better now, with a number if you have one]</h2><p>[What changed for the owners and for their members.]</p></div>
+      </section>
+    </div>
+
+    <!-- ===================== QUOTE ===================== -->
+    <section class="case-quote-wrap" data-reveal>
+      <div class="container">
+        <figure class="project__quote">
+          <blockquote>“I should have started using the system much earlier.”</blockquote>
+          <figcaption class="mono">Sadik Khan — Owner, Muscle Freak Gym</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== STACK ===================== -->
+    <section class="case-stack container" data-reveal>
+      <p class="section__label mono">BUILT&nbsp;WITH</p>
+      <ul class="project__stack mono">
+        <li><svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#t-nextdotjs"/></svg>Next.js</li>
+        <li><svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#t-tailwindcss"/></svg>Tailwind CSS</li>
+        <li><svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#t-supabase"/></svg>Supabase</li>
+        <li><svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#t-vercel"/></svg>Vercel</li>
+      </ul>
+    </section>
+
+    <!-- ===================== CLOSING CTA ===================== -->
+    <section class="case-cta" id="contact">
+      <div class="container">
+        <p class="case-cta__text" data-reveal>
+          I'm drawn to ambitious teams solving real problems. If you're building something interesting
+          and need someone who thinks deeply, takes ownership, and turns ideas into action, and action
+          into results, let's talk.
+        </p>
+        <div class="contact__actions" data-reveal>
+          <a class="btn btn--big btn--fill" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener" data-magnetic data-track="calendly">
+            <svg class="icon btn__icon" aria-hidden="true"><use href="../assets/sprite.svg#i-calendar-blank"/></svg>
+            <span class="btn__text">Book a call</span>
+            <svg class="icon btn__arrow" aria-hidden="true"><use href="../assets/sprite.svg#i-arrow-up-right"/></svg>
+          </a>
+          <a class="btn btn--big" href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" data-magnetic data-track="whatsapp">
+            <svg class="icon btn__icon" aria-hidden="true"><use href="../assets/sprite.svg#i-whatsapp-logo"/></svg>
+            <span class="btn__text">Message on WhatsApp</span>
+            <svg class="icon btn__arrow" aria-hidden="true"><use href="../assets/sprite.svg#i-arrow-up-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="mono">©2026 SAMIN SHORIF</p>
+      <p class="mono footer__time">LET'S&nbsp;GRIND</p>
+      <button class="footer__top mono" data-scroll-to="#top">BACK TO TOP
+        <svg class="icon icon--sm" aria-hidden="true"><use href="../assets/sprite.svg#i-arrow-up"/></svg></button>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
