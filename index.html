@@ -66,8 +66,9 @@
       <a href="#contact" data-scroll-to="#contact"><span data-nav-index="05">Contact</span></a>
     </nav>
 
-    <a class="nav__cta btn btn--small" href="#contact" data-scroll-to="#contact" data-magnetic>
+    <a class="nav__cta btn btn--fill btn--small" href="#contact" data-scroll-to="#contact" data-magnetic>
       <span class="btn__text">Let's talk</span>
+      <svg class="icon icon--sm btn__arrow" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg>
     </a>
 
     <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
@@ -87,7 +88,7 @@
     <!-- same icons as the Contact section, so the two read as one system -->
     <div class="menu__footer">
       <a href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" data-track="whatsapp">
-        <svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#i-whatsapp-logo"/></svg>WhatsApp</a>
+        <svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#i-chat-circle-dots"/></svg>WhatsApp</a>
       <a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener" data-track="linkedin">
         <svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#i-linkedin-logo"/></svg>LinkedIn</a>
       <a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener" data-track="github">
@@ -122,22 +123,7 @@
             I find the problems that cost businesses time and money, and ship the software
             that fixes them — like GymDesk OS, now used by 4 gyms to manage 700+ members.
           </p>
-          <div class="hero__actions" data-hero-fade>
-            <a class="btn btn--fill btn--down" href="#projects" data-scroll-to="#projects" data-magnetic>
-              <span class="btn__text">See projects</span>
-              <svg class="icon btn__arrow" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-down"/></svg>
-            </a>
-            <a class="btn" href="#contact" data-scroll-to="#contact" data-magnetic>
-              <span class="btn__text">Let's talk</span>
-              <svg class="icon btn__arrow" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg>
-            </a>
-          </div>
         </div>
-      </div>
-
-      <div class="hero__bottom container">
-        <p class="mono" data-hero-fade>SAAS&nbsp;·&nbsp;AI&nbsp;·&nbsp;AUTOMATION&nbsp;·&nbsp;OPS</p>
-        <p class="mono" data-hero-fade>LET'S&nbsp;GRIND</p>
       </div>
     </section>
 
@@ -158,34 +144,45 @@
           <p class="section__label mono" data-reveal>01&nbsp;—&nbsp;PROJECTS</p>
           <h2 class="section__title" data-reveal>Projects that earn<br /><span>their keep.</span></h2>
           <p class="section__note" data-reveal>Each one started as a real problem — friction, wasted hours,
-            messy data — and ended as a working system. Open one to see what's inside.</p>
+            messy data — and ended as a working system.</p>
         </header>
 
         <!--
           HOW TO ADD A PROJECT
-          Every project uses the same case-study layout:
-            summary → proof numbers → Problem → Before → What I built → Result → quote → stack
+          Every project is one card: status + category, title, one-line summary, proof numbers, an illustration,
+          and a button. The whole card is clickable.
+          Two kinds of card:
+            - Has its own case-study page (copy gymdesk/index.html): class "project project--case", the button is a
+              link (see GymDesk OS), and there is no .project__body. Put the quote and the stack chips on the card.
+            - No page yet: the button expands .project__body in place (Problem → Before → What I built → Result → stack).
           Drafts are hidden with the "hidden" attribute. Fill in the [brackets], delete "hidden",
           and the project appears; the numbers (01, 02 …) update themselves.
           Status chip: status--live (in production, used by real people), or no modifier (shipped / ongoing),
           or status--dev (being built). Pick the icon to match: i-broadcast, i-seal-check, i-arrows-clockwise, i-code, i-rocket-launch.
-          When a project gets its own page (copy gymdesk/index.html), add a "link-arrow" to it at the end of its body.
         -->
         <div class="work__list" id="workList">
 
           <!-- GymDesk OS -->
-          <article class="project" data-reveal>
-            <button class="project__head" aria-expanded="false">
-              <span class="project__index mono" aria-hidden="true"></span>
-              <span class="project__title-wrap">
-                <span class="project__title">GymDesk OS</span>
-                <span class="project__meta">
+          <article class="project project--case" data-reveal>
+            <div class="project__card" data-cursor="READ">
+              <div class="project__info">
+                <div class="project__meta">
+                  <span class="project__index mono" aria-hidden="true"></span>
                   <span class="status status--live"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-broadcast"/></svg>Live</span>
                   <span class="project__tags mono">SaaS · B2B platform</span>
-                  <span class="project__figure mono">4 gyms · 700+ members</span>
-                </span>
-              </span>
-              <span class="project__visual" aria-hidden="true">
+                </div>
+                <h3 class="project__title">GymDesk OS</h3>
+                <p class="project__summary">An all-in-one gym management platform — members, billing, attendance and day-to-day operations in a single dashboard, so owners run the floor instead of spreadsheets.</p>
+                <ul class="project__proof">
+                  <li><b>4</b><span class="mono">gyms use it</span></li>
+                  <li><b>700+</b><span class="mono">members managed</span></li>
+                </ul>
+                <figure class="project__quote">
+                  <blockquote>“I should have started using the system much earlier.”</blockquote>
+                  <figcaption class="mono">Sadik Khan — Owner, Muscle Freak Gym</figcaption>
+                </figure>
+              </div>
+              <div class="project__visual" aria-hidden="true">
                 <svg viewBox="0 0 200 140" fill="none">
                   <rect x="10" y="12" width="42" height="116" rx="6" class="sv-panel"/>
                   <rect x="18" y="24" width="26" height="5" rx="2.5" class="sv-acc"/>
@@ -202,25 +199,12 @@
                   <circle cx="160" cy="98" r="14" class="sv-ring"/>
                   <path class="sv-acc-line" d="M160 84 A14 14 0 0 1 173 103"/>
                 </svg>
-              </span>
-              <span class="project__toggle" aria-hidden="true"><i></i><i></i></span>
-            </button>
-            <div class="project__body">
-              <div class="project__body-inner">
-                <div class="project__main">
-                  <p class="project__summary">An all-in-one gym management platform — members, billing, attendance and
-                     day-to-day operations in a single dashboard, so owners run the floor instead of spreadsheets.</p>
-                  <ul class="project__proof">
-                    <li><b>4</b><span class="mono">gyms use it</span></li>
-                    <li><b>700+</b><span class="mono">members managed</span></li>
-                  </ul>
-                  <figure class="project__quote">
-                    <blockquote>“I should have started using the system much earlier.”</blockquote>
-                    <figcaption class="mono">Sadik Khan — Owner, Muscle Freak Gym</figcaption>
-                  </figure>
-                  <a class="link-arrow" href="gymdesk/" data-case="GymDesk OS">Read the case study
-                    <svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-right"/></svg></a>
-                </div>
+              </div>
+              <div class="project__foot">
+                <a class="project__go" href="gymdesk/" data-case="GymDesk OS" aria-label="GymDesk OS: read the case study">
+                  <span class="btn btn--fill btn--go"><span class="btn__text">Read the case study</span>
+                    <svg class="icon btn__arrow" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-right"/></svg></span>
+                </a>
                 <ul class="project__stack mono">
                   <li><svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#t-nextdotjs"/></svg>Next.js</li>
                   <li><svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#t-tailwindcss"/></svg>Tailwind CSS</li>
@@ -233,16 +217,21 @@
 
           <!-- DRAFT · SuppleOS — fill in the [brackets], then delete "hidden" to publish -->
           <article class="project" data-reveal hidden>
-            <button class="project__head" aria-expanded="false">
-              <span class="project__index mono" aria-hidden="true"></span>
-              <span class="project__title-wrap">
-                <span class="project__title">SuppleOS</span>
-                <span class="project__meta">
+            <div class="project__card" data-cursor="VIEW">
+              <div class="project__info">
+                <div class="project__meta">
+                  <span class="project__index mono" aria-hidden="true"></span>
                   <span class="status status--live"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-broadcast"/></svg>Live</span>
                   <span class="project__tags mono">[Category · e.g. retail operations]</span>
-                </span>
-              </span>
-              <span class="project__visual" aria-hidden="true">
+                </div>
+                <h3 class="project__title">SuppleOS</h3>
+                <p class="project__summary">[One sentence: what it is, and who uses it.]</p>
+                <ul class="project__proof">
+                  <li><b>1</b><span class="mono">store uses it</span></li>
+                  <li><b>[#]</b><span class="mono">[orders / products / hours saved]</span></li>
+                </ul>
+              </div>
+              <div class="project__visual" aria-hidden="true">
                 <svg viewBox="0 0 200 140" fill="none">
                   <rect x="12" y="12" width="112" height="116" rx="6" class="sv-panel"/>
                   <path class="sv-line" d="M12 52 H124 M12 90 H124"/>
@@ -257,17 +246,17 @@
                   <rect x="156" y="80" width="8" height="38" rx="2" class="sv-bar"/>
                   <rect x="168" y="62" width="8" height="56" rx="2" class="sv-acc"/>
                 </svg>
-              </span>
-              <span class="project__toggle" aria-hidden="true"><i></i><i></i></span>
-            </button>
+              </div>
+              <div class="project__foot">
+                <button class="project__go" type="button" aria-expanded="false">
+                  <span class="btn"><span class="btn__text"><span class="go-open">See what's inside</span><span class="go-close">Hide details</span></span>
+                    <span class="project__toggle" aria-hidden="true"><i></i><i></i></span></span>
+                </button>
+              </div>
+            </div>
             <div class="project__body">
               <div class="project__body-inner">
                 <div class="project__main">
-                  <p class="project__summary">[One sentence: what it is, and who uses it.]</p>
-                  <ul class="project__proof">
-                    <li><b>1</b><span class="mono">store uses it</span></li>
-                    <li><b>[#]</b><span class="mono">[orders / products / hours saved]</span></li>
-                  </ul>
                   <dl class="project__case">
                     <div><dt class="mono">Problem</dt><dd>[What was costing the store time or money?]</dd></div>
                     <div><dt class="mono">Before</dt><dd>[What they used before: paper, Excel, WhatsApp, other software?]</dd></div>
@@ -287,16 +276,17 @@
 
           <!-- n8n Automations -->
           <article class="project" data-reveal>
-            <button class="project__head" aria-expanded="false">
-              <span class="project__index mono" aria-hidden="true"></span>
-              <span class="project__title-wrap">
-                <span class="project__title">n8n Automations</span>
-                <span class="project__meta">
+            <div class="project__card" data-cursor="VIEW">
+              <div class="project__info">
+                <div class="project__meta">
+                  <span class="project__index mono" aria-hidden="true"></span>
                   <span class="status"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-arrows-clockwise"/></svg>Ongoing</span>
                   <span class="project__tags mono">Automation · AI workflows</span>
-                </span>
-              </span>
-              <span class="project__visual" aria-hidden="true">
+                </div>
+                <h3 class="project__title">n8n Automations</h3>
+                <p class="project__summary">Workflows and AI agents that take repetitive work off people's plates — built in n8n and wired into the tools a business already runs on.</p>
+              </div>
+              <div class="project__visual" aria-hidden="true">
                 <svg viewBox="0 0 200 140" fill="none">
                   <path class="sv-line" d="M44 38 C80 38 80 70 100 70 M44 102 C80 102 80 70 100 70 M116 70 C140 70 140 70 156 70"/>
                   <rect x="16" y="24" width="28" height="28" rx="8" class="sv-node"/>
@@ -308,14 +298,17 @@
                   <circle cx="30" cy="102" r="3" class="sv-dot"/>
                   <circle cx="170" cy="70" r="3" class="sv-dot"/>
                 </svg>
-              </span>
-              <span class="project__toggle" aria-hidden="true"><i></i><i></i></span>
-            </button>
+              </div>
+              <div class="project__foot">
+                <button class="project__go" type="button" aria-expanded="false">
+                  <span class="btn"><span class="btn__text"><span class="go-open">See what's inside</span><span class="go-close">Hide details</span></span>
+                    <span class="project__toggle" aria-hidden="true"><i></i><i></i></span></span>
+                </button>
+              </div>
+            </div>
             <div class="project__body">
               <div class="project__body-inner">
                 <div class="project__main">
-                  <p class="project__summary">Workflows and AI agents that take repetitive work off people's plates — built in n8n and
-                     wired into the tools a business already runs on.</p>
                   <ul class="project__features">
                     <li><strong>AI voice agent</strong> — answers phone calls, handles routine questions, and passes the details to n8n, so no call goes unanswered or unrecorded.</li>
                     <li><strong>Inbox assistant</strong> — labels incoming Gmail and drafts replies, so the inbox is sorted before anyone opens it.</li>
@@ -343,16 +336,21 @@
 
           <!-- DRAFT · Fitness tracker ("Art for the Artist") — fill in the [brackets], then delete "hidden" -->
           <article class="project" data-reveal hidden>
-            <button class="project__head" aria-expanded="false">
-              <span class="project__index mono" aria-hidden="true"></span>
-              <span class="project__title-wrap">
-                <span class="project__title">[App name]</span>
-                <span class="project__meta">
+            <div class="project__card" data-cursor="VIEW">
+              <div class="project__info">
+                <div class="project__meta">
+                  <span class="project__index mono" aria-hidden="true"></span>
                   <span class="status status--dev"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-rocket-launch"/></svg>Launching</span>
                   <span class="project__tags mono">Mobile app · Art for the Artist</span>
-                </span>
-              </span>
-              <span class="project__visual" aria-hidden="true">
+                </div>
+                <h3 class="project__title">[App name]</h3>
+                <p class="project__summary">[One sentence: what it is, and who it's for.]</p>
+                <ul class="project__proof">
+                  <li><b>[#]</b><span class="mono">[users / downloads]</span></li>
+                  <li><b>[#]</b><span class="mono">[workouts logged]</span></li>
+                </ul>
+              </div>
+              <div class="project__visual" aria-hidden="true">
                 <svg viewBox="0 0 200 140" fill="none">
                   <rect x="12" y="12" width="176" height="116" rx="8" class="sv-panel"/>
                   <path class="sv-line" d="M46 56 H154"/>
@@ -362,17 +360,17 @@
                   <rect x="164" y="44" width="10" height="24" rx="3" class="sv-dim"/>
                   <path class="sv-acc-line" d="M30 112 L62 104 L94 106 L126 94 L170 86"/>
                 </svg>
-              </span>
-              <span class="project__toggle" aria-hidden="true"><i></i><i></i></span>
-            </button>
+              </div>
+              <div class="project__foot">
+                <button class="project__go" type="button" aria-expanded="false">
+                  <span class="btn"><span class="btn__text"><span class="go-open">See what's inside</span><span class="go-close">Hide details</span></span>
+                    <span class="project__toggle" aria-hidden="true"><i></i><i></i></span></span>
+                </button>
+              </div>
+            </div>
             <div class="project__body">
               <div class="project__body-inner">
                 <div class="project__main">
-                  <p class="project__summary">[One sentence: what it is, and who it's for.]</p>
-                  <ul class="project__proof">
-                    <li><b>[#]</b><span class="mono">[users / downloads]</span></li>
-                    <li><b>[#]</b><span class="mono">[workouts logged]</span></li>
-                  </ul>
                   <dl class="project__case">
                     <div><dt class="mono">Problem</dt><dd>[What's wrong with how lifters track training today?]</dd></div>
                     <div><dt class="mono">Before</dt><dd>[What they used before: notebook, notes app, other apps?]</dd></div>
@@ -392,16 +390,21 @@
 
           <!-- DRAFT · Ordeax — fill in the [brackets], then delete "hidden" to publish -->
           <article class="project" data-reveal hidden>
-            <button class="project__head" aria-expanded="false">
-              <span class="project__index mono" aria-hidden="true"></span>
-              <span class="project__title-wrap">
-                <span class="project__title">Ordeax</span>
-                <span class="project__meta">
+            <div class="project__card" data-cursor="VIEW">
+              <div class="project__info">
+                <div class="project__meta">
+                  <span class="project__index mono" aria-hidden="true"></span>
                   <span class="status status--dev"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-code"/></svg>[Live / In dev]</span>
                   <span class="project__tags mono">Restaurants · Digital menu</span>
-                </span>
-              </span>
-              <span class="project__visual" aria-hidden="true">
+                </div>
+                <h3 class="project__title">Ordeax</h3>
+                <p class="project__summary">[One sentence: what it is, and which restaurants use it.]</p>
+                <ul class="project__proof">
+                  <li><b>[#]</b><span class="mono">[restaurants]</span></li>
+                  <li><b>[#]</b><span class="mono">[orders / menu views]</span></li>
+                </ul>
+              </div>
+              <div class="project__visual" aria-hidden="true">
                 <svg viewBox="0 0 200 140" fill="none">
                   <rect x="70" y="8" width="64" height="124" rx="10" class="sv-panel"/>
                   <rect x="82" y="22" width="30" height="5" rx="2.5" class="sv-acc"/>
@@ -414,17 +417,17 @@
                   <path class="sv-line" d="M27 55 h8 v8 h-8 z M41 55 h4 M27 73 h4 M41 69 h4 v4"/>
                   <path class="sv-acc-line" d="M148 70 h30 M166 58 l12 12 -12 12"/>
                 </svg>
-              </span>
-              <span class="project__toggle" aria-hidden="true"><i></i><i></i></span>
-            </button>
+              </div>
+              <div class="project__foot">
+                <button class="project__go" type="button" aria-expanded="false">
+                  <span class="btn"><span class="btn__text"><span class="go-open">See what's inside</span><span class="go-close">Hide details</span></span>
+                    <span class="project__toggle" aria-hidden="true"><i></i><i></i></span></span>
+                </button>
+              </div>
+            </div>
             <div class="project__body">
               <div class="project__body-inner">
                 <div class="project__main">
-                  <p class="project__summary">[One sentence: what it is, and which restaurants use it.]</p>
-                  <ul class="project__proof">
-                    <li><b>[#]</b><span class="mono">[restaurants]</span></li>
-                    <li><b>[#]</b><span class="mono">[orders / menu views]</span></li>
-                  </ul>
                   <dl class="project__case">
                     <div><dt class="mono">Problem</dt><dd>[What was costing the restaurant time or money?]</dd></div>
                     <div><dt class="mono">Before</dt><dd>[What they used before: printed menus, waiters taking orders by hand?]</dd></div>
@@ -565,27 +568,23 @@
           <p class="section__label mono" data-reveal>03&nbsp;—&nbsp;ABOUT</p>
         </header>
 
-        <p class="about__statement" id="aboutStatement">
-          I turn messy, manual work into systems that people rely on every day.
-        </p>
-
         <div class="about__grid">
           <div class="about__media" data-reveal>
-            <!-- Photo stack: tap/click sends the front photo to the back (main.js). Order = order here.
+            <!-- Photo frame: click / tap / swipe / arrow keys move through the photos (main.js). Order = order here.
                  width/height reserve the space before the photos load, so the page doesn't jump mid-scroll. -->
             <button class="photo-stack" id="photoStack" type="button" aria-label="Photos of Samin Shorif. Show the next photo" data-cursor="NEXT">
-              <span class="photo-stack__card"><img src="assets/photos/samin-1-1080.webp" srcset="assets/photos/samin-1-640.webp 640w, assets/photos/samin-1-1080.webp 1080w" sizes="(max-width: 820px) 440px, 600px" width="1080" height="1350" alt="Samin Shorif smiling, wearing a dark denim jacket" loading="lazy" decoding="async" /></span>
-              <span class="photo-stack__card"><img src="assets/photos/samin-2-1080.webp" srcset="assets/photos/samin-2-640.webp 640w, assets/photos/samin-2-1080.webp 1080w" sizes="(max-width: 820px) 440px, 600px" width="1080" height="1350" alt="Samin Shorif sitting by a river in a patterned shirt" loading="lazy" decoding="async" /></span>
-              <span class="photo-stack__card"><img src="assets/photos/samin-3-986.webp" srcset="assets/photos/samin-3-640.webp 640w, assets/photos/samin-3-986.webp 986w" sizes="(max-width: 820px) 440px, 600px" width="986" height="1232" alt="Samin Shorif in a black T-shirt, looking at the camera" loading="lazy" decoding="async" /></span>
-              <span class="photo-stack__card"><img src="assets/photos/samin-4-1080.webp" srcset="assets/photos/samin-4-640.webp 640w, assets/photos/samin-4-1080.webp 1080w" sizes="(max-width: 820px) 440px, 600px" width="1080" height="1350" alt="Samin Shorif on a garden bench in a patterned shirt" loading="lazy" decoding="async" /></span>
+              <span class="photo-stack__card"><img src="assets/photos/samin-1-1080.webp" srcset="assets/photos/samin-1-640.webp 640w, assets/photos/samin-1-1080.webp 1080w" sizes="360px" width="1080" height="1350" style="--z:1.6;--fx:0.5;--fy:0.318" alt="Samin Shorif smiling, wearing a dark denim jacket" loading="lazy" decoding="async" /></span>
+              <span class="photo-stack__card"><img src="assets/photos/samin-3-986.webp" srcset="assets/photos/samin-3-640.webp 640w, assets/photos/samin-3-986.webp 986w" sizes="360px" width="986" height="1232" style="--z:1;--fx:0.5;--fy:0.5" alt="Samin Shorif in a black T-shirt, looking at the camera" loading="lazy" decoding="async" /></span>
+              <span class="photo-stack__card"><img src="assets/photos/samin-4-1080.webp" srcset="assets/photos/samin-4-640.webp 640w, assets/photos/samin-4-1080.webp 1080w" sizes="360px" width="1080" height="1350" style="--z:1.5;--fx:0.5;--fy:0.377" alt="Samin Shorif on a garden bench in a patterned shirt" loading="lazy" decoding="async" /></span>
             </button>
-            <p class="about__portrait-cap mono">
-              <span>SAMIN&nbsp;SHORIF&nbsp;—&nbsp;IRL</span>
-              <span><b id="photoCount">01 / 04</b><svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-right"/></svg></span>
-            </p>
+            <div class="photo-ticks" id="photoTicks" aria-hidden="true"><i></i><i></i><i></i></div>
           </div>
 
           <div class="about__body">
+            <p class="about__statement" id="aboutStatement">
+              I turn messy, manual work into systems that people rely on every day.
+            </p>
+
             <div class="about__col" data-reveal>
               <p class="about__text">
                 I start with the business, not the code: <strong>where is it losing time or money, and what
@@ -675,52 +674,55 @@
         </header>
 
         <h2 class="contact__title">
-          <span class="contact__line" data-split-line>LET'S BUILD</span>
-          <span class="contact__line contact__line--accent" data-split-line>SOMETHING</span>
-          <span class="contact__line" data-split-line>MEANINGFUL</span>
+          <span class="contact__line" data-split-line>LET'S BUILD SOMETHING</span>
+          <span class="contact__line contact__line--accent" data-split-line>MEANINGFUL</span>
         </h2>
 
-        <p class="contact__note" data-reveal>
-          I'm drawn to ambitious teams solving real problems. If you're building something interesting
-          and need someone who thinks deeply, takes ownership, and turns ideas into action, and action
-          into results, let's talk.
-        </p>
-        <p class="contact__aside" data-reveal>A call or a WhatsApp message is the fastest way to reach me.</p>
+        <div class="contact__band">
+          <div class="contact__words">
+            <p class="contact__note" data-reveal>
+              I'm drawn to ambitious teams solving real problems. If you're building something interesting
+              and need someone who thinks deeply, takes ownership, and turns ideas into action, and action
+              into results, let's talk.
+            </p>
+            <p class="contact__aside" data-reveal>A call or a WhatsApp message is the fastest way to reach me.</p>
 
-        <div class="contact__actions" data-reveal>
-          <a class="btn btn--big btn--fill" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener" data-magnetic data-track="calendly">
-            <svg class="icon btn__icon" aria-hidden="true"><use href="assets/sprite.svg#i-calendar-blank"/></svg>
-            <span class="btn__text">Book a call</span>
-            <svg class="icon btn__arrow" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg>
-          </a>
-          <a class="btn btn--big" href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" data-magnetic data-track="whatsapp">
-            <svg class="icon btn__icon" aria-hidden="true"><use href="assets/sprite.svg#i-whatsapp-logo"/></svg>
-            <span class="btn__text">Message on WhatsApp</span>
-            <svg class="icon btn__arrow" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg>
-          </a>
-        </div>
+            <!-- data-tip: on a computer, hovering shows the handle you'd find at the other end -->
+            <div class="contact__socials" data-reveal>
+              <a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener" data-magnetic data-track="linkedin" data-tip="in/samin-shorif">
+                <svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#i-linkedin-logo"/></svg>LinkedIn
+                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg></a>
+              <a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener" data-magnetic data-track="github" data-tip="@samin-shorif-ai">
+                <svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#i-github-logo"/></svg>GitHub
+                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg></a>
+              <a href="https://www.facebook.com/samin.shorif.2025" target="_blank" rel="noopener" data-magnetic data-track="facebook" data-tip="samin.shorif.2025">
+                <svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#i-facebook-logo"/></svg>Facebook
+                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg></a>
+              <a href="https://www.youtube.com/@samin-shorif" target="_blank" rel="noopener" data-magnetic data-track="youtube">
+                <svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#i-youtube-logo"/></svg>YouTube
+                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg></a>
+            </div>
+          </div>
 
-        <!-- one pill: phones open the mail app; computers copy the address (see main.js) -->
-        <div class="contact__email" data-reveal>
-          <a class="btn btn--email" id="emailBtn" href="mailto:saminshorif.ai@gmail.com" data-magnetic data-track="email">
-            <svg class="icon btn__icon icon-mail" aria-hidden="true"><use href="assets/sprite.svg#i-envelope-simple"/></svg>
-            <svg class="icon btn__icon icon-copy" aria-hidden="true"><use href="assets/sprite.svg#i-copy"/></svg>
-            <svg class="icon btn__icon icon-check" aria-hidden="true"><use href="assets/sprite.svg#i-check"/></svg>
-            <span class="btn__text" id="emailText">saminshorif.ai@gmail.com</span>
-          </a>
-        </div>
-
-        <!-- data-tip: on a computer, hovering shows the handle you'd find at the other end -->
-        <div class="contact__socials" data-reveal>
-          <a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener" data-magnetic data-track="linkedin" data-tip="in/samin-shorif">
-            <svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#i-linkedin-logo"/></svg>LinkedIn
-            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg></a>
-          <a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener" data-magnetic data-track="github" data-tip="@samin-shorif-ai">
-            <svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#i-github-logo"/></svg>GitHub
-            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg></a>
-          <a href="https://www.facebook.com/samin.shorif.2025" target="_blank" rel="noopener" data-magnetic data-track="facebook" data-tip="samin.shorif.2025">
-            <svg class="icon" aria-hidden="true"><use href="assets/sprite.svg#i-facebook-logo"/></svg>Facebook
-            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg></a>
+          <div class="contact__channels" data-reveal>
+            <a class="btn btn--fill contact__channel" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener" data-track="calendly">
+              <svg class="icon btn__icon" aria-hidden="true"><use href="assets/sprite.svg#i-calendar-blank"/></svg>
+              <span class="btn__text">Book a call</span>
+              <svg class="icon btn__arrow" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg>
+            </a>
+            <a class="btn contact__channel contact__channel--outline" href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" data-track="whatsapp">
+              <svg class="icon btn__icon" aria-hidden="true"><use href="assets/sprite.svg#i-chat-circle-dots"/></svg>
+              <span class="btn__text">Message on WhatsApp</span>
+              <svg class="icon btn__arrow" aria-hidden="true"><use href="assets/sprite.svg#i-arrow-up-right"/></svg>
+            </a>
+            <!-- one control: phones open the mail app; computers copy the address (see main.js) -->
+            <a class="btn btn--email contact__channel" id="emailBtn" href="mailto:saminshorif.ai@gmail.com" data-track="email">
+              <svg class="icon btn__icon icon-mail" aria-hidden="true"><use href="assets/sprite.svg#i-envelope-simple"/></svg>
+              <svg class="icon btn__icon icon-copy" aria-hidden="true"><use href="assets/sprite.svg#i-copy"/></svg>
+              <svg class="icon btn__icon icon-check" aria-hidden="true"><use href="assets/sprite.svg#i-check"/></svg>
+              <span class="btn__text" id="emailText" aria-live="polite">saminshorif.ai@gmail.com</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

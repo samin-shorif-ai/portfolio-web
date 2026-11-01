@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Lab — Phone wave motion</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="lab.css" />
+  <style>
+    /* this page is judged on a phone: vertical swipes stay with the browser, horizontal drags go to the wave */
+    body.lab-fullscreen, body.lab-fullscreen .hero { touch-action: pan-y; }
+    .lab-note {
+      position: fixed; left: 50%; bottom: 28px; z-index: 300; transform: translateX(-50%);
+      width: min(92vw, 420px); text-align: center;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink-dim); line-height: 1.6; pointer-events: none;
+    }
+    .lab-note b { color: var(--accent); font-weight: 500; }
+  </style>
+</head>
+<body class="lab-fullscreen">
+
+  <!-- same markup as the live hero, so the motion is judged behind the real text -->
+  <section class="hero" id="hero">
+    <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="hero__top container">
+      <ul class="hero__id mono">
+        <li>Product Engineer</li><li>Business-minded</li><li>AI-native</li>
+      </ul>
+    </div>
+    <div class="hero__center container">
+      <h1 class="hero__title" aria-label="Samin Shorif">
+        <span class="hero__line"><span>SAMIN</span></span>
+        <span class="hero__line hero__line--outline"><span>SHORIF</span></span>
+      </h1>
+      <div class="hero__sub">
+        <p class="hero__desc">I find the problems that cost businesses time and money, and ship the software
+          that fixes them — like GymDesk OS, now used by 4 gyms to manage 700+ members.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="lab-bar" id="bar" aria-label="Motion variants">
+    <a href="./">← Lab</a>
+    <a href="#drift">A · Drift</a>
+    <a href="#sweep">B · Sweep</a>
+    <a href="#steer">C · Steer</a>
+    <button type="button" id="textBtn" aria-pressed="true" title="Show or hide the hero text">Text</button>
+  </nav>
+  <p class="lab-note" id="note"></p>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
+  <script>
+  /* ============================================================
+     PHONE WAVE MOTION — three ways to make the wave travel sideways on a phone,
+     where there is no mouse to move it. Same particles, camera and fog as the live hero.
+
+     A · Drift  the camera glides slowly left and right on a lazy figure-8, and the wave's
+                own direction slowly turns, so the view keeps changing without anyone touching it.
+     B · Sweep  one big swell rolls across the field left to right, then comes back right to left,
+                its angle changing on each pass, riding on top of the usual ripple.
+     C · Steer  Drift, plus you: drag a finger sideways to push the wave left or right.
+                It eases back into the drift when you let go. Vertical swipes still scroll the page.
+     ============================================================ */
+  (function () {
+    "use strict";
+    if (!window.THREE) return;
+    var canvas = document.getElementById("heroCanvas");
+    var hero = document.getElementById("hero");
+    var note = document.getElementById("note");
+    var isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: false }); } catch (e) { return; }
+
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x0d0e0c, 10, 30);
+    var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 60);
+    camera.position.set(0, 5.4, 13);
+
+    var isSmall = window.innerWidth < 820;
+    var COLS = isSmall ? 70 : 120, ROWS = isSmall ? 42 : 64, SPACING = 0.6;
+    var N = COLS * ROWS;
+    var positions = new Float32Array(N * 3), colors = new Float32Array(N * 3);
+    for (var r = 0, i = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++, i++) {
+      positions[i * 3] = (c - COLS / 2) * SPACING;
+      positions[i * 3 + 2] = 4 - r * SPACING;
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    var mat = new THREE.PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, opacity: 0, sizeAttenuation: true, depthWrite: false });
+    scene.add(new THREE.Points(geo, mat));
+
+    var AR = 0.839, AG = 0.984, AB = 0.255;   // accent #d6fb41
+    var pos = geo.attributes.position, col = geo.attributes.color;
+
+    /* ---------- variant state ---------- */
+    var VARIANTS = {
+      drift: "<b>A · Drift</b> — the view glides on its own. Watch the wave pattern slide across the screen.",
+      sweep: "<b>B · Sweep</b> — a big swell rolls across, then back. Each pass comes in at a new angle.",
+      steer: "<b>C · Steer</b> — drag sideways to push the wave. Let go and it eases back into the drift."
+    };
+    var variant = "drift";
+    function setVariant() {
+      var v = (location.hash || "#drift").slice(1);
+      variant = VARIANTS[v] ? v : "drift";
+      note.innerHTML = VARIANTS[variant];
+      var links = document.querySelectorAll("#bar a[href^='#']");
+      for (var k = 0; k < links.length; k++) {
+        if (links[k].getAttribute("href") === "#" + variant) links[k].setAttribute("aria-current", "page");
+        else links[k].removeAttribute("aria-current");
+      }
+    }
+    window.addEventListener("hashchange", setVariant);
+    setVariant();
+
+    var textBtn = document.getElementById("textBtn");
+    textBtn.addEventListener("click", function () {
+      var off = document.body.classList.toggle("lab-notext");
+      textBtn.setAttribute("aria-pressed", String(!off));
+    });
+
+    /* ---------- steering (C, and the mouse on a computer) ---------- */
+    var mouseX = 0;
+    var steer = 0, steerV = 0, dragging = false, dragX = 0, lastMove = 0;
+    if (!isTouch) {
+      window.addEventListener("mousemove", function (e) { mouseX = (e.clientX / window.innerWidth) * 2 - 1; });
+    }
+    hero.addEventListener("pointerdown", function (e) {
+      dragging = true; dragX = e.clientX;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - dragX;
+      dragX = e.clientX;
+      // dragging right pushes the wave right, so the camera moves the other way
+      steerV = -dx * 0.045;
+      steer += steerV;
+      lastMove = performance.now();
+    });
+    function release() { dragging = false; }
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+
+    /* ---------- draw ---------- */
+    function ambient(x, z, t) {
+      // today's wave; in Drift and Steer its direction slowly turns, so the ripples seem to travel sideways
+      var turn = variant === "sweep" ? 0 : Math.sin(t * 0.17) * 0.9;
+      var xs = x * Math.cos(turn) + z * Math.sin(turn);
+      var zs = z * Math.cos(turn) - x * Math.sin(turn);
+      return Math.sin(xs * 0.45 + t * 1.1) * 0.32 + Math.cos(zs * 0.38 + t * 0.9) * 0.32;
+    }
+
+    var t0 = performance.now(), prev = t0;
+    function frame(now) {
+      var t = (now - t0) / 1000;
+      var dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      var pa = pos.array, ca = col.array;
+
+      // Sweep: a swell crest travelling along a direction that changes on each pass
+      var phase = t * 0.3;
+      var pass = Math.floor((phase + Math.PI / 2) / Math.PI);                 // which pass we're on
+      var theta = (pass % 2 === 0 ? 0.35 : -0.5) + Math.sin(pass * 1.7) * 0.25; // direction of travel
+      var p = Math.sin(phase) * (COLS * SPACING * 0.52);                      // crest position along it
+      var ct = Math.cos(theta), st = Math.sin(theta);
+
+      for (var k = 0; k < N; k++) {
+        var x = pa[k * 3], z = pa[k * 3 + 2];
+        var y = ambient(x, z, t);
+        var b = 0.78;
+        if (variant === "sweep") {
+          var d = x * ct + z * st - p;
+          var crest = Math.exp(-(d * d) / 9);            // narrow ridge, ~3 units wide
+          y = y * 0.7 + crest * 1.7;
+          b = 0.72 + crest * 0.5;
+        }
+        pa[k * 3 + 1] = y;
+        var bb = Math.min(1, b);
+        ca[k * 3] = AR * bb; ca[k * 3 + 1] = AG * bb; ca[k * 3 + 2] = AB * bb;
+      }
+      pos.needsUpdate = true; col.needsUpdate = true;
+      mat.opacity = Math.min(0.62, t * 0.4);
+
+      // camera
+      var cx = 0, tx = 0, cy = 5.4;
+      if (variant !== "sweep") {
+        cx = Math.sin(t * 0.21) * 4.6 + Math.sin(t * 0.09) * 1.8;      // slow glide left and right
+        tx = Math.sin(t * 0.21 + 0.9) * 3.2;                           // the view turns a little ahead of the glide
+        cy = 5.4 + Math.sin(t * 0.13) * 0.7;
+      }
+      if (variant === "steer") {
+        if (!dragging) {
+          // after letting go: carry the push for a moment, then ease back into the drift
+          steer += steerV; steerV *= 0.92;
+          if (performance.now() - lastMove > 450) steer *= 1 - Math.min(1, dt * 0.9);
+        }
+        steer = Math.max(-10, Math.min(10, steer));
+        cx += steer; tx += steer * 0.6;
+      }
+      camera.position.x += (cx + mouseX * 1.8 - camera.position.x) * 0.06;
+      camera.position.y += (cy - camera.position.y) * 0.06;
+      camera.lookAt(tx, 0, -4);
+      renderer.render(scene, camera);
+      requestAnimationFrame(frame);
+    }
+
+    function resize() {
+      var w = hero.clientWidth, h = hero.clientHeight;
+      renderer.setSize(w, h, false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>

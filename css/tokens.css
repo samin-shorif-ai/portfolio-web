@@ -33,9 +33,12 @@
   --fs-body: 17px;
   --fs-body-sm: 15.5px;
   --fs-display-hero: clamp(64px, 14.5vw, 218px);
-  --fs-display-contact: clamp(30px, 10.5vw, 168px);   /* low floor: "MEANINGFUL" must fit a 320px phone */
+  /* "LET'S BUILD SOMETHING" measures 12.53em: 7vw keeps it on one line inside the container at every
+     width (needs <= 7.35vw). Phones (<= 520px) override this in style.css and let line 1 wrap. */
+  --fs-display-contact: clamp(28px, 7vw, 112px);
+  --fs-lead: clamp(18px, 1.35vw, 21px);               /* the one sentence a section wants read first */
   --fs-h2: clamp(40px, 6.4vw, 96px);
-  --fs-statement: clamp(30px, 4.6vw, 68px);
+  --fs-statement: clamp(26px, 2.7vw, 40px);          /* About statement: two lines beside the photo */
   --fs-h3: clamp(26px, 3.6vw, 54px);
   --fs-card-title: clamp(24px, 2.3vw, 32px);
   --fs-stat: clamp(30px, 3vw, 42px);
@@ -62,7 +65,7 @@
   /* ---------- spacing: layout roles ---------- */
   --gutter: clamp(20px, 3.5vw, 64px);                 /* nav side padding */
   --container: min(1480px, 100% - clamp(40px, 7vw, 128px));
-  --section-pad: clamp(96px, 12vw, 180px);
+  --section-pad: clamp(72px, 8vw, 128px);             /* each side of the hairline between sections */
   --head-gap: clamp(48px, 6vw, 88px);                 /* section header -> section content */
   --label-gap: var(--space-5);                        /* "01 — LABEL" -> whatever follows, in EVERY section */
   --nav-h: 76px;

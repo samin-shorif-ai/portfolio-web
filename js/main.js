@@ -331,6 +331,7 @@
     var inner = document.createElement("span");
     while (line.firstChild) inner.appendChild(line.firstChild);
     line.appendChild(inner);
+    if (reduceMotion) return;
     gsap.fromTo(inner, { yPercent: 115 }, {
       yPercent: 0, duration: 1.2, ease: "expo.out", delay: i * 0.1,
       scrollTrigger: { trigger: line, start: "top 90%", once: true }
@@ -344,7 +345,7 @@
 
   function closeProject(p) {
     p.classList.remove("is-open");
-    p.querySelector(".project__head").setAttribute("aria-expanded", "false");
+    p.querySelector(".project__go").setAttribute("aria-expanded", "false");
     gsap.to(p.querySelector(".project__body"), {
       height: 0, duration: 0.55, ease: "power3.inOut",
       onComplete: function () { ScrollTrigger.refresh(); }
@@ -352,9 +353,9 @@
   }
 
   projects.forEach(function (p) {
-    var head = p.querySelector(".project__head");
+    var head = p.querySelector(".project__go");
     var body = p.querySelector(".project__body");
-    if (!isTouch) head.setAttribute("data-cursor", "VIEW");
+    if (!head || !body) return;   // cards with their own case-study page are plain links
 
     head.addEventListener("click", function () {
       var isOpen = p.classList.contains("is-open");
@@ -376,53 +377,77 @@
   });
 
   /* ============================================================
-     PHOTO STACK — a tap/click sends the front photo to the back
+     PHOTO FRAME — one framed photo; the next one is revealed upward over it, with a slow settle.
+     Click / tap or arrow keys: next. Swipe: either way.
      ============================================================ */
   var stackEl = document.getElementById("photoStack");
   if (stackEl) {
     var cards = Array.prototype.slice.call(stackEl.querySelectorAll(".photo-stack__card"));
     var countEl = document.getElementById("photoCount");
-    // where each place in the deck sits: 0 = front, then two peeking behind, then one hidden at the back
-    var SLOTS = [
-      { x: 0,   xPercent: 0, y: 0,   rotation: 0,    scale: 1,     opacity: 1 },
-      { x: 20,  xPercent: 0, y: -10, rotation: 3.5,  scale: 0.965, opacity: 1 },
-      { x: -22, xPercent: 0, y: -18, rotation: -3.5, scale: 0.93,  opacity: 0.9 },
-      { x: 0,   xPercent: 0, y: -24, rotation: 0,    scale: 0.9,   opacity: 0 }
-    ];
-    var order = cards.map(function (c, i) { return i; });   // card numbers, front to back
-    var shuffling = false;
+    var ticks = Array.prototype.slice.call(document.querySelectorAll("#photoTicks i"));
+    var current = 0;
+    var busy = false;
 
     function two(n) { return (n < 10 ? "0" : "") + n; }
-    function place(animate, skip) {
-      order.forEach(function (ci, pos) {
-        if (ci === skip) return;
-        var slot = Object.assign({}, SLOTS[Math.min(pos, SLOTS.length - 1)]);
-        // on a phone the fan is tighter: the back cards must not stick out past the screen edge,
-        // or the browser widens the whole page and it wobbles sideways
-        if (window.innerWidth < 520) { slot.x *= 0.4; slot.rotation *= 0.7; }
-        gsap.to(cards[ci], Object.assign({ zIndex: cards.length - pos, duration: animate ? 0.7 : 0,
-          ease: "expo.out", overwrite: "auto" }, slot));
-      });
-      cards.forEach(function (c, i) { c.setAttribute("aria-hidden", String(i !== order[0])); });
-      if (countEl) countEl.textContent = two(order[0] + 1) + " / " + two(cards.length);
+    function mark(i) {
+      cards.forEach(function (c, k) { c.setAttribute("aria-hidden", String(k !== i)); });
+      ticks.forEach(function (t, k) { t.classList.toggle("is-on", k === i); });
+      if (countEl) countEl.textContent = two(i + 1) + " / " + two(cards.length);
     }
-    place(false);
+    cards.forEach(function (c, i) {
+      gsap.set(c, { zIndex: i === 0 ? 2 : 1, clipPath: i === 0 ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" });
+    });
+    mark(0);
 
-    stackEl.addEventListener("click", function () {
-      if (shuffling || cards.length < 2) return;
-      var front = order.shift();
-      order.push(front);
-      if (reduceMotion) { place(false); return; }
-      shuffling = true;
-      place(true, front);   // the others step forward at once...
-      gsap.to(cards[front], {   // ...while the old front flies off, then waits unseen at the back
-        xPercent: 55, rotation: 10, opacity: 0, zIndex: cards.length + 1, duration: 0.35, ease: "power2.in",
+    function go(dir) {
+      if (busy || cards.length < 2) return;
+      var from = current;
+      var to = (current + dir + cards.length) % cards.length;
+      current = to;
+      mark(to);
+      if (reduceMotion) {
+        gsap.set(cards[from], { zIndex: 1, clipPath: "inset(100% 0% 0% 0%)" });
+        gsap.set(cards[to], { zIndex: 2, clipPath: "inset(0% 0% 0% 0%)" });
+        return;
+      }
+      busy = true;
+      var fromImg = cards[from].querySelector("img");
+      var toImg = cards[to].querySelector("img");
+      // next photo wipes up from the bottom edge (or down from the top when going back)
+      var hidden = dir > 0 ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)";
+      gsap.set(cards[to], { zIndex: 3, clipPath: hidden });
+      gsap.set(toImg, { scale: 1.22 });
+      var tl = gsap.timeline({
+        defaults: { ease: "power3.inOut" },
         onComplete: function () {
-          gsap.set(cards[front], Object.assign({ zIndex: 0 }, SLOTS[SLOTS.length - 1]));
-          shuffling = false;
+          gsap.set(cards[from], { zIndex: 1, clipPath: "inset(100% 0% 0% 0%)" });
+          gsap.set(fromImg, { scale: 1, yPercent: 0 });
+          gsap.set(cards[to], { zIndex: 2 });
+          busy = false;
         }
       });
+      tl.to(cards[to], { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9 }, 0)
+        .to(fromImg, { scale: 1.08, yPercent: dir > 0 ? -4 : 4, duration: 0.9 }, 0)
+        .to(toImg, { scale: 1, duration: 0.9, ease: "power2.out" }, 0);
+    }
+
+    stackEl.addEventListener("click", function () { go(1); });
+    stackEl.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
     });
+    // swipe: a clear horizontal drag moves the photo; the click that follows is swallowed
+    var swipeX = null, swiped = false;
+    stackEl.addEventListener("pointerdown", function (e) { swipeX = e.clientX; swiped = false; });
+    stackEl.addEventListener("pointerup", function (e) {
+      if (swipeX === null) return;
+      var dx = e.clientX - swipeX;
+      swipeX = null;
+      if (Math.abs(dx) > 40) { swiped = true; go(dx < 0 ? 1 : -1); }
+    });
+    stackEl.addEventListener("click", function (e) {
+      if (swiped) { e.stopImmediatePropagation(); swiped = false; }
+    }, true);
   }
 
   /* ============================================================

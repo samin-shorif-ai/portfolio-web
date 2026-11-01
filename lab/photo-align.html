@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Photo alignment — Samin Shorif</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: var(--fs-body-sm); line-height: 1.55; padding: var(--space-6) var(--gutter) var(--space-9); }
+    .wrap { width: min(1100px, 100%); margin-inline: auto; }
+    h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; margin-bottom: var(--space-3); }
+    .lead { color: var(--ink-dim); max-width: 60ch; margin-bottom: var(--space-7); }
+    .lead b { color: var(--ink); font-weight: 500; }
+
+    .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+    .item h2 { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--ink-dim); font-weight: 400; margin-bottom: var(--space-3); }
+
+    /* the frame is the real site's frame: 4:5, same radius, same formulas for zoom and position */
+    .frame { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-md); overflow: hidden; background: var(--panel); border: 1px solid var(--line-soft); cursor: grab; touch-action: none; user-select: none; }
+    .frame.is-drag { cursor: grabbing; }
+    .frame img {
+      position: absolute; object-fit: cover; pointer-events: none; -webkit-user-drag: none;
+      width: calc(var(--z, 1) * 100%); height: calc(var(--z, 1) * 100%);
+      left: calc((0.5 - var(--fx, 0.5) * var(--z, 1)) * 100%);
+      top: calc((0.5 - var(--fy, 0.5) * var(--z, 1)) * 100%);
+    }
+    .guides { position: absolute; inset: 0; pointer-events: none; display: none; }
+    body.show-guides .guides { display: block; }
+    .guides i { position: absolute; background: rgba(214, 251, 65, 0.55); }
+    .guides .v { left: 50%; top: 0; bottom: 0; width: 1px; }
+    .guides .h { left: 0; right: 0; height: 1px; }
+    .guides .h1 { top: 12%; }
+    .guides .h2 { top: 40%; }
+    .guides .tag { position: absolute; left: 6px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em; color: var(--accent); background: rgba(13, 14, 12, 0.7); padding: 1px 4px; border-radius: 3px; }
+
+    .ctl { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
+    .ctl label { font-family: var(--font-mono); font-size: var(--fs-micro); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--ink-dim); }
+    .ctl input[type=range] { flex: 1; accent-color: var(--accent); }
+    .ctl output { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--ink); min-width: 3.5em; text-align: right; }
+    .mini { font-family: var(--font-mono); font-size: var(--fs-micro); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--ink-dim); background: none; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 5px 12px; cursor: pointer; }
+    .mini:hover { color: var(--ink); border-color: var(--ink-faint); }
+
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+    .bar label { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink-dim); cursor: pointer; }
+    .bar input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
+    .copy { font-family: var(--font-mono); font-size: var(--fs-control); letter-spacing: var(--ls-control); text-transform: uppercase; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: var(--radius-pill); padding: 12px var(--space-5); cursor: pointer; }
+    .copy:hover { background: var(--ink); }
+    #out { display: block; width: 100%; margin-top: var(--space-4); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-4); font-family: var(--font-mono); font-size: 13px; line-height: 1.7; resize: none; }
+    .note { color: var(--ink-faint); font-size: 13px; margin-top: var(--space-3); max-width: 70ch; }
+
+    @media (max-width: 820px) { .row { grid-template-columns: 1fr; max-width: 360px; } }
+  </style>
+</head>
+<body class="show-guides">
+  <div class="wrap">
+    <h1>Align the photos</h1>
+    <p class="lead">
+      These are the three frames from your About section, side by side so you can match them.
+      <b>Drag</b> a photo to move it, <b>scroll</b> over it (or use the slider) to zoom.
+      The green lines are only a guide: one down the middle, one where the eyes usually look best, one near the top of the head.
+      When all three feel right, press <b>Copy</b> and paste it to me.
+    </p>
+
+    <div class="row" id="row"></div>
+
+    <div class="bar">
+      <label><input type="checkbox" id="guides" checked /> Show guide lines</label>
+      <button class="mini" id="reset" type="button">Back to the site's values</button>
+      <button class="copy" id="copy" type="button">Copy</button>
+    </div>
+    <textarea id="out" rows="4" readonly aria-label="Alignment values to paste to Claude"></textarea>
+    <p class="note">Your changes are kept in this browser only. They reach the website when you paste the values to me and I apply them.</p>
+  </div>
+
+  <script>
+    (function () {
+      // the values the site currently ships with (keep in step with the style="" on the photos in index.html)
+      var DEFAULTS = [
+        { name: "Photo 1 · denim jacket", src: "../assets/photos/samin-1-1080.webp", z: 1.6, fx: 0.5, fy: 0.318 },
+        { name: "Photo 2 · black T-shirt", src: "../assets/photos/samin-3-986.webp", z: 1, fx: 0.5, fy: 0.5 },
+        { name: "Photo 3 · garden bench", src: "../assets/photos/samin-4-1080.webp", z: 1.5, fx: 0.5, fy: 0.377 }
+      ];
+      var KEY = "photo-align-v1";
+      var ZMAX = 2.4;
+      var state;
+      try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+      if (!state || state.length !== DEFAULTS.length) state = DEFAULTS.map(function (d) { return { z: d.z, fx: d.fx, fy: d.fy }; });
+
+      var row = document.getElementById("row");
+      var out = document.getElementById("out");
+      var parts = [];
+
+      function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+      // keep the photo covering the whole frame: the focus point can't get closer to an edge than half a frame
+      function fit(s) {
+        s.z = clamp(s.z, 1, ZMAX);
+        var m = 0.5 / s.z;
+        s.fx = clamp(s.fx, m, 1 - m);
+        s.fy = clamp(s.fy, m, 1 - m);
+      }
+      function paint(i) {
+        var s = state[i], p = parts[i];
+        fit(s);
+        p.img.style.setProperty("--z", s.z);
+        p.img.style.setProperty("--fx", s.fx);
+        p.img.style.setProperty("--fy", s.fy);
+        p.range.value = s.z;
+        p.val.textContent = s.z.toFixed(2) + "×";
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+        report();
+      }
+      function report() {
+        out.value = state.map(function (s, i) {
+          return "Photo " + (i + 1) + ": --z:" + s.z.toFixed(2) + ";--fx:" + s.fx.toFixed(3) + ";--fy:" + s.fy.toFixed(3);
+        }).join("\n");
+      }
+
+      DEFAULTS.forEach(function (d, i) {
+        var item = document.createElement("div");
+        item.className = "item";
+        item.innerHTML =
+          '<h2>' + d.name + '</h2>' +
+          '<div class="frame"><img src="' + d.src + '" alt="" draggable="false" />' +
+          '<div class="guides" aria-hidden="true"><i class="v"></i><i class="h h1"></i><i class="h h2"></i>' +
+          '<span class="tag" style="top:calc(12% + 3px)">TOP OF HEAD</span><span class="tag" style="top:calc(40% + 3px)">EYES</span></div></div>' +
+          '<div class="ctl"><label for="z' + i + '">Zoom</label><input id="z' + i + '" type="range" min="1" max="' + ZMAX + '" step="0.01" /><output></output></div>';
+        row.appendChild(item);
+        var frame = item.querySelector(".frame");
+        var p = { frame: frame, img: frame.querySelector("img"), range: item.querySelector("input"), val: item.querySelector("output") };
+        parts.push(p);
+
+        // drag to move: the photo follows the pointer, so the focus point moves the other way
+        var drag = null;
+        frame.addEventListener("pointerdown", function (e) {
+          drag = { x: e.clientX, y: e.clientY };
+          frame.setPointerCapture(e.pointerId);
+          frame.classList.add("is-drag");
+        });
+        frame.addEventListener("pointermove", function (e) {
+          if (!drag) return;
+          var s = state[i], r = frame.getBoundingClientRect();
+          s.fx -= (e.clientX - drag.x) / (r.width * s.z);
+          s.fy -= (e.clientY - drag.y) / (r.height * s.z);
+          drag.x = e.clientX; drag.y = e.clientY;
+          paint(i);
+        });
+        function end() { drag = null; frame.classList.remove("is-drag"); }
+        frame.addEventListener("pointerup", end);
+        frame.addEventListener("pointercancel", end);
+        frame.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          state[i].z *= Math.exp(-e.deltaY * 0.0015);
+          paint(i);
+        }, { passive: false });
+        p.range.addEventListener("input", function () { state[i].z = parseFloat(p.range.value); paint(i); });
+        paint(i);
+      });
+
+      document.getElementById("guides").addEventListener("change", function (e) {
+        document.body.classList.toggle("show-guides", e.target.checked);
+      });
+      document.getElementById("reset").addEventListener("click", function () {
+        state = DEFAULTS.map(function (d) { return { z: d.z, fx: d.fx, fy: d.fy }; });
+        state.forEach(function (_, i) { paint(i); });
+      });
+      document.getElementById("copy").addEventListener("click", function (e) {
+        var btn = e.currentTarget;
+        function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(out.value).then(done);
+        else { out.select(); document.execCommand("copy"); done(); }
+      });
+    })();
+  </script>
+</body>
+</html>

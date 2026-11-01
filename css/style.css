@@ -299,13 +299,14 @@ html.hide-native-cursor * { cursor: none !important; }
 .btn__text, .btn__arrow, .btn__icon { position: relative; z-index: 1; }
 .btn__arrow { transition: transform 0.35s var(--ease-out); }
 .btn:hover .btn__arrow { transform: translate(2px, -2px); }
-.btn--down:hover .btn__arrow { transform: translateY(3px); }
 
 .btn--fill { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .btn--fill::before { background: var(--ink); }
 .btn--fill:hover { color: var(--bg); }
 
 .btn--small { padding: 11px var(--space-5); font-size: var(--fs-label); }
+/* the one persistent call to action: lime-filled, so it is the first thing the eye lands on in the bar */
+.nav__cta { padding: 13px var(--space-5); gap: var(--space-2); }
 .btn--big { padding: 22px 36px; }
 .btn--big .btn__icon { width: var(--icon-lg); height: var(--icon-lg); }
 
@@ -431,7 +432,6 @@ html.hide-native-cursor * { cursor: none !important; }
   color: var(--ink-dim);
   font-size: clamp(15px, 1.2vw, 18px);
 }
-.hero__actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
 /* ============================================================
    SECTION HEADS — one pattern everywhere:
@@ -471,51 +471,78 @@ html.hide-native-cursor * { cursor: none !important; }
    PROJECTS
    ============================================================ */
 .work { background: var(--bg); }
-.work__list { border-top: 1px solid var(--line); counter-reset: project; }
+.work__list { display: grid; gap: clamp(16px, 2vw, 28px); counter-reset: project; }
 
 /* numbering is automatic: hidden drafts are skipped, so publishing one renumbers the list */
-.project { border-bottom: 1px solid var(--line); counter-increment: project; }
+.project {
+  counter-increment: project;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--dur-base);
+}
 .project[hidden] { display: none; }
+.project:hover, .project:focus-within { border-color: var(--accent-line); }
 .project__index::before { content: counter(project, decimal-leading-zero); }
 
-.project__head {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 64px 1fr 220px 48px;
-  align-items: center;
-  gap: clamp(16px, 2.5vw, 40px);
-  padding-block: clamp(26px, 3.4vw, 44px);
-  text-align: left;
+/* ---- the card: everything a visitor needs to decide is on show, and the button is the card's last word ---- */
+.project__card {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 31vw, 440px);
+  grid-template-areas: "info visual" "foot visual";
+  column-gap: clamp(28px, 4.5vw, 72px);
+  row-gap: var(--space-6);
+  padding: clamp(24px, 3.4vw, 48px);
+  cursor: pointer;
 }
+.project__info { grid-area: info; display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.project__foot { grid-area: foot; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); }
 
 .project__index { color: var(--ink-faint); font-size: var(--fs-control); transition: color 0.3s; }
+.project__card:hover .project__index { color: var(--accent); }
 
-.project__title-wrap { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+/* index + status chip + category, always visible, also on phones */
+.project__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.project__tags { font-size: var(--fs-micro); }
+
 .project__title {
   font-family: var(--font-display); font-weight: 600;
   font-size: var(--fs-h3);
   line-height: 1.05;
   text-transform: uppercase;
-  transition: transform 0.5s var(--ease-out), color var(--dur-base);
 }
-/* status chip + category + one proof number, always visible — also on phones */
-.project__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
-.project__tags { font-size: var(--fs-micro); }
-.project__figure { font-size: var(--fs-micro); color: var(--ink); }
+.project__info .project__summary { max-width: 52ch; }
+.project__info .project__quote blockquote { font-size: clamp(17px, 1.5vw, 21px); }
 
 .project__visual {
-  width: 220px; height: 150px;
+  grid-area: visual; align-self: center;
+  aspect-ratio: 200 / 140;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: var(--panel);
-  padding: var(--space-3);
+  background: var(--bg);
+  padding: var(--space-4);
   transform: rotate(2.5deg) scale(0.96);
-  opacity: 0.75;
+  opacity: 0.8;
   transition: transform 0.55s var(--ease-out), opacity var(--dur-base), border-color var(--dur-base);
   overflow: hidden;
 }
 .project__visual svg { width: 100%; height: 100%; }
+.project__card:hover .project__visual { transform: none; opacity: 1; border-color: var(--accent-line); }
+
+/* The button is a real link (or button), and its ::after stretches over the whole card,
+   so the card is clickable everywhere. It is static, so the stretch is sized by .project__card. */
+.project__go { display: inline-flex; border-radius: var(--radius-pill); }
+.project__go::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-lg); }
+.project__go:focus-visible { outline: none; }
+.project__go:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+.project__go .btn { min-height: 52px; padding-inline: var(--space-6); }
+/* the card is the hover target, so the button fills wherever the pointer is on it */
+.project__card:hover .btn::before { transform: translateY(0); }
+.project__card:hover .btn { color: var(--accent-ink); border-color: var(--accent); }
+.project__card:hover .btn--fill { color: var(--bg); }
+.btn--go .btn__arrow { transition: transform 0.35s var(--ease-out); }
+.project__card:hover .btn--go .btn__arrow { transform: translateX(4px); }
 
 .sv-panel    { fill: rgba(232,230,225,0.05); stroke: rgba(232,230,225,0.16); }
 .sv-chip     { fill: var(--accent-wash);  stroke: var(--accent-line); }
@@ -533,39 +560,25 @@ html.hide-native-cursor * { cursor: none !important; }
 .sv-led      { fill: var(--accent); }
 .sv-led-dim  { fill: rgba(214,251,65,0.3); }
 
-.project__toggle {
-  width: 44px; height: 44px;
-  border: 1px solid var(--line); border-radius: 50%;
-  position: relative;
-  justify-self: end;
-  transition: background 0.35s, border-color 0.35s, transform 0.45s var(--ease-out);
-}
+/* "See what's inside": a plus that turns into a cross, and a label that follows the state */
+.project__toggle { position: relative; width: 14px; height: 14px; z-index: 1; transition: transform 0.45s var(--ease-out); }
 .project__toggle i {
   position: absolute; top: 50%; left: 50%;
-  width: 14px; height: 2px;
-  background: var(--ink);
+  width: 14px; height: 1.5px;
+  background: currentColor;
   transform: translate(-50%, -50%);
-  transition: transform 0.45s var(--ease-out), background 0.35s;
 }
 .project__toggle i:last-child { transform: translate(-50%, -50%) rotate(90deg); }
-
-.project__head:hover .project__index { color: var(--accent); }
-.project__head:hover .project__title { transform: translateX(12px); }
-.project__head:hover .project__visual {
-  transform: rotate(0deg) scale(1);
-  opacity: 1;
-  border-color: var(--accent-line);
-}
-.project__head:hover .project__toggle { border-color: var(--accent); }
-
-.project.is-open .project__toggle { background: var(--accent); border-color: var(--accent); transform: rotate(135deg); }
-.project.is-open .project__toggle i { background: var(--accent-ink); }
+.project.is-open .project__toggle { transform: rotate(135deg); }
+.go-close, .project.is-open .go-open { display: none; }
+.project.is-open .go-close { display: inline; }
 
 .project__body { height: 0; overflow: hidden; }
 .project__body-inner {
-  display: flex; gap: clamp(24px, 4vw, 72px);
-  padding: var(--space-1) 0 clamp(28px, 3.5vw, 48px) clamp(0px, 6vw, 104px);
-  flex-wrap: wrap;
+  display: flex; gap: clamp(24px, 4vw, 72px); flex-wrap: wrap;
+  margin-inline: clamp(24px, 3.4vw, 48px);
+  padding-block: var(--space-6) clamp(24px, 3.4vw, 48px);
+  border-top: 1px solid var(--line-soft);
 }
 /* ---- case-study body: summary → proof → Problem/Before/Built/Result → quote ---- */
 .project__main {
@@ -675,58 +688,75 @@ html.hide-native-cursor * { cursor: none !important; }
    ============================================================ */
 .about { background: var(--bg-soft); }
 
+/* editorial split: the statement sits above the text in the right column, beside the photo */
 .about__statement {
   font-family: var(--font-display); font-weight: 500;
   font-size: var(--fs-statement);
-  line-height: 1.18;
-  max-width: 1180px;
-  margin-bottom: clamp(56px, 7vw, 110px);
+  line-height: 1.2;
+  max-width: 22em;
+  text-wrap: balance;
 }
 .about__statement .word { opacity: 0.14; display: inline-block; }
 
 .about__grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(40px, 6vw, 96px);
+  grid-template-columns: clamp(260px, 25vw, 360px) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 120px);
   align-items: start;
 }
 .about__body { display: flex; flex-direction: column; gap: clamp(36px, 4vw, 56px); }
 .about__text { color: var(--ink-dim); margin-bottom: 22px; max-width: 560px; }
 .about__text strong { color: var(--ink); font-weight: 500; }
 
-/* ---- photo stack: tap/click sends the front photo to the back ----
-   Cards are positioned by main.js (GSAP). Without JS only the first photo shows. */
-.about__media { position: relative; }
+/* ---- photo frame: one photo at a time, the next is revealed over it (main.js) ----
+   Without JS only the first photo shows. */
+.about__media { position: relative; width: 100%; }
 .photo-stack {
   position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.75);
   cursor: pointer;
-  touch-action: manipulation;
+  touch-action: pan-y;
 }
 .photo-stack__card {
   position: absolute; inset: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--line-soft);
   background: var(--panel);
-  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
-  will-change: transform, opacity;
+  will-change: clip-path;
 }
+/* Per-photo alignment, set inline on each <img> and tuned in lab/photo-align.html:
+   --z  zoom (1 = whole photo, 1.5 = a 1.5x closer crop)
+   --fx / --fy  the point of the photo (0 to 1) that sits at the centre of the frame
+   Used instead of object-position because every photo is already 4:5, so there is nothing to slide. */
 .photo-stack__card img {
-  width: 100%; height: 100%;
+  position: absolute;
+  max-width: none;              /* the global img { max-width: 100% } would stop the zoom at 1x */
+  width: calc(var(--z, 1) * 100%); height: calc(var(--z, 1) * 100%);
+  left: calc((0.5 - var(--fx, 0.5) * var(--z, 1)) * 100%);
+  top: calc((0.5 - var(--fy, 0.5) * var(--z, 1)) * 100%);
   object-fit: cover;
   pointer-events: none;
   user-select: none; -webkit-user-drag: none;
+  will-change: transform;
 }
+.photo-stack::after {           /* hairline over the photos, so every frame has the same edge */
+  content: ""; position: absolute; inset: 0; z-index: 10;
+  border-radius: inherit; border: 1px solid var(--line-soft);
+  pointer-events: none;
+}
+.photo-stack:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 html:not(.js) .photo-stack__card:nth-child(n+2) { display: none; }
-.about__portrait-cap {
-  margin-top: var(--space-5);
-  display: flex; justify-content: space-between; align-items: center; gap: var(--space-4);
-  font-size: var(--fs-micro);
+/* which-photo marker: three short, faint dashes under the frame. Present for anyone who looks, not for anyone who doesn't. */
+.photo-ticks { display: flex; gap: var(--space-1); margin-top: var(--space-3); }
+.photo-ticks i {
+  width: 14px; height: 2px; border-radius: 1px; background: var(--line);
+  transition: background var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out);
 }
-.about__portrait-cap > span:last-child { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); }
+.photo-ticks i.is-on { width: 22px; background: var(--ink-faint); }
 
 .about__facts {
   display: grid; grid-template-columns: 1fr 1fr;
@@ -839,33 +869,64 @@ html:not(.js) .photo-stack__card:nth-child(n+2) { display: none; }
 .stack__group-items { color: var(--ink-dim); font-size: 15px; line-height: 1.7; }
 
 /* ============================================================
-   CONTACT
+   CONTACT — headline across, then a two-column band:
+   the reason (note) on the left, the decision (three channels) on the right
    ============================================================ */
-.contact { background: var(--bg-soft); }
+.contact { background: var(--bg-soft); padding-bottom: var(--space-9); }
 .contact__title {
   font-family: var(--font-display); font-weight: 700;
   font-size: var(--fs-display-contact);
   line-height: 0.95;
   text-transform: uppercase;
   letter-spacing: var(--ls-display);
-  margin-bottom: clamp(32px, 4vw, 56px);
+  margin-bottom: var(--head-gap);
 }
-.contact__line { display: block; overflow: hidden; padding-block: 0.05em; }
+.contact__line { display: block; overflow: hidden; padding-block: 0.05em; white-space: nowrap; }
 .contact__line > span { display: block; }
 .contact__line--accent { color: var(--accent); }
 
-.contact__note { max-width: 560px; color: var(--ink-dim); }
+.contact__band {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr);
+  column-gap: var(--space-8);
+  align-items: stretch;
+}
+.contact__words { display: flex; flex-direction: column; align-items: flex-start; }
+.contact__note {
+  max-width: 30em;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--ink);
+  text-wrap: pretty;
+}
 .contact__aside {
-  max-width: 560px; color: var(--ink-dim);
+  max-width: 34em;
+  color: var(--ink-dim);
   font-size: 15px;
   margin-top: var(--space-3);
-  margin-bottom: clamp(36px, 4vw, 56px);
+  margin-bottom: var(--space-5);
 }
 
+/* kept for gymdesk/index.html, which still uses a row of two buttons */
 .contact__actions { display: flex; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-4); }
-.contact__email { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: clamp(40px, 5vw, 64px); }
+
+/* ---------- the three channels: one stack, one width, one height ---------- */
+.contact__channels { display: flex; flex-direction: column; gap: var(--space-3); }
+.contact__channel {
+  width: 100%;
+  min-height: 64px;
+  padding: 0 var(--space-5);
+  gap: var(--space-3);
+  justify-content: center;
+  transition: color var(--dur-base) var(--ease-out), border-color var(--dur-base), transform 140ms var(--ease-out);
+}
+.contact__channel .btn__icon { width: var(--icon-lg); height: var(--icon-lg); }
+.contact__channel:active { transform: scale(0.98); }
+
+.contact__channel--outline { border-color: var(--ink-faint); color: var(--ink); }
+
 /* addresses read better in their real case; centered so "Copied" doesn't jump around */
-.btn--email { text-transform: none; letter-spacing: 0.04em; justify-content: center; }
+.btn--email { text-transform: none; letter-spacing: 0.04em; }
 /* phones show a mail icon (tap opens the mail app); computers show a copy icon (click copies) */
 .btn--email .icon-copy, .btn--email .icon-check { display: none; }
 @media (hover: hover) and (pointer: fine) {
@@ -873,42 +934,56 @@ html:not(.js) .photo-stack__card:nth-child(n+2) { display: none; }
   .btn--email .icon-copy { display: block; }
 }
 .btn--email.is-copied .icon-mail, .btn--email.is-copied .icon-copy { display: none; }
-.btn--email.is-copied .icon-check { display: block; }
+.btn--email.is-copied .icon-check { display: block; color: var(--accent); }
+.btn--email.is-copied:hover .icon-check { color: inherit; }
 
-.contact__socials { display: flex; gap: 28px; }
+/* ---------- social links: readable, full ink, 44px targets ---------- */
+.contact__socials {
+  display: grid; grid-template-columns: repeat(2, max-content);   /* two links per column */
+  column-gap: var(--space-8); row-gap: var(--space-2);
+  margin-top: auto;
+}
 .contact__socials a {
-  display: inline-flex; align-items: center; gap: 9px;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: 44px;
   font-family: var(--font-mono); font-size: var(--fs-control);
   letter-spacing: var(--ls-label); text-transform: uppercase;
   color: var(--ink-dim);
-  padding: var(--space-2) 0;
   position: relative;
-  transition: color 0.3s;
+  transition: color var(--dur-fast) ease;
 }
 .contact__socials a::after {
-  content: ""; position: absolute; left: 0; bottom: 0;
+  content: ""; position: absolute; left: 0; bottom: 8px;
   width: 100%; height: 1px; background: var(--accent);
   transform: scaleX(0); transform-origin: right;
   transition: transform var(--dur-base) var(--ease-out);
 }
-.contact__socials a:hover { color: var(--ink); }
-.contact__socials a:hover::after { transform: scaleX(1); transform-origin: left; }
+@media (hover: hover) and (pointer: fine) {
+  .contact__socials a:hover { color: var(--ink); }
+  .contact__socials a:hover::after { transform: scaleX(1); transform-origin: left; }
+}
 
 /* ============================================================
-   FOOTER
+   FOOTER — one quiet line on the same field as the close above it
    ============================================================ */
 .footer {
   border-top: 1px solid var(--line-soft);
   padding-block: 28px;
-  background: var(--bg);
+  background: var(--bg-soft);
 }
 .footer__inner {
   display: flex; justify-content: space-between; align-items: center;
   gap: var(--space-4); flex-wrap: wrap;
 }
-.footer__time { color: var(--ink-faint); }
-.footer__top { display: inline-flex; align-items: center; gap: var(--space-2); transition: color 0.3s; }
-.footer__top:hover { color: var(--accent); }
+.footer__inner > p { font-size: var(--fs-control); color: var(--ink-dim); }   /* contrast 5.9:1 (was 3.3:1, failed AA) */
+.footer__top {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: 44px;
+  font-size: var(--fs-control);
+  color: var(--ink);
+  transition: color var(--dur-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) { .footer__top:hover { color: var(--accent); } }
 
 /* ============================================================
    REVEAL DEFAULTS (JS adds motion; keep visible without JS)
@@ -920,14 +995,20 @@ html:not(.js) .photo-stack__card:nth-child(n+2) { display: none; }
    RESPONSIVE
    ============================================================ */
 @media (max-width: 1100px) {
-  .project__head { grid-template-columns: 48px 1fr 180px 44px; }
-  .project__visual { width: 180px; height: 124px; }
   .stack__layout { grid-template-columns: 1fr; gap: var(--space-8); }
   .stack__sphere { width: min(480px, 88vw); }
 }
 
 @media (max-width: 820px) {
-  .nav__links, .nav__cta { display: none; }
+  .nav__links { display: none; }
+  /* phones: "Let's talk" stays next to the burger, but as a compact pill (label only, tighter tracking)
+     so it reads as a button, not a banner */
+  .nav__cta {
+    margin-left: auto; margin-right: var(--space-1);
+    min-height: 36px; padding: 0 var(--space-4);
+    letter-spacing: 0.08em;
+  }
+  .nav__cta .btn__arrow { display: none; }
   .nav__burger { display: block; }
   .nav__logo-text { display: none; }
 
@@ -935,28 +1016,28 @@ html:not(.js) .photo-stack__card:nth-child(n+2) { display: none; }
   .hero__bottom { flex-wrap: wrap; gap: var(--space-3); }
 
   .about__grid { grid-template-columns: 1fr; }
-  /* explicit width: with only auto margins the box shrinks to the caption until the photo
-     arrives, so the reserved space is too small and the page jumps mid-scroll */
-  .about__media { width: 100%; max-width: 440px; margin-inline: auto; }
+  /* flush with the text column (it used to be centred and narrower, so its edge matched nothing) */
+  .about__media { width: 100%; max-width: 360px; }
 
-  .project__head {
-    grid-template-columns: 40px 1fr 44px;
-    grid-template-areas: "index title toggle" "visual visual visual";
+  .project__card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "info" "visual" "foot";
     row-gap: var(--space-5);
   }
-  .project__index { grid-area: index; }
-  .project__title-wrap { grid-area: title; }
-  .project__toggle { grid-area: toggle; width: 38px; height: 38px; }
-  .project__visual {
-    grid-area: visual;
-    width: 100%; height: 170px;
-    transform: none; opacity: 1;
-  }
-  .project__body-inner { padding-left: 0; }
+  .project__visual { transform: none; opacity: 1; width: 100%; max-width: 440px; }
+  .project__go, .project__go .btn { width: 100%; }
+  .project__go .btn { justify-content: center; }
+  .project__body-inner { padding-top: var(--space-5); }
 
   .lab__grid { grid-template-columns: 1fr; max-width: 560px; }
 
-  .contact__actions .btn--big { width: 100%; justify-content: center; }
+  .contact__actions .btn--big { width: 100%; justify-content: center; }  /* gymdesk */
+  .contact__band { grid-template-columns: 1fr; row-gap: 0; }
+  .contact__words { display: contents; }        /* lets the channels sit between the text and the socials */
+  .contact__note { order: 1; }
+  .contact__aside { order: 2; margin-bottom: var(--space-7); }
+  .contact__channels { order: 3; max-width: 520px; margin-bottom: var(--space-6); }
+  .contact__socials { order: 4; margin-top: 0; }
 }
 
 @media (max-width: 520px) {
@@ -964,18 +1045,23 @@ html:not(.js) .photo-stack__card:nth-child(n+2) { display: none; }
   .container { width: calc(100% - 40px); }
   .hero__id { flex-direction: column; }
   .hero__id li + li::before { display: none; }
-  .hero__actions { width: 100%; flex-direction: column; }
-  .hero__actions .btn { width: 100%; justify-content: center; }
   .about__facts { grid-template-columns: 1fr; }
   .stack__group { grid-template-columns: 1fr; gap: var(--space-2); }
   .sphere-item { width: 44px; height: 44px; border-radius: var(--radius-sm); }
   .sphere-item img { width: 20px; height: 20px; }
   .btn--big { padding: 18px var(--space-5); font-size: var(--fs-label); }
-  .contact__socials { flex-wrap: wrap; gap: 18px; }
-  .contact__email .btn { flex: 1 1 auto; justify-content: center; }
+  .contact__title { font-size: clamp(34px, 10.5vw, 48px); }
+  .contact__line { white-space: normal; }       /* line 1 wraps to LET'S BUILD / SOMETHING here, on purpose */
+  .contact__note { font-size: var(--fs-body-sm); }
+  .contact__channels { max-width: none; }
+  .contact__channel { min-height: 56px; padding: 0 var(--space-4); }
+  .btn--email { white-space: normal; }
+  .contact__socials { column-gap: var(--space-7); }
+  .contact { padding-bottom: var(--space-8); }
+  .footer__inner { gap: 0 var(--space-4); }
+  .footer__top { display: none; }                  /* phones: no "back to top"; © left, tagline right */
   .project__case > div { grid-template-columns: 1fr; gap: 6px; }
   .preloader__tag { letter-spacing: 0.2em; }
-  .footer__inner { justify-content: center; text-align: center; }
 }
 
 /* ============================================================
@@ -988,4 +1074,5 @@ html:not(.js) .photo-stack__card:nth-child(n+2) { display: none; }
     transition-duration: 0.01ms !important;
   }
   .js [data-reveal], .js [data-hero-fade] { opacity: 1; transform: none; }
+  .contact__channel:active { transform: none; }
 }
