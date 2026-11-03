@@ -80,6 +80,16 @@ h1, h2, h3, .project__title, .about__statement, .contact__title, .project__quote
   position: fixed; inset: 0; z-index: var(--z-preloader);
   background: var(--bg);
   display: flex; align-items: center; justify-content: center;
+  will-change: transform;
+}
+/* the curtain's lower edge: a dome hanging below the panel. main.js grows it while the curtain lifts,
+   so the middle trails the sides (a curtain being pulled up by its corners) */
+.preloader::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%;
+  height: var(--curtain-bulge, 0px);
+  background: var(--bg);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  pointer-events: none;
 }
 .preloader__inner { text-align: center; overflow: hidden; padding-inline: var(--space-5); }
 .preloader__name {
@@ -707,6 +717,18 @@ html.hide-native-cursor * { cursor: none !important; }
 .about__body { display: flex; flex-direction: column; gap: clamp(36px, 4vw, 56px); }
 .about__text { color: var(--ink-dim); margin-bottom: 22px; max-width: 560px; }
 .about__text strong { color: var(--ink); font-weight: 500; }
+.about__col .about__text:last-child { margin-bottom: 0; }
+
+/* Layout B: the photo row ends with the photo; tools and background run full width underneath,
+   so there is no empty column below the photo. A hairline above, no boxes: it should read as prose. */
+.about__more {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(40px, 7vw, 120px);
+  margin-top: clamp(48px, 6vw, 88px);
+  padding-top: clamp(28px, 3vw, 44px);
+  border-top: 1px solid var(--line-soft);
+}
+.about__more .about__text { max-width: 520px; }
 
 /* ---- photo frame: one photo at a time, the next is revealed over it (main.js) ----
    Without JS only the first photo shows. */
@@ -757,116 +779,6 @@ html:not(.js) .photo-stack__card:nth-child(n+2) { display: none; }
   transition: background var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out);
 }
 .photo-ticks i.is-on { width: 22px; background: var(--ink-faint); }
-
-.about__facts {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--line-soft);
-  border: 1px solid var(--line-soft);
-}
-.fact {
-  background: var(--bg-soft);
-  padding: clamp(20px, 2.4vw, 34px);
-  transition: background var(--dur-base);
-}
-.fact:hover { background: var(--panel); }
-.fact__label { color: var(--accent); margin-bottom: var(--space-3); font-size: var(--fs-micro); }
-.fact__value { font-size: 15px; line-height: 1.55; color: var(--ink); }
-
-/* ============================================================
-   STACK
-   ============================================================ */
-.stack { overflow: hidden; }
-
-.stack__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: clamp(40px, 6vw, 100px);
-  align-items: center;
-}
-
-.stack__sphere-wrap { position: relative; }
-.stack__sphere {
-  position: relative;
-  width: min(560px, 100%);
-  aspect-ratio: 1 / 1;
-  margin-inline: auto;
-  cursor: grab;
-  /* a vertical swipe scrolls the page (it used to be swallowed by the sphere); a sideways drag spins it */
-  touch-action: pan-y;
-}
-.stack__sphere:active { cursor: grabbing; }
-.stack__sphere::before {
-  content: "";
-  position: absolute; inset: 8%;
-  border-radius: 50%;
-  border: 1px dashed var(--line-soft);
-  pointer-events: none;
-}
-.stack__sphere::after {
-  content: "";
-  position: absolute; inset: 26%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(214, 251, 65, 0.07) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.stack__web {
-  position: absolute; inset: 0; z-index: 0;
-  width: 100%; height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.stack__web line {
-  stroke: var(--accent);
-  stroke-width: 1;
-  stroke-linecap: round;
-}
-
-.sphere-item {
-  position: absolute; top: 50%; left: 50%;
-  width: 56px; height: 56px;
-  display: grid; place-items: center;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  will-change: transform, opacity;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.sphere-item img {
-  width: 26px; height: 26px;
-  pointer-events: none;
-  -webkit-user-drag: none;
-}
-.sphere-item span {
-  font-family: var(--font-mono); font-size: var(--fs-control);
-  color: var(--ink); letter-spacing: 0.05em;
-}
-
-/* under the sphere: "drag to spin", or (on a phone, after a tap) the name of the tapped tool */
-.stack__hint {
-  text-align: center; margin-top: var(--space-4);
-  color: var(--ink-faint); font-size: var(--fs-micro);
-  min-height: 1.6em;
-  transition: color var(--dur-fast);
-}
-.stack__hint.is-name { color: var(--accent); }
-
-.stack__lists { display: flex; flex-direction: column; }
-.stack__group {
-  padding-block: clamp(18px, 2vw, 26px);
-  border-bottom: 1px solid var(--line-soft);
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 18px;
-  align-items: baseline;
-  transition: padding-left var(--dur-base) var(--ease-out);
-}
-.stack__group:first-child { border-top: 1px solid var(--line-soft); }
-.stack__group:hover { padding-left: 10px; }
-.stack__group-label { color: var(--accent); font-size: var(--fs-micro); }
-.stack__group-items { color: var(--ink-dim); font-size: 15px; line-height: 1.7; }
 
 /* ============================================================
    CONTACT — headline across, then a two-column band:
@@ -995,8 +907,6 @@ html:not(.js) .photo-stack__card:nth-child(n+2) { display: none; }
    RESPONSIVE
    ============================================================ */
 @media (max-width: 1100px) {
-  .stack__layout { grid-template-columns: 1fr; gap: var(--space-8); }
-  .stack__sphere { width: min(480px, 88vw); }
 }
 
 @media (max-width: 820px) {
@@ -1016,6 +926,7 @@ html:not(.js) .photo-stack__card:nth-child(n+2) { display: none; }
   .hero__bottom { flex-wrap: wrap; gap: var(--space-3); }
 
   .about__grid { grid-template-columns: 1fr; }
+  .about__more { grid-template-columns: 1fr; }
   /* flush with the text column (it used to be centred and narrower, so its edge matched nothing) */
   .about__media { width: 100%; max-width: 360px; }
 
@@ -1044,11 +955,11 @@ html:not(.js) .photo-stack__card:nth-child(n+2) { display: none; }
   body { font-size: var(--fs-body-sm); }
   .container { width: calc(100% - 40px); }
   .hero__id { flex-direction: column; }
+  /* phone hero: the name runs the full width of the screen (SHORIF is the widest line), and the hero stops
+     at 600px, so a tall phone doesn't get a screenful of empty space between the title and the identity line */
+  .hero { min-height: min(calc(100svh - var(--hero-peek)), 600px); }
+  .hero__title { font-size: calc((100vw - 40px) / 3.8); }   /* SHORIF measures 3.73em: this fills the container with a little slack */
   .hero__id li + li::before { display: none; }
-  .about__facts { grid-template-columns: 1fr; }
-  .stack__group { grid-template-columns: 1fr; gap: var(--space-2); }
-  .sphere-item { width: 44px; height: 44px; border-radius: var(--radius-sm); }
-  .sphere-item img { width: 20px; height: 20px; }
   .btn--big { padding: 18px var(--space-5); font-size: var(--fs-label); }
   .contact__title { font-size: clamp(34px, 10.5vw, 48px); }
   .contact__line { white-space: normal; }       /* line 1 wraps to LET'S BUILD / SOMETHING here, on purpose */

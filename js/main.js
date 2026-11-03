@@ -153,15 +153,23 @@
     if (preloader) preloader.style.display = "none";
     finishLoad();
   } else {
-    // 1.8s total, curtain fully gone at the end: name rises (0.8s), the line fades in under it,
-    // a short hold so it can be read, then the curtain lifts (0.7s). The hero starts animating
-    // while the curtain is still moving.
+    // name rises (0.8s), the line fades in under it, a short hold so it can be read, then the curtain lifts
+    // (1.05s, 2.15s in total). Its lower edge bulges while it moves, so the middle trails the sides.
+    // It has to travel its own bulge as well as the screen height, or the dome would stay visible at the top.
+    // The hero starts animating once the curtain is a third of the way up.
+    var vh = window.innerHeight;
+    var bulge = Math.round(vh * 0.16);
+    var curtain = { b: 0 };
     gsap.timeline({ onComplete: function () { preloader.style.display = "none"; } })
       .to(".preloader__name", { y: 0, yPercent: 0, duration: 0.8, ease: "expo.out", startAt: { yPercent: 110 } })
       .to(".preloader__tag", { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.25)
-      .to(".preloader__inner", { opacity: 0, duration: 0.25, ease: "power1.out" }, 1.1)
-      .to(preloader, { yPercent: -100, duration: 0.7, ease: "expo.inOut" }, 1.1)
-      .add(finishLoad, 1.3);
+      .to(".preloader__inner", { opacity: 0, duration: 0.3, ease: "power1.out" }, 1.1)
+      .to(preloader, { y: -(vh + bulge), duration: 1.05, ease: "power4.inOut" }, 1.1)
+      .to(curtain, {
+        b: bulge, duration: 0.6, ease: "power2.out",
+        onUpdate: function () { preloader.style.setProperty("--curtain-bulge", curtain.b.toFixed(1) + "px"); }
+      }, 1.1)
+      .add(finishLoad, 1.45);
   }
 
   /* ============================================================
@@ -463,197 +471,6 @@
         yTo((e.clientY - (r.top + r.height / 2)) * 0.35);
       });
       el.addEventListener("mouseleave", function () { xTo(0); yTo(0); });
-    });
-  }
-
-  /* ============================================================
-     TECH SPHERE — 3D rotating icon cloud (DOM-based)
-     ============================================================ */
-  var TOOLS = [
-    ["Next.js", "nextdotjs"],       ["Tailwind CSS", "tailwindcss"],
-    ["Supabase", "supabase"],       ["MongoDB", "mongodb"],
-    ["Vercel", "vercel"],           ["Netlify", "netlify"],
-    ["Claude API", "anthropic"],    ["n8n", "n8n"],
-    ["Make", "make"],               ["Zapier", "zapier"],
-    ["Excalidraw", "excalidraw"],   ["PostHog", "posthog"],
-    ["Docker", "docker"],           ["Google Cloud", "googlecloud"],
-    ["Git", "git"],                 ["GitHub", "github"],
-    ["Hugging Face", "huggingface"],["Notion", "notion"],
-    ["Postman", "postman"],         ["Linear", "linear"],
-    ["Ngrok", "ngrok"],             ["Blender", "blender"],
-    ["DaVinci Resolve", "davinciresolve"], ["GIMP", "gimp"]
-  ];
-
-  var sphereEl = document.getElementById("sphere");
-  if (sphereEl) {
-    var SVGNS = "http://www.w3.org/2000/svg";
-
-    var items = TOOLS.map(function (tool, i) {
-      var div = document.createElement("div");
-      div.className = "sphere-item";
-      div.setAttribute("data-tip", tool[0]);   // the cursor pill on a computer; tap-to-name on a phone
-
-      var img = document.createElement("img");
-      img.alt = tool[0];
-      img.loading = "lazy";
-      img.src = "https://cdn.simpleicons.org/" + tool[1] + "/e8e6e1";
-      img.onerror = function () {
-        var initials = tool[0].replace(/[^A-Za-z0-9 ]/g, "").split(" ")
-          .map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase();
-        var span = document.createElement("span");
-        span.textContent = initials;
-        div.replaceChild(span, img);
-      };
-      div.appendChild(img);
-      sphereEl.appendChild(div);
-
-      // Fibonacci sphere distribution
-      var y = 1 - (i / (TOOLS.length - 1)) * 2;
-      var rXZ = Math.sqrt(1 - y * y);
-      var theta = Math.PI * (3 - Math.sqrt(5)) * i;
-      return { el: div, x: Math.cos(theta) * rXZ, y: y, z: Math.sin(theta) * rXZ,
-               px: 0, py: 0, pz: 0 };
-    });
-
-    // --- build the connecting web: link each node to its 3 nearest neighbours ---
-    var edges = [];
-    var edgeSet = {};
-    var K = 3;
-    for (var a = 0; a < items.length; a++) {
-      var dists = [];
-      for (var b = 0; b < items.length; b++) {
-        if (a === b) continue;
-        var dx = items[a].x - items[b].x,
-            dy = items[a].y - items[b].y,
-            dz = items[a].z - items[b].z;
-        dists.push([b, dx * dx + dy * dy + dz * dz]);
-      }
-      dists.sort(function (m, n) { return m[1] - n[1]; });
-      for (var k = 0; k < K; k++) {
-        var nb = dists[k][0];
-        var key = a < nb ? a + "_" + nb : nb + "_" + a;
-        if (!edgeSet[key]) { edgeSet[key] = 1; edges.push([a, nb]); }
-      }
-    }
-
-    var web = document.createElementNS(SVGNS, "svg");
-    web.setAttribute("class", "stack__web");
-    var lineEls = edges.map(function () {
-      var ln = document.createElementNS(SVGNS, "line");
-      web.appendChild(ln);
-      return ln;
-    });
-    sphereEl.insertBefore(web, sphereEl.firstChild);
-
-    var rotY = 0, rotX = -0.32;
-    var velY = 0, velX = 0;
-    var tiltPhase = Math.random() * Math.PI * 2;
-    var baseSpeed = reduceMotion ? 0 : 0.0036;
-    var dragging = false, lastPX = 0, lastPY = 0;
-    var radius = 0, half = 0;
-    var sphereVisible = true;
-
-    function setRadius() {
-      half = sphereEl.clientWidth / 2;
-      radius = half - (window.innerWidth < 520 ? 36 : 52);
-    }
-    setRadius();
-    window.addEventListener("resize", setRadius);
-
-    var tapItem = null, downX = 0, downY = 0;
-    var hintEl = document.getElementById("sphereHint");
-    var hintTimer = null;
-    // phones have no hover, so tapping a tool shows its name in the line under the sphere for a moment
-    function showToolName(name) {
-      if (!hintEl || !name) return;
-      hintEl.textContent = name.toUpperCase();
-      hintEl.classList.add("is-name");
-      clearTimeout(hintTimer);
-      hintTimer = setTimeout(function () {
-        hintEl.textContent = "DRAG TO SPIN";
-        hintEl.classList.remove("is-name");
-      }, 1800);
-    }
-
-    sphereEl.addEventListener("pointerdown", function (e) {
-      dragging = true;
-      lastPX = downX = e.clientX; lastPY = downY = e.clientY;
-      tapItem = e.target.closest(".sphere-item");
-      // a mouse keeps hold of the drag; a finger must not, so the browser stays free to take a
-      // vertical swipe as page scroll (touch-action: pan-y) instead of the sphere swallowing it
-      if (e.pointerType !== "touch") sphereEl.setPointerCapture(e.pointerId);
-    });
-    sphereEl.addEventListener("pointermove", function (e) {
-      if (!dragging) return;
-      velY = (e.clientX - lastPX) * 0.0045;
-      velX = e.pointerType === "touch" ? 0 : -(e.clientY - lastPY) * 0.003;
-      rotY += velY;
-      rotX += velX;
-      rotX = Math.max(-1.25, Math.min(1.25, rotX));
-      lastPX = e.clientX; lastPY = e.clientY;
-    });
-    function endDrag() { dragging = false; }
-    sphereEl.addEventListener("pointerup", function (e) {
-      if (e.pointerType === "touch" && tapItem && Math.hypot(e.clientX - downX, e.clientY - downY) < 8) {
-        showToolName(tapItem.getAttribute("data-tip"));
-      }
-      endDrag();
-    });
-    sphereEl.addEventListener("pointercancel", endDrag);
-
-    function renderSphere() {
-      if (!dragging) {
-        velY *= 0.95;
-        velX *= 0.9;
-        rotY += baseSpeed + velY;
-        // precess the tilt so the two pole icons are never frozen on the axis
-        tiltPhase += reduceMotion ? 0 : 0.0042;
-        var targetX = -0.32 + Math.sin(tiltPhase) * 0.6;
-        rotX += velX + (targetX - rotX) * 0.025;
-        rotX = Math.max(-1.25, Math.min(1.25, rotX));
-      }
-      var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-      var cosX = Math.cos(rotX), sinX = Math.sin(rotX);
-
-      var i, p;
-      for (i = 0; i < items.length; i++) {
-        p = items[i];
-        var x1 = p.x * cosY + p.z * sinY;
-        var z1 = -p.x * sinY + p.z * cosY;
-        var y2 = p.y * cosX - z1 * sinX;
-        var z2 = p.y * sinX + z1 * cosX;
-        p.px = x1; p.py = y2; p.pz = z2;
-
-        var scale = 0.55 + ((z2 + 1) / 2) * 0.6;
-        var opacity = 0.18 + ((z2 + 1) / 2) * 0.82;
-        p.el.style.transform =
-          "translate(-50%,-50%) translate3d(" + (x1 * radius).toFixed(1) + "px," +
-          (y2 * radius).toFixed(1) + "px,0) scale(" + scale.toFixed(3) + ")";
-        p.el.style.opacity = opacity.toFixed(2);
-        p.el.style.zIndex = Math.round((z2 + 1) * 50) + 2;
-      }
-
-      // redraw the web
-      for (i = 0; i < edges.length; i++) {
-        var A = items[edges[i][0]], B = items[edges[i][1]];
-        var ln = lineEls[i];
-        ln.setAttribute("x1", (half + A.px * radius).toFixed(1));
-        ln.setAttribute("y1", (half + A.py * radius).toFixed(1));
-        ln.setAttribute("x2", (half + B.px * radius).toFixed(1));
-        ln.setAttribute("y2", (half + B.py * radius).toFixed(1));
-        var depth = (A.pz + B.pz) * 0.5;          // -1 (back) .. 1 (front)
-        ln.setAttribute("stroke-opacity", (0.04 + ((depth + 1) / 2) * 0.2).toFixed(3));
-      }
-    }
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        sphereVisible = entries[0].isIntersecting;
-      }, { rootMargin: "100px" }).observe(sphereEl);
-    }
-
-    gsap.ticker.add(function () {
-      if (sphereVisible) renderSphere();
     });
   }
 
