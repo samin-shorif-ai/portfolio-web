@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samin Shorif — I turn business problems into working software</title>
+<meta name="description" content="Product engineer. I find where a business is losing time and money, and ship the system that fixes it. GymDesk OS runs 4 gyms and 700+ members.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-2:#FAFAF8; --bg-3:#F4F4F1;
+  --ink:#0C0D0F; --ink-2:#2E3138; --ink-3:#6B7079; --ink-4:#9DA2AB;
+  --line:#E7E7E2; --line-2:#D8D8D2;
+  --brand:#2B4BF2; --brand-2:#1A35CC; --brand-soft:#EEF1FE;
+  --accent:#0BA574; --accent-soft:#E6F7F1;
+  --warn:#E8873A;
+  --sans:"Inter Tight",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --r:14px; --r-lg:22px;
+  --sh-1:0 1px 2px rgba(12,13,15,.05),0 1px 1px rgba(12,13,15,.03);
+  --sh-2:0 4px 14px rgba(12,13,15,.055),0 1px 3px rgba(12,13,15,.04);
+  --sh-3:0 22px 50px -14px rgba(12,13,15,.17),0 6px 18px rgba(12,13,15,.05);
+  --gut:clamp(20px,5vw,56px); --maxw:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:.3s}
+nav .inner{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut);height:68px;
+  display:flex;align-items:center;gap:30px}
+nav.stuck{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.6);
+  border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(12,13,15,.02)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:600;font-size:16px;letter-spacing:-.018em}
+.logo i{width:28px;height:28px;border-radius:9px;background:var(--ink);color:#fff;display:grid;
+  place-items:center;font-size:13px;font-weight:700;font-style:normal;flex:none}
+.nlinks{display:flex;gap:28px;margin-left:auto;font-size:15px;color:var(--ink-2)}
+.nlinks a{position:relative;transition:.2s}
+.nlinks a:hover{color:var(--ink)}
+.nlinks a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1.5px;
+  background:var(--ink);transform:scaleX(0);transition:transform .26s cubic-bezier(.22,1,.36,1);transform-origin:left}
+.nlinks a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:550;font-size:15px;
+  padding:11px 19px;border-radius:999px;border:1px solid transparent;transition:.24s cubic-bezier(.22,1,.36,1);cursor:pointer;white-space:nowrap}
+.btn--p{background:var(--ink);color:#fff}
+.btn--p:hover{background:var(--brand);transform:translateY(-1px);box-shadow:0 8px 20px -6px rgba(43,75,242,.45)}
+.btn--s{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn--s:hover{border-color:var(--ink);transform:translateY(-1px);box-shadow:var(--sh-2)}
+.btn--lg{padding:15px 27px;font-size:16px}
+@media(max-width:880px){.nlinks{display:none}nav .inner{height:62px}}
+
+/* ---------- pill ---------- */
+.pill{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 10px;border-radius:999px;
+  background:var(--accent-soft);color:#07754F;font-size:13.5px;font-weight:500;border:1px solid #CCEFE3}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 3.5px rgba(11,165,116,.17);animation:pz 2.4s infinite}
+@keyframes pz{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ---------- hero ---------- */
+.hero{padding:140px 0 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-340px;left:50%;transform:translateX(-50%);
+  width:1100px;height:720px;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(43,75,242,.12),rgba(11,165,116,.05) 42%,transparent 68%);
+  filter:blur(28px)}
+.hero h1{font-size:clamp(2.5rem,6.6vw,4.6rem);line-height:1.03;letter-spacing:-.042em;font-weight:600;
+  max-width:19ch;margin:26px auto 0}
+.hero h1 .g{background:linear-gradient(104deg,var(--brand) 8%,#6E54E8 52%,var(--accent) 96%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.sub{max-width:60ch;margin:26px auto 0;font-size:clamp(1.03rem,2vw,1.22rem);color:var(--ink-3);line-height:1.6}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.hero .micro{margin-top:18px;font-size:13.5px;color:var(--ink-4)}
+
+/* ---------- product mock ---------- */
+.shot{margin-top:68px;perspective:1900px}
+.frame{max-width:980px;margin:0 auto;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);
+  box-shadow:var(--sh-3);overflow:hidden;transform:rotateX(7deg) scale(.985);transform-origin:top center;
+  transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.shot.in .frame{transform:none}
+.fbar{height:40px;display:flex;align-items:center;gap:7px;padding:0 15px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.fbar s{width:9px;height:9px;border-radius:50%;background:var(--line-2);text-decoration:none}
+.fbar .url{margin-left:12px;font-family:var(--mono);font-size:10.5px;color:var(--ink-4);
+  background:#fff;border:1px solid var(--line);padding:3.5px 11px;border-radius:999px}
+.app{display:grid;grid-template-columns:186px 1fr;min-height:430px;text-align:left}
+.side{border-right:1px solid var(--line);padding:18px 14px;background:var(--bg-2)}
+.side .ttl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-4);padding:0 8px 12px}
+.side a{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;font-size:13.5px;
+  color:var(--ink-2);margin-bottom:2px}
+.side a.on{background:#fff;color:var(--ink);font-weight:550;box-shadow:var(--sh-1)}
+.side a u{width:15px;height:15px;border-radius:4.5px;background:var(--line-2);text-decoration:none;flex:none}
+.side a.on u{background:var(--brand)}
+.main{padding:22px 24px}
+.mhead{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.mhead h4{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.mhead span{font-size:12.5px;color:var(--ink-4)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.tile{border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:#fff}
+.tile .l{font-size:10px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4)}
+.tile .v{font-size:21px;font-weight:600;letter-spacing:-.03em;margin-top:6px;line-height:1}
+.tile .d{font-size:10.5px;color:var(--accent);margin-top:5px;font-weight:500}
+.tile .d.w{color:var(--warn)}
+.chart{border:1px solid var(--line);border-radius:12px;padding:15px 16px 12px}
+.chart .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.chart .ch b{font-size:12.5px;font-weight:600}
+.chart .ch i{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);font-style:normal}
+.bars{display:flex;align-items:flex-end;gap:6px;height:92px}
+.bars div{flex:1;background:var(--brand);border-radius:4px 4px 0 0;opacity:.9;
+  transform:scaleY(0);transform-origin:bottom;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.shot.in .bars div{transform:none}
+.bars div:last-child{background:var(--ink)}
+.xax{display:flex;gap:6px;margin-top:7px}
+.xax span{flex:1;text-align:center;font-family:var(--mono);font-size:8.5px;color:var(--ink-4)}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{display:none}
+  .tiles{grid-template-columns:1fr 1fr}.frame{transform:none}}
+
+/* ---------- metric band ---------- */
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:96px;background:var(--bg-2)}
+.band .g{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:repeat(4,1fr)}
+.band .c{padding:34px 10px;text-align:center;border-right:1px solid var(--line)}
+.band .c:last-child{border-right:0}
+.band b{display:block;font-size:clamp(1.75rem,3.6vw,2.5rem);font-weight:600;letter-spacing:-.035em;line-height:1}
+.band .l{font-size:13px;color:var(--ink-3);margin-top:9px}
+@media(max-width:800px){.band .g{grid-template-columns:1fr 1fr}
+  .band .c{border-bottom:1px solid var(--line)}.band .c:nth-child(2n){border-right:0}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(80px,10vw,132px) 0}
+.sh{max-width:720px;margin:0 auto clamp(46px,6vw,70px);text-align:center}
+.sh h2{font-size:clamp(1.95rem,4.3vw,3.05rem);letter-spacing:-.036em;font-weight:600;line-height:1.08;margin-top:16px}
+.sh p{color:var(--ink-3);margin-top:16px;font-size:17.5px}
+
+/* ---------- features ---------- */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 28px 32px;background:#fff;
+  transition:.34s cubic-bezier(.22,1,.36,1)}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--sh-3);border-color:var(--line-2)}
+.feat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:20px;
+  background:var(--brand-soft);color:var(--brand)}
+.feat .ic svg{width:20px;height:20px}
+.feat:nth-child(2) .ic{background:var(--accent-soft);color:#0BA574}
+.feat:nth-child(3) .ic{background:#FDF0E4;color:#C9701F}
+.feat h3{font-size:1.18rem;font-weight:600;letter-spacing:-.024em;margin-bottom:10px}
+.feat p{color:var(--ink-3);font-size:15.5px;line-height:1.62}
+.feat .pf{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-4)}
+@media(max-width:900px){.feats{grid-template-columns:1fr}}
+
+/* ---------- process ---------- */
+.proc{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.proc::before{content:"";position:absolute;top:19px;left:9%;right:9%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--line-2) 12%,var(--line-2) 88%,transparent)}
+.pstep{position:relative}
+.pstep .n{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--line-2);
+  display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--ink-2);
+  margin-bottom:20px;position:relative;z-index:1;transition:.3s}
+.pstep:hover .n{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pstep h4{font-size:17px;font-weight:600;letter-spacing:-.022em;margin-bottom:8px}
+.pstep p{color:var(--ink-3);font-size:15px;line-height:1.58}
+@media(max-width:860px){.proc{grid-template-columns:1fr 1fr;gap:34px 22px}.proc::before{display:none}}
+@media(max-width:520px){.proc{grid-template-columns:1fr}}
+
+/* ---------- case study ---------- */
+.case{background:var(--ink);color:#fff;border-radius:28px;overflow:hidden;position:relative}
+.case::before{content:"";position:absolute;top:-180px;right:-120px;width:620px;height:620px;
+  background:radial-gradient(circle,rgba(43,75,242,.3),transparent 66%);filter:blur(30px);pointer-events:none}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(30px,5vw,64px);
+  padding:clamp(34px,5vw,62px);position:relative}
+.case .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:#8FA3FF;margin-bottom:22px}
+.case .tag i{width:6px;height:6px;border-radius:50%;background:#4ADE80;flex:none}
+.case h3{font-size:clamp(1.65rem,3.6vw,2.5rem);letter-spacing:-.036em;font-weight:600;line-height:1.08}
+.case .d{color:#A8ADBA;margin-top:18px;font-size:16.5px;line-height:1.65;max-width:46ch}
+.ba{display:grid;gap:12px;margin-top:30px}
+.ba .r{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:start;padding:15px 18px;
+  border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.ba .r.aft{background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.18)}
+.ba .k{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#7B8191;padding-top:3px}
+.ba .r.aft .k{color:#4ADE80}
+.ba .v{font-size:15px;color:#DADCE2;line-height:1.5}
+.cstats{display:grid;gap:1px;background:rgba(255,255,255,.09);border-radius:16px;overflow:hidden;align-self:start}
+.cstats .s{background:#15171C;padding:22px 24px}
+.cstats b{display:block;font-size:2.1rem;font-weight:600;letter-spacing:-.035em;line-height:1}
+.cstats .l{font-size:12.5px;color:#8A8F9B;margin-top:8px}
+.cq{margin-top:22px;padding:22px 24px;border-radius:16px;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.07)}
+.cq p{font-size:17px;line-height:1.5;color:#EDEEF1}
+.cq cite{display:block;font-style:normal;font-size:12.5px;color:#8A8F9B;margin-top:12px}
+.cstack{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.cstack span{font-family:var(--mono);font-size:10.5px;padding:5px 10px;border-radius:6px;
+  background:rgba(255,255,255,.06);color:#A8ADBA}
+@media(max-width:880px){.cgrid{grid-template-columns:1fr}}
+
+/* ---------- other work ---------- */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.work{border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 25px 28px;background:#fff;transition:.32s cubic-bezier(.22,1,.36,1)}
+.work:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:var(--line-2)}
+.work .st{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4);margin-bottom:16px}
+.work .st i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.work .st.dev i{background:var(--warn)}
+.work h4{font-size:1.1rem;font-weight:600;letter-spacing:-.024em;margin-bottom:9px}
+.work p{color:var(--ink-3);font-size:15px;line-height:1.58}
+.work .m{margin-top:18px;padding-top:15px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;color:var(--ink-2);letter-spacing:-.01em}
+@media(max-width:900px){.works{grid-template-columns:1fr}}
+
+/* ---------- about split ---------- */
+.ab{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(30px,6vw,72px);align-items:center}
+.ab img{border-radius:var(--r-lg);box-shadow:var(--sh-2)}
+.ab h2{font-size:clamp(1.8rem,3.9vw,2.7rem);letter-spacing:-.036em;font-weight:600;line-height:1.1;margin:14px 0 20px}
+.ab p{color:var(--ink-2);font-size:16.5px;line-height:1.7}
+.ab p+p{margin-top:15px}
+.ab .hl{background:linear-gradient(180deg,transparent 62%,rgba(43,75,242,.15) 62%);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{font-size:13px;padding:6px 13px;border-radius:999px;background:var(--bg-3);color:var(--ink-2)}
+@media(max-width:820px){.ab{grid-template-columns:1fr}.ab img{max-width:320px}}
+
+/* ---------- ways to work ---------- */
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:880px;margin:0 auto}
+.way{border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 30px;background:#fff;position:relative}
+.way.best{border-color:var(--ink);box-shadow:var(--sh-3)}
+.way .badge{position:absolute;top:-11px;left:30px;background:var(--ink);color:#fff;font-family:var(--mono);
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.way h3{font-size:1.28rem;font-weight:600;letter-spacing:-.026em;margin-bottom:8px}
+.way .w{font-size:14.5px;color:var(--ink-3);min-height:46px}
+.way ul{list-style:none;margin:22px 0 26px;display:grid;gap:11px}
+.way li{display:grid;grid-template-columns:19px 1fr;gap:10px;font-size:15px;color:var(--ink-2);line-height:1.5}
+.way li svg{width:15px;height:15px;color:var(--accent);margin-top:4px}
+@media(max-width:760px){.ways{grid-template-columns:1fr}}
+
+/* ---------- final cta ---------- */
+.final{background:var(--ink);color:#fff;text-align:center;padding:clamp(72px,10vw,118px) 0;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;bottom:-300px;left:50%;transform:translateX(-50%);
+  width:900px;height:620px;background:radial-gradient(circle,rgba(43,75,242,.34),transparent 64%);filter:blur(26px)}
+.final h2{font-size:clamp(2rem,5.2vw,3.4rem);letter-spacing:-.04em;font-weight:600;line-height:1.05;
+  max-width:20ch;margin:0 auto;position:relative}
+.final p{color:#A8ADBA;max-width:50ch;margin:22px auto 0;font-size:17px;position:relative}
+.final .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px;position:relative}
+.final .btn--p{background:#fff;color:var(--ink)}
+.final .btn--p:hover{background:var(--brand);color:#fff}
+.final .btn--s{background:transparent;border-color:rgba(255,255,255,.22);color:#fff}
+.final .btn--s:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.final .ml{margin-top:22px;font-family:var(--mono);font-size:12px;color:#7B8191;position:relative}
+.final .ml a{border-bottom:1px solid rgba(255,255,255,.25)}
+footer{background:var(--ink);color:#6E737F;border-top:1px solid rgba(255,255,255,.08);padding:28px 0}
+footer .f{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut);display:flex;justify-content:space-between;
+  gap:18px;flex-wrap:wrap;font-size:13.5px}
+footer a:hover{color:#fff}
+footer .ls{display:flex;gap:22px}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv,.frame{opacity:1!important;transform:none!important}
+  *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="inner">
+    <a class="logo" href="#top"><i>S</i> Samin Shorif</a>
+    <div class="nlinks">
+      <a href="#what">What I do</a>
+      <a href="#how">How I work</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+    </div>
+    <a class="btn btn--p" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book a call</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="pill rv"><i></i> Available for full-time roles · remote, US/UK</span>
+    <h1 class="rv">Business problems in.<br><span class="g">Working software out.</span></h1>
+    <p class="sub rv">I'm Samin — a product engineer who starts with the business, not the code. I find where a company
+      is losing hours or money, work out what fixing it is worth, and then build and ship the system that fixes it.</p>
+    <div class="cta rv">
+      <a class="btn btn--p btn--lg" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book a 20-minute call</a>
+      <a class="btn btn--s btn--lg" href="#work">See the work</a>
+    </div>
+    <p class="micro rv">Four gyms and 700+ members currently run on software I built and support.</p>
+  </div>
+
+  <!-- product mock -->
+  <div class="wrap shot" id="shot">
+    <div class="frame">
+      <div class="fbar"><s></s><s></s><s></s><span class="url">app.gymdesk.os / dashboard</span></div>
+      <div class="app">
+        <aside class="side">
+          <div class="ttl">Muscle Freak Gym</div>
+          <a class="on"><u></u> Dashboard</a>
+          <a><u></u> Members</a>
+          <a><u></u> Attendance</a>
+          <a><u></u> Billing</a>
+          <a><u></u> Renewals</a>
+          <a><u></u> Reports</a>
+        </aside>
+        <div class="main">
+          <div class="mhead"><h4>Today</h4><span>Thursday, 29 October</span></div>
+          <div class="tiles">
+            <div class="tile"><div class="l">Active</div><div class="v">214</div><div class="d">+9 this week</div></div>
+            <div class="tile"><div class="l">Checked in</div><div class="v">86</div><div class="d">+12 vs avg</div></div>
+            <div class="tile"><div class="l">Expiring ≤7d</div><div class="v">11</div><div class="d w">needs action</div></div>
+            <div class="tile"><div class="l">Dues</div><div class="v">৳48k</div><div class="d">92% collected</div></div>
+          </div>
+          <div class="chart">
+            <div class="ch"><b>Check-ins per day</b><i>Last 14 days</i></div>
+            <div class="bars" id="bars"></div>
+            <div class="xax"><span>16</span><span></span><span>18</span><span></span><span>20</span><span></span><span>22</span><span></span><span>24</span><span></span><span>26</span><span></span><span>28</span><span>29</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- metric band -->
+  <div class="band">
+    <div class="g">
+      <div class="c rv"><b>4</b><div class="l">Gyms in production</div></div>
+      <div class="c rv"><b>700+</b><div class="l">Members managed</div></div>
+      <div class="c rv"><b>5</b><div class="l">Systems shipped to real users</div></div>
+      <div class="c rv"><b>~6h</b><div class="l">Saved per gym, per week</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- WHAT I DO -->
+<section id="what">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="eyebrow">What I actually do</span>
+      <h2>Three things, in this order.</h2>
+      <p>Most of the value isn't in the code. It's in deciding what deserves to exist — then being the person who
+        can also go and build it.</p>
+    </div>
+    <div class="feats rv">
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg></div>
+        <h3>Find the real problem</h3>
+        <p>I sit with the people doing the work and watch what they actually do, not what they say they do.
+          The complaint is rarely the cause — and the cause is where the money is.</p>
+        <div class="pf">→ Watching one front desk reshaped GymDesk's whole first release</div>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.3 9.4l6.1-.8z"/></svg></div>
+        <h3>Decide what's worth building</h3>
+        <p>Cost it out, cut it down, and say no to most of it. A smaller thing that people use beats a complete
+          thing they don't. I'd rather argue about scope now than ship something nobody opens.</p>
+        <div class="pf">→ Shipped attendance before billing, on purpose</div>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5-5-5"/><path d="M12 19h8"/></svg></div>
+        <h3>Build it, ship it, own it</h3>
+        <p>Full stack, in production, with real users who message me when something breaks. I stay with a thing
+          past launch — through onboarding, support, and the unglamorous second version.</p>
+        <div class="pf">→ Next.js · Supabase · AI in the loop end to end</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section id="how" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="eyebrow">How I work</span>
+      <h2>The same loop, every time.</h2>
+      <p>It's not a methodology. It's just the order that stops me building the wrong thing.</p>
+    </div>
+    <div class="proc rv">
+      <div class="pstep"><div class="n">01</div><h4>Watch</h4>
+        <p>Spend time where the work happens. Find the step everyone has quietly accepted as normal.</p></div>
+      <div class="pstep"><div class="n">02</div><h4>Cost it</h4>
+        <p>How many hours, how much money, how often? If I can't put a number near it, it isn't the problem yet.</p></div>
+      <div class="pstep"><div class="n">03</div><h4>Ship small</h4>
+        <p>The smallest version that someone will use daily. Daily use is what keeps the data honest.</p></div>
+      <div class="pstep"><div class="n">04</div><h4>Stay</h4>
+        <p>Onboard them myself, watch where they struggle, fix that. Launch is the start of the work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section id="work">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="eyebrow">Selected work</span>
+      <h2>GymDesk OS</h2>
+      <p>The clearest example: a problem I found by watching, a product I scoped by saying no, and four
+        businesses that now depend on it.</p>
+    </div>
+    <div class="case rv">
+      <div class="cgrid">
+        <div>
+          <span class="tag"><i></i> Live in production · B2B SaaS</span>
+          <h3>Gyms were running on paper registers and one shared spreadsheet.</h3>
+          <p class="d">Owners couldn't answer the questions that decide whether the business grows: who's overdue, who
+            stopped coming, what's actually owed this month. The data existed — in three places, contradicting itself.</p>
+          <div class="ba">
+            <div class="r"><span class="k">Before</span><span class="v">Paper register at the desk, Excel for dues, renewals remembered or missed. An evening of reconciliation each week.</span></div>
+            <div class="r aft"><span class="k">After</span><span class="v">One member record. Check-ins on a phone at the desk. Expiries and dues surfaced on the dashboard, so the owner is told instead of having to ask.</span></div>
+          </div>
+          <div class="cstack">
+            <span>Next.js</span><span>Supabase</span><span>Postgres RLS</span><span>Tailwind</span><span>Vercel</span>
+          </div>
+        </div>
+        <div>
+          <div class="cstats">
+            <div class="s"><b>4</b><div class="l">Gyms paying for it</div></div>
+            <div class="s"><b>700+</b><div class="l">Members managed in production</div></div>
+            <div class="s"><b>~6 hrs</b><div class="l">Owner time saved per week</div></div>
+          </div>
+          <div class="cq">
+            <p>“I should have started using the system much earlier.”</p>
+            <cite>Sadik Khan — Owner, Muscle Freak Gym</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- other work -->
+    <div class="works rv">
+      <article class="work">
+        <span class="st"><i></i> Live</span>
+        <h4>Automation systems</h4>
+        <p>A voice agent that answers the phone, an assistant that triages Gmail and drafts replies, WhatsApp handled
+          without someone holding the phone, and new leads answered within minutes.</p>
+        <div class="m">n8n · Vapi · Twilio · Claude API</div>
+      </article>
+      <article class="work">
+        <span class="st"><i></i> Live · 1 store</span>
+        <h4>SuppleOS</h4>
+        <p>A supplement store was reordering from memory — fast movers ran out, slow ones tied up cash. Now stock
+          movement is visible per product, and “what do I buy this week” is one screen.</p>
+        <div class="m">Next.js · Supabase · Tailwind</div>
+      </article>
+      <article class="work">
+        <span class="st dev"><i></i> In pilot</span>
+        <h4>Ordeax</h4>
+        <p>A printed menu is a database you can't update. QR menu the owner edits themselves, orders straight to the
+          kitchen with no second transcription, and data on what people actually look at.</p>
+        <div class="m">Next.js · Supabase · Tailwind</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--bg-2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="ab rv">
+      <img src="../../assets/photos/samin-2-1080.webp" alt="Samin Shorif" width="1080" height="1350" loading="lazy">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2>I'm not trying to be the best engineer in the room.</h2>
+        <p>I studied Computer Science at Islamic University in Bangladesh. The part I actually care about I learned
+          somewhere else — sitting inside small businesses, watching how work really gets done, and noticing how much
+          of it is software's job.</p>
+        <p>What I'm good at is <span class="hl">the join between the business problem and the thing that gets
+          shipped</span>. I've had to do the whole loop myself: the first conversation, the scope, the schema, the
+          onboarding, the “it's broken” message on a Friday night. That's taught me more about product than any course did.</p>
+        <p>AI runs through every step of how I work — research, prototyping, writing and reviewing code — which is why
+          one person can ship this much. Deciding what's worth building is still a human job, and it's the part I most
+          want to get great at.</p>
+        <p>What I want next: a small, serious team in the US or UK, building something real. Problems I can own end
+          to end, and people who are better than me to learn from.</p>
+        <div class="chips">
+          <span>B.Sc. Computer Science &amp; Engineering</span><span>Dhaka · GMT+6</span>
+          <span>Full UK overlap</span><span>US mornings</span><span>Powerlifting</span><span>Electronics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAYS TO WORK -->
+<section>
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="eyebrow">Working together</span>
+      <h2>Two ways to start.</h2>
+      <p>You shouldn't have to take my word for any of this. Start with the one that costs you least.</p>
+    </div>
+    <div class="ways rv">
+      <div class="way best">
+        <span class="badge">Preferred</span>
+        <h3>Full-time, remote</h3>
+        <p class="w">Join your team properly and own problems end to end.</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg> Product engineering across the whole stack</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg> In customer conversations, not just tickets</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg> Overlapping your hours, available immediately</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg> Happy to be the most junior person in the room</li>
+        </ul>
+        <a class="btn btn--p" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener" style="width:100%">Book a call</a>
+      </div>
+      <div class="way">
+        <h3>A paid trial project</h3>
+        <p class="w">Scope me one real week of work and judge the output.</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg> One scoped problem, one week, paid</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg> You see how I scope and communicate mid-build</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg> Working software at the end, not a document</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg> If it's good, we talk full-time. If not, cheap lesson.</li>
+        </ul>
+        <a class="btn btn--s" href="mailto:saminshorif.ai@gmail.com?subject=Trial%20project" style="width:100%">Send me the brief</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2>Bring a problem. I'll tell you what I'd do about it.</h2>
+    <p>Twenty minutes, no pitch. Something that's annoying you — a process that shouldn't be manual, a feature you
+      can't tell is worth building. I'd rather be useful in the call than interviewed in it.</p>
+    <div class="cta">
+      <a class="btn btn--p btn--lg" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book a 20-minute call</a>
+      <a class="btn btn--s btn--lg" href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p class="ml">or <a href="mailto:saminshorif.ai@gmail.com">saminshorif.ai@gmail.com</a> — replies usually within a few hours</p>
+  </div>
+</section>
+
+<footer>
+  <div class="f">
+    <span>© 2026 Samin Shorif · Dhaka, Bangladesh</span>
+    <div class="ls">
+      <a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.youtube.com/@samin-shorif" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:saminshorif.ai@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<script>
+/* sticky nav */
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('stuck',window.scrollY>14);
+onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+/* bars in the product mock */
+const vals=[52,61,48,74,69,58,80,72,66,85,79,71,90,86];
+const bars=document.getElementById('bars');
+bars.innerHTML=vals.map((v,i)=>`<div style="height:${v}%;transition-delay:${320+i*42}ms"></div>`).join('');
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),
+  {threshold:.08,rootMargin:'0px 0px -50px'});
+document.querySelectorAll('.rv, #shot').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

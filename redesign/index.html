@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio directions — compare</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0C0E;--surf:#13151A;--line:#23262D;--fg:#EAECEF;--fg2:#9BA2AD;--fg3:#6B7280;--ac:#FFC53D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:"Inter Tight",system-ui,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;padding:clamp(28px,6vw,72px) clamp(20px,5vw,56px) 70px}
+a{color:inherit;text-decoration:none}
+.k{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg3)}
+h1{font-size:clamp(1.8rem,4.4vw,2.8rem);letter-spacing:-.035em;font-weight:600;margin:14px 0 14px;line-height:1.08}
+.lede{color:var(--fg2);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:40px;max-width:1120px}
+.c{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px 24px 26px;
+  transition:.28s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column}
+.c:hover{transform:translateY(-3px);border-color:#363B45;box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+.c .sw{display:flex;gap:5px;margin-bottom:18px}
+.c .sw i{width:26px;height:26px;border-radius:7px;border:1px solid rgba(255,255,255,.1)}
+.c h2{font-size:1.2rem;font-weight:600;letter-spacing:-.024em;margin-bottom:5px}
+.c .tl{font-size:13px;color:var(--ac);font-family:"JetBrains Mono",monospace;letter-spacing:.04em;margin-bottom:14px}
+.c p{font-size:14.5px;color:var(--fg2);line-height:1.6}
+.c ul{list-style:none;margin:16px 0 20px;display:grid;gap:7px}
+.c li{font-size:13.5px;color:var(--fg2);padding-left:14px;position:relative}
+.c li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--fg3)}
+.c .b{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border-radius:9px;background:var(--fg);color:#0B0C0E;font-weight:600;font-size:14px;transition:.2s}
+.c .b:hover{background:var(--ac)}
+.c.rec{border-color:rgba(255,197,61,.4)}
+.badge{display:inline-block;background:var(--ac);color:#17120A;font-family:"JetBrains Mono",monospace;
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:5px;margin-bottom:14px;font-weight:500}
+.note{margin-top:42px;max-width:72ch;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--fg3)}
+.note b{color:var(--fg2);font-weight:500}
+</style>
+</head>
+<body>
+<span class="k">Samin Shorif · design exploration · November 2026</span>
+<h1>Four directions for the one-page portfolio.</h1>
+<p class="lede">Same content, four genuinely different bets on what should carry the weight. Open each one full-screen,
+then tell me which bits land. Nothing here is final — these exist to be compared and cut.</p>
+
+<div class="grid">
+  <a class="c rec" href="v1/index.html">
+    <div class="sw"><i style="background:#0A0A0B"></i><i style="background:#FFC53D"></i><i style="background:#F4F2ED"></i><i style="background:#1E2025"></i></div>
+    <span class="badge">My recommendation</span>
+    <h2>The Evidence Ledger</h2>
+    <div class="tl">Dark · editorial · proof-first</div>
+    <p>Opens with the problem you solve, not your name. Work is a ledger of problem → decision → outcome. The
+      centrepiece is a section of decisions you'd defend, including one you got wrong.</p>
+    <ul><li>Lead claim is a business insight, not a job title</li><li>"Decisions I'd defend" — the real differentiator</li>
+      <li>First-30-days plan + paid trial offer</li><li>Availability stated as hard facts</li></ul>
+    <span class="b">Open V1 →</span>
+  </a>
+
+  <a class="c" href="v2/index.html">
+    <div class="sw"><i style="background:#FFFFFF"></i><i style="background:#2B4BF2"></i><i style="background:#0BA574"></i><i style="background:#F4F4F1"></i></div>
+    <h2>The Product Site</h2>
+    <div class="tl">Light · premium · startup-polished</div>
+    <p>You as a product: gradient headline, a real GymDesk dashboard mock with a live chart, feature triptych,
+      process rail, dark case-study slab, and "two ways to start" pricing-style cards.</p>
+    <ul><li>Feels like a funded startup's homepage</li><li>Product mock proves product taste instantly</li>
+      <li>Most familiar and comfortable for founders</li><li>Risk: polish can read as template</li></ul>
+    <span class="b">Open V2 →</span>
+  </a>
+
+  <a class="c" href="v3/index.html">
+    <div class="sw"><i style="background:#FBF9F4"></i><i style="background:#9C3418"></i><i style="background:#1A1814"></i><i style="background:#E3DED1"></i></div>
+    <h2>The Brief</h2>
+    <div class="tl">Print · serif · all-in on thinking</div>
+    <p>Not a portfolio — a four-minute memo addressed to whoever is hiring. Letterhead, a 30-second summary box,
+      numbered sections, margin notes, footnotes, signature. Zero chrome.</p>
+    <ul><li>Nobody else sends this; impossible to skim past</li><li>Proves writing and reasoning directly</li>
+      <li>Weakest signal of visual/product craft</li><li>Risk: founders who only skim bounce</li></ul>
+    <span class="b">Open V3 →</span>
+  </a>
+
+  <a class="c" href="v4/index.html">
+    <div class="sw"><i style="background:#0B0C0E"></i><i style="background:#5B8DEF"></i><i style="background:#3FBF86"></i><i style="background:#1A1E24"></i></div>
+    <h2>The Build Log</h2>
+    <div class="tl">Dark · app chrome · operator view</div>
+    <p>The portfolio built as the kind of internal tool you ship: fixed sidebar, KPI tiles, a shipping-cadence chart
+      with hover, an expandable systems table, a build log, and ⌘K to jump anywhere.</p>
+    <ul><li>Shows product/UI craft by being a product</li><li>"What I'm on right now" reads as momentum</li>
+      <li>Build log proves a sustained pace</li><li>Risk: reads engineer-y, which we're avoiding</li></ul>
+    <span class="b">Open V4 →</span>
+  </a>
+</div>
+
+<p class="note"><b>All four share the same content spine:</b> the business-problem framing, GymDesk OS as the
+anchor proof (4 gyms · 700+ members), the automation work, the honest status on SuppleOS and Ordeax, the
+judgement/decision section, and a paid-trial-week offer as the lowest-risk way for a founder to say yes.
+Some figures are realistic placeholders — see the handover notes.</p>
+</body>
+</html>

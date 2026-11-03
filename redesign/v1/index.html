@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samin Shorif — Business problems, solved in software</title>
+<meta name="description" content="I find the work a business is quietly losing money to, and I build the system that fixes it. GymDesk OS runs 4 gyms and 700+ members.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#09090B; --ink-2:#0E0F12; --panel:#121316;
+  --cream:#F4F2ED; --muted:#8A8D95; --dim:#5E616A;
+  --line:#1E2025; --line-2:#2A2D34;
+  --accent:#FFC53D; --accent-dim:#5A4617;
+  --good:#6EE7A8;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --sans:"Inter Tight",system-ui,-apple-system,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --gut:clamp(20px,5vw,72px);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink); color:var(--cream);
+  font-family:var(--sans); font-size:17px; line-height:1.55;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:100; opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent)}
+
+/* ---------- top bar ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--ink) 82%,transparent);border-bottom:1px solid var(--line)}
+.bar{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut);height:62px;display:flex;align-items:center;gap:24px}
+.brand{font-weight:600;letter-spacing:-.01em;font-size:15px;white-space:nowrap}
+.brand span{color:var(--dim);font-weight:400}
+.status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:auto}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px rgba(110,231,168,.16);animation:p 2.6s infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.45}}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;
+  padding:9px 16px;border-radius:999px;border:1px solid var(--line-2);transition:.22s;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn--solid{background:var(--accent);color:#141004;border-color:var(--accent);font-weight:600}
+.btn--solid:hover{background:#FFD873;color:#141004;border-color:#FFD873}
+.btn--lg{padding:14px 24px;font-size:15.5px}
+@media(max-width:860px){.status span.hide{display:none}.bar{gap:14px}}
+@media(max-width:620px){.status{display:none}.brand span{display:none}
+  .bar{gap:12px;justify-content:space-between}.btn{padding:8px 14px;font-size:13.5px}}
+
+/* ---------- hero ---------- */
+.hero{padding:140px 0 0;position:relative}
+.hero::after{content:"";position:absolute;top:-10%;left:50%;transform:translateX(-50%);
+  width:900px;height:520px;background:radial-gradient(ellipse at center,rgba(255,197,61,.07),transparent 70%);
+  pointer-events:none;filter:blur(20px)}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.eyebrow .ln{height:1px;flex:1;background:linear-gradient(90deg,var(--line-2),transparent)}
+h1{font-size:clamp(2.45rem,6.2vw,4.9rem);line-height:1.02;letter-spacing:-.035em;font-weight:600;max-width:17ch}
+.lede{margin-top:30px;max-width:56ch;font-size:clamp(1.02rem,1.9vw,1.22rem);color:#C3C4C8;line-height:1.62}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.under{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:20px}
+
+/* ---------- proof strip ---------- */
+.proof{margin-top:84px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr)}
+.proof > div{padding:26px 28px;border-right:1px solid var(--line)}
+.proof > div:last-child{border-right:0}
+.proof b{display:block;font-size:clamp(1.6rem,3.4vw,2.35rem);font-weight:600;letter-spacing:-.03em;line-height:1}
+.proof .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+@media(max-width:860px){.proof{grid-template-columns:1fr 1fr}
+  .proof>div{border-bottom:1px solid var(--line)}
+  .proof>div:nth-child(2n){border-right:0}}
+
+/* ---------- section scaffolding ---------- */
+section{padding:clamp(80px,11vw,150px) 0}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);
+  align-items:end;margin-bottom:clamp(44px,6vw,72px)}
+.shead h2{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.032em;font-weight:600;line-height:1.08}
+.shead p{color:var(--muted);max-width:50ch;font-size:16.5px}
+@media(max-width:800px){.shead{grid-template-columns:1fr;align-items:start;gap:18px}}
+
+/* ---------- ledger ---------- */
+.ledger{border-top:1px solid var(--line-2)}
+.row{border-bottom:1px solid var(--line);position:relative}
+.rowhead{display:grid;grid-template-columns:52px minmax(0,1.5fr) minmax(0,1.1fr) 150px 30px;
+  gap:24px;align-items:center;width:100%;background:none;border:0;color:inherit;
+  font-family:inherit;font-size:inherit;text-align:left;padding:28px 6px;cursor:pointer;transition:.2s}
+.rowhead:hover{background:rgba(255,197,61,.035)}
+.rnum{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em}
+.rtitle{font-size:clamp(1.15rem,2.1vw,1.42rem);font-weight:600;letter-spacing:-.022em}
+.rtitle small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--dim);font-weight:400;margin-top:7px}
+.rprob{color:var(--muted);font-size:15px;line-height:1.5}
+.rres{font-family:var(--mono);font-size:12.5px;color:var(--accent);letter-spacing:-.01em;line-height:1.7}
+.chev{justify-self:end;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-2);
+  display:grid;place-items:center;transition:.25s;color:var(--muted);flex:none}
+.rowhead[aria-expanded="true"] .chev{transform:rotate(45deg);border-color:var(--accent);color:var(--accent)}
+.chev svg{width:10px;height:10px}
+.rbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1)}
+.row.open .rbody{grid-template-rows:1fr}
+.rbody>div{overflow:hidden}
+.rinner{display:grid;grid-template-columns:52px 1fr;gap:24px;padding:0 6px 38px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:30px}
+.rgrid h4{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:11px}
+.rgrid p,.rgrid li{color:#B9BABF;font-size:15px;line-height:1.6}
+.rgrid ul{list-style:none;display:grid;gap:9px}
+.rgrid li{padding-left:15px;position:relative}
+.rgrid li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:1px;background:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;grid-column:1/-1}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:4px 9px;
+  border:1px solid var(--line-2);border-radius:4px;color:var(--muted)}
+.quote{grid-column:1/-1;margin-top:26px;padding:20px 24px;border-left:2px solid var(--accent);
+  background:rgba(255,197,61,.035);font-family:var(--serif);font-style:italic;font-size:19px;color:var(--cream)}
+.quote cite{display:block;font-family:var(--mono);font-style:normal;font-size:10.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:12px}
+@media(max-width:900px){
+  .rowhead{grid-template-columns:34px 1fr 26px;gap:14px;padding:24px 2px}
+  .rprob{display:none}
+  .rres{grid-column:2/3;margin-top:4px}
+  .rinner{grid-template-columns:1fr;padding-left:2px}
+}
+
+/* ---------- thinking ---------- */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1px;background:var(--line)}
+.note{background:var(--ink-2);padding:32px 30px 36px;position:relative;transition:.3s}
+.note:hover{background:var(--panel)}
+.note .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:18px}
+.note h3{font-size:1.18rem;font-weight:600;letter-spacing:-.022em;line-height:1.3;margin-bottom:14px}
+.note p{color:var(--muted);font-size:15px;line-height:1.63}
+.note p + p{margin-top:12px}
+.note .ans{color:#CFD0D4}
+
+/* ---------- 30 days ---------- */
+.days{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,6vw,86px)}
+.steps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--ink-2);padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.step .w{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent);
+  text-transform:uppercase;padding-top:4px;white-space:nowrap}
+.step h4{font-size:16.5px;font-weight:600;letter-spacing:-.015em;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14.5px;line-height:1.55}
+.offer{border:1px solid var(--accent-dim);background:rgba(255,197,61,.045);padding:30px;border-radius:3px;align-self:start}
+.offer h3{font-size:1.3rem;font-weight:600;letter-spacing:-.025em;margin-bottom:14px}
+.offer p{color:#C3C4C8;font-size:15.5px;line-height:1.62}
+@media(max-width:860px){.days{grid-template-columns:1fr}}
+
+/* ---------- range ---------- */
+.range{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px 48px;
+  border-top:1px solid var(--line);padding-top:44px}
+.range h4{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.range p{font-size:15.5px;color:#C3C4C8;line-height:1.7}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:300px 1fr;gap:clamp(30px,6vw,76px);align-items:start}
+.about img{width:100%;border-radius:2px;filter:grayscale(1) contrast(1.06);transition:.5s;display:block}
+.about img:hover{filter:grayscale(0) contrast(1)}
+.about .txt p{font-size:17px;color:#C3C4C8;line-height:1.72;max-width:58ch}
+.about .txt p+p{margin-top:17px}
+.about .txt strong{color:var(--cream);font-weight:600}
+@media(max-width:780px){.about{grid-template-columns:1fr}.about img{max-width:240px}}
+
+/* ---------- contact ---------- */
+.contact{border-top:1px solid var(--line-2)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(34px,6vw,80px);align-items:start}
+.contact h2{font-size:clamp(2.1rem,5.6vw,4rem);letter-spacing:-.04em;font-weight:600;line-height:1.02}
+.contact .lede{margin-top:22px}
+.facts{border:1px solid var(--line);display:grid}
+.fact{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);font-size:15px}
+.fact:last-child{border-bottom:0}
+.fact .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+.fact a:hover{color:var(--accent)}
+.socials{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px}
+.socials a{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:.2s}
+.socials a:hover{color:var(--accent)}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:26px 0;display:flex;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--dim)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">Samin Shorif <span>— product engineer</span></a>
+    <div class="status"><i class="dot"></i> Open to full-time <span class="hide">· remote, US/UK hours</span></div>
+    <a class="btn btn--solid" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book 20 min</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow rv">
+      <span class="mono">Dhaka · GMT+6 · overlaps US mornings &amp; full UK day</span>
+      <span class="ln"></span>
+    </div>
+    <h1 class="rv">Most businesses are paying for work <em class="s">software should be doing.</em></h1>
+    <p class="lede rv">I find that work, cost it out, and build the system that removes it. Four gyms now run their
+      floor on software I shipped instead of spreadsheets and paper registers. I'm looking for a startup team
+      where I can do that on harder problems, with people who are better than me.</p>
+    <div class="cta rv">
+      <a class="btn btn--solid btn--lg" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book a 20-minute call</a>
+      <a class="btn btn--lg" href="#evidence">See the evidence ↓</a>
+    </div>
+    <p class="under rv">Or: <a href="https://wa.me/8801849371018" style="border-bottom:1px solid var(--line-2)">WhatsApp</a> ·
+      <a href="mailto:saminshorif.ai@gmail.com" style="border-bottom:1px solid var(--line-2)">saminshorif.ai@gmail.com</a></p>
+  </div>
+  <div class="wrap">
+    <div class="proof rv">
+      <div><b>4</b><div class="lbl">Gyms running GymDesk OS</div></div>
+      <div><b>700<span style="color:var(--dim)">+</span></b><div class="lbl">Members managed in production</div></div>
+      <div><b>5</b><div class="lbl">Systems shipped to real users</div></div>
+      <div><b>2<span style="color:var(--dim)">yrs</span></b><div class="lbl">Building for paying businesses</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- EVIDENCE -->
+<section id="evidence">
+  <div class="wrap">
+    <div class="shead rv">
+      <h2>The evidence,<br>not the résumé.</h2>
+      <p>Each of these started as someone losing hours or money to a manual process. Open a row to see
+        what the problem actually was, what I decided to build, and what changed afterwards.</p>
+    </div>
+
+    <div class="ledger rv">
+
+      <!-- 01 -->
+      <div class="row open">
+        <button class="rowhead" aria-expanded="true">
+          <span class="rnum">01</span>
+          <span class="rtitle">GymDesk OS <small>B2B SaaS · live in production</small></span>
+          <span class="rprob">Gym owners ran membership, billing and attendance on paper registers and a shared Excel file.</span>
+          <span class="rres">4 gyms · 700+ members<br>~6 hrs/week saved per gym</span>
+          <span class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 1v8M1 5h8"/></svg></span>
+        </button>
+        <div class="rbody"><div><div class="rinner">
+          <span></span>
+          <div class="rgrid">
+            <div><h4>The problem</h4><p>Owners couldn't answer basic questions: who's overdue, who stopped showing up, how much is
+              actually owed this month. Renewals were missed because nobody knew they were due. The data existed — on paper, in three places, contradicting itself.</p></div>
+            <div><h4>What I decided to build</h4><ul>
+              <li>Attendance first, not billing — it's the daily habit, so the data stays current without anyone being disciplined</li>
+              <li>One member record that billing, expiry and check-ins all read from</li>
+              <li>Expiry and dues surfaced on the dashboard, so the owner is told instead of having to ask</li>
+              <li>Built for the front desk on a phone, not for an admin at a desktop</li>
+            </ul></div>
+            <div><h4>What changed</h4><p>Four gyms adopted it, now managing 700+ members. Renewal chasing moved from
+              memory to a daily list. The owner's weekly reconciliation went from an evening of Excel to a glance at a dashboard.</p></div>
+            <div class="quote">“I should have started using the system much earlier.”
+              <cite>Sadik Khan — Owner, Muscle Freak Gym</cite></div>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip">Supabase</span><span class="chip">Tailwind</span><span class="chip">Vercel</span><span class="chip">Postgres RLS</span></div>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- 02 -->
+      <div class="row">
+        <button class="rowhead" aria-expanded="false">
+          <span class="rnum">02</span>
+          <span class="rtitle">Automation systems <small>n8n · AI agents · live</small></span>
+          <span class="rprob">Small teams losing their day to phone calls, inbox triage and messages that just need a reply.</span>
+          <span class="rres">4 workflows live<br>leads answered in minutes</span>
+          <span class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 1v8M1 5h8"/></svg></span>
+        </button>
+        <div class="rbody"><div><div class="rinner">
+          <span></span>
+          <div class="rgrid">
+            <div><h4>The problem</h4><p>A missed call is a lost customer, and nobody can watch a phone and an inbox and
+              a WhatsApp all day. The expensive part isn't the work — it's that it has to happen <em>now</em>, and a person has to be free.</p></div>
+            <div><h4>What I built</h4><ul>
+              <li><strong style="color:var(--cream)">Voice agent</strong> — answers the phone, handles routine questions, logs the details so no call goes unrecorded</li>
+              <li><strong style="color:var(--cream)">Inbox assistant</strong> — labels Gmail and drafts replies, so the inbox is sorted before anyone opens it</li>
+              <li><strong style="color:var(--cream)">WhatsApp handler</strong> — routine messages answered without someone holding the phone</li>
+              <li><strong style="color:var(--cream)">Speed-to-lead</strong> — a new lead gets a real reply in minutes, while they still care</li>
+            </ul></div>
+            <div><h4>Why it matters</h4><p>This is the cheapest leverage in most small businesses, and almost nobody
+              does it, because it needs someone who understands both the operation and the tooling. That overlap is where I like to work.</p></div>
+            <div class="chips"><span class="chip">n8n</span><span class="chip">Vapi</span><span class="chip">Twilio</span><span class="chip">Gmail API</span><span class="chip">WhatsApp Business</span><span class="chip">Claude API</span></div>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- 03 -->
+      <div class="row">
+        <button class="rowhead" aria-expanded="false">
+          <span class="rnum">03</span>
+          <span class="rtitle">SuppleOS <small>Retail operations · live, 1 store</small></span>
+          <span class="rprob">A supplement store guessing at stock levels and reordering from memory.</span>
+          <span class="rres">1 store live<br>stockouts tracked, not guessed</span>
+          <span class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 1v8M1 5h8"/></svg></span>
+        </button>
+        <div class="rbody"><div><div class="rinner">
+          <span></span>
+          <div class="rgrid">
+            <div><h4>The problem</h4><p>Fast-moving products ran out while slow ones tied up cash on the shelf. The owner
+              knew it was happening but had no record to reason from — so every reorder was a guess, and every guess cost margin.</p></div>
+            <div><h4>What I built</h4><ul>
+              <li>Sales and stock in one place, so movement is visible per product</li>
+              <li>Low-stock alerts tied to how fast an item actually sells, not a flat threshold</li>
+              <li>A reorder view that answers “what do I buy this week” in one screen</li>
+            </ul></div>
+            <div><h4>Status</h4><p>Running in one store. The next step is a second store, which is the real
+              test — it's where single-store assumptions break and it has to become a product.</p></div>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip">Supabase</span><span class="chip">Tailwind</span></div>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- 04 -->
+      <div class="row">
+        <button class="rowhead" aria-expanded="false">
+          <span class="rnum">04</span>
+          <span class="rtitle">Ordeax <small>Restaurants · digital menu &amp; ordering</small></span>
+          <span class="rprob">Reprinting menus for every price change; orders written on paper then retyped.</span>
+          <span class="rres">In pilot<br>menu updates: days → seconds</span>
+          <span class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 1v8M1 5h8"/></svg></span>
+        </button>
+        <div class="rbody"><div><div class="rinner">
+          <span></span>
+          <div class="rgrid">
+            <div><h4>The problem</h4><p>A printed menu is a database you can't update. Change a price and you either
+              reprint or you let staff explain it at every table. Meanwhile orders get written down and then typed in again, which is where the mistakes come from.</p></div>
+            <div><h4>What I built</h4><ul>
+              <li>QR menu the owner edits themselves — price live in seconds</li>
+              <li>Order goes straight to the kitchen view, no second transcription</li>
+              <li>What people actually look at, recorded — so the menu can be shaped by data</li>
+            </ul></div>
+            <div><h4>Honest status</h4><p>In pilot, not yet a business. I'm including it because the interesting part is
+              already answered: restaurant owners don't want a new system, they want fewer reprints. That framing changed what I built.</p></div>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip">Supabase</span><span class="chip">Tailwind</span></div>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- 05 -->
+      <div class="row">
+        <button class="rowhead" aria-expanded="false">
+          <span class="rnum">05</span>
+          <span class="rtitle">Self-hosted infrastructure <small>Lab · built to understand it</small></span>
+          <span class="rprob">I didn't actually understand what I was renting when I paid for cloud storage.</span>
+          <span class="rres">Running since 2024<br>containers, backups, remote access</span>
+          <span class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 1v8M1 5h8"/></svg></span>
+        </button>
+        <div class="rbody"><div><div class="rinner">
+          <span></span>
+          <div class="rgrid">
+            <div><h4>Why</h4><p>I build on managed platforms, so I wanted to know what they're managing. I built my own
+              NAS from the hardware up: storage pools, remote access, backups, services in containers.</p></div>
+            <div><h4>What it taught me</h4><p>Backups aren't real until you restore one. Most of reliability is boring
+              decisions made early. I make different infrastructure calls now because of it.</p></div>
+            <div><h4>Also in the lab</h4><p><strong style="color:var(--cream)">LifeOS</strong> — goals, habits and time run
+              like software runs a business. <strong style="color:var(--cream)">Second Brain</strong> — AI that summarises
+              what I read and brings it back when it's relevant. Neither is a product; both make me faster.</p></div>
+            <div class="chips"><span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">Networking</span><span class="chip">Backups</span></div>
+          </div>
+        </div></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- THINKING -->
+<section style="background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="shead rv">
+      <h2>Decisions I'd defend.</h2>
+      <p>Anyone can list a stack. The part that's hard to fake is judgement — so here are three calls I made,
+        and the reasoning, including where I was wrong.</p>
+    </div>
+    <div class="notes rv">
+      <article class="note">
+        <span class="k">Decision 01</span>
+        <h3>Why GymDesk shipped attendance before billing.</h3>
+        <p>Billing was the obvious first feature — it's where the money is, and it's what owners complained about.</p>
+        <p class="ans">But billing is monthly, so the data goes stale between uses, and a system nobody opens is a system
+          nobody trusts. Attendance is touched every single day. Ship that and the member list stays accurate for
+          free — which is the thing billing actually needs. Billing was easy once the data was already true.</p>
+      </article>
+      <article class="note">
+        <span class="k">Decision 02</span>
+        <h3>I stopped asking owners what features they wanted.</h3>
+        <p>Early on I asked, built what they said, and watched them not use it.</p>
+        <p class="ans">So I changed the question to “show me what you did yesterday.” Watching the front desk for an hour
+          told me more than any feature request: the real friction was a staff member flipping through a register
+          mid-conversation with a member standing there. Features are a guess at a cause. Go find the cause.</p>
+      </article>
+      <article class="note">
+        <span class="k">Decision 03</span>
+        <h3>Where I got it wrong: building for the owner.</h3>
+        <p>I designed the first version for the person who bought it. Reasonable — they paid.</p>
+        <p class="ans">But the owner logs in weekly; the front-desk staff live in it all day, and if they hate it they go
+          back to paper and the whole thing dies quietly. I rebuilt the core flows for the daily user, phone-first.
+          Adoption is a user problem, not a sales problem. I check who the daily user is first now.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FIRST 30 DAYS -->
+<section>
+  <div class="wrap">
+    <div class="shead rv">
+      <h2>What I'd do in<br>my first 30 days.</h2>
+      <p>You shouldn't have to imagine how a hire works out. This is how I'd actually start — and I'm happy to
+        prove it on a small paid piece of work before anyone commits.</p>
+    </div>
+    <div class="days rv">
+      <div class="steps">
+        <div class="step"><span class="w">Week 1</span><div><h4>Learn the product by using it badly</h4>
+          <p>Onboard as a real user, write down every place I got confused, and read support tickets. The newest person
+            is the only one who can still see the friction.</p></div></div>
+        <div class="step"><span class="w">Week 2</span><div><h4>Ship something small and real</h4>
+          <p>A fix, not a refactor. Something that goes to production and proves I can move inside your codebase and
+            your review process without needing hand-holding.</p></div></div>
+        <div class="step"><span class="w">Week 3</span><div><h4>Talk to customers, or read every word of them</h4>
+          <p>Calls if I can, transcripts and tickets if I can't. I want the language customers use, because it's rarely
+            the language in the roadmap.</p></div></div>
+        <div class="step"><span class="w">Week 4</span><div><h4>Bring back a written argument</h4>
+          <p>One page: here's a problem I think is costing us, here's the evidence, here's what I'd build, here's what
+            I'd expect to change. Then I'd like to be told why I'm wrong.</p></div></div>
+      </div>
+      <aside class="offer">
+        <h3>Try me on a paid trial project first.</h3>
+        <p>Hiring an unknown is risk. So let's remove it: give me a scoped, real piece of work — a week, paid at
+          whatever you think it's worth. You see how I scope it, how I communicate mid-build, and what I actually
+          ship. If it's good, we talk about full-time. If it isn't, you've lost a week and learned something cheap.</p>
+        <p style="margin-top:20px"><a class="btn btn--solid" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Let's scope something →</a></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- RANGE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="range rv">
+      <div><h4>Build</h4><p>Next.js · TypeScript · React · Tailwind · Supabase · Postgres · Vercel · REST &amp; webhooks</p></div>
+      <div><h4>AI, in production</h4><p>Claude API · OpenRouter · Pinecone · retrieval · evals · prompt &amp; cost tuning · agentic workflows</p></div>
+      <div><h4>Automate</h4><p>n8n · Make · Vapi · Twilio · Gmail &amp; WhatsApp APIs · Google Sheets &amp; Docs</p></div>
+      <div><h4>Run</h4><p>Docker · Linux · Google Cloud · self-hosted infra · networking · backup &amp; restore</p></div>
+      <div><h4>Beyond code</h4><p>Problem discovery · scoping · pricing conversations · onboarding real users · support · writing clearly</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section style="background:var(--ink-2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="about rv">
+      <img src="../../assets/photos/samin-1-1080.webp" alt="Samin Shorif" width="1080" height="1350" loading="lazy">
+      <div class="txt">
+        <div class="eyebrow" style="margin-bottom:26px"><span class="mono">Who you'd be hiring</span><span class="ln"></span></div>
+        <p>I'm Samin. I studied Computer Science at Islamic University in Bangladesh, and I learned the part I
+          actually care about somewhere else — sitting in small businesses, watching how work really gets done,
+          and noticing how much of it is software's job.</p>
+        <p>I'm not trying to be the strongest engineer you've ever met. What I'm good at is the join:
+          <strong>understanding why a business is bleeding time, deciding what's worth fixing, and then being the
+          person who actually ships the fix</strong> and stays with it until people rely on it. I've had to do
+          all of it myself — the discovery call, the schema, the onboarding, the “it's broken” message on a Friday night.</p>
+        <p>I use AI through every step: research, prototyping, writing and reviewing code. It's why one person can
+          ship this much. Deciding <em style="font-family:var(--serif);color:var(--accent)">what's worth
+          building</em> is still a human job, and it's the part I want to get great at.</p>
+        <p>Outside of this: powerlifting, electronics, taking systems apart to see how they work. Barbells included.</p>
+        <p style="color:var(--muted);font-size:15px;padding-top:6px;border-top:1px solid var(--line);margin-top:24px">
+          What I want next: a small, serious team in the US or UK building something real — where I can own problems
+          end to end, be the least experienced person in the room for a while, and find out how a good company
+          actually operates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cgrid rv">
+      <div>
+        <h2>Give me a real problem.<br><em class="s">I'll tell you what I'd do about it.</em></h2>
+        <p class="lede">Easiest first step: 20 minutes, no pitch. Bring something that's annoying you —
+          a process that shouldn't be manual, a feature you can't tell is worth building. I'd rather be useful in the
+          call than interviewed in it.</p>
+        <div class="cta">
+          <a class="btn btn--solid btn--lg" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book a 20-minute call</a>
+          <a class="btn btn--lg" href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">WhatsApp me</a>
+        </div>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.youtube.com/@samin-shorif" target="_blank" rel="noopener">YouTube ↗</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="k">Email</span><a href="mailto:saminshorif.ai@gmail.com">saminshorif.ai@gmail.com</a></div>
+        <div class="fact"><span class="k">Located</span><span>Dhaka, Bangladesh — GMT+6</span></div>
+        <div class="fact"><span class="k">Overlap</span><span>Full UK day · US mornings (ET)</span></div>
+        <div class="fact"><span class="k">Looking for</span><span>Full-time, remote. US / UK startups.</span></div>
+        <div class="fact"><span class="k">Also open to</span><span>Paid trial projects &amp; contract-to-hire</span></div>
+        <div class="fact"><span class="k">Can start</span><span>Immediately</span></div>
+        <div class="fact"><span class="k">Replies in</span><span>Under 12 hours, usually much less</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>© 2026 Samin Shorif</span>
+    <span>Built from scratch · no template</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</div>
+
+</main>
+
+<script>
+/* reveal on scroll */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -60px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i,6)*45)+'ms';io.observe(el)});
+
+/* ledger accordion */
+document.querySelectorAll('.rowhead').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const row=btn.closest('.row'), open=row.classList.contains('open');
+    document.querySelectorAll('.row.open').forEach(r=>{r.classList.remove('open');r.querySelector('.rowhead').setAttribute('aria-expanded','false')});
+    if(!open){row.classList.add('open');btn.setAttribute('aria-expanded','true')}
+  });
+});
+</script>
+</body>
+</html>
