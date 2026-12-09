@@ -210,6 +210,7 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 .case-sec__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
 .case-sec__body { display: grid; gap: var(--space-lg); }
 .case-sec__body p { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
+.tradeoffs { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-sm); color: var(--color-ink-2); line-height: 1.5; }
 .case-sec__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; margin-bottom: var(--space-2xl); }
 .case-sec__head p { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
 

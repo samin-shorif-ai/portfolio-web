@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../site.css?v=20261210c">
+  <link rel="stylesheet" href="../site.css?v=20261210d">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -99,6 +99,7 @@
             <p>The real user is a front-desk worker standing at a counter, phone in hand, with a member waiting. English is their second language. None of these gyms has a PC, so the whole product is designed for a phone first.</p>
             <p>That set the rules. Every label is plain, basic English. A member is either a green <em>Paid</em> or a <em>Collect Fee</em> button, so the answer is a glance, not a read. And the app never acts for the user: it doesn’t pre-fill a money amount or guess, it shows what it worked out and lets staff change it.</p>
             <p>Around that core: members and plans, payments in cash, bKash and Nagad, collections, expenses and profit, the gym shop, staff, SMS reminders, and online sign-up by QR code. English and Bangla.</p>
+            <p>Expense entry is very fast. It has its own number pad, because the phone keyboard covered the Save button. I like it so much that I reuse the design in my other apps.</p>
           </div>
         </div>
       </div>
@@ -125,6 +126,8 @@
             <p>The biggest leak was members training on an expired fee. So GymDesk talks directly to the gym’s face and fingerprint terminal. I built the receiver for the terminal’s own push protocol, with no vendor software in between.</p>
             <p>When door control is on, a member whose fee has run out is stopped at the door and sent to the desk. The scan shows up on the staff’s phone as <em>Denied, Expired</em>, with a <em>Collect</em> button right on it. They pay, and the door opens again.</p>
             <p>I installed the door myself too: the terminal, the magnetic lock, the power and the exit button. Getting every piece of the access system working together, then getting my app to talk to the terminal, took two hard weeks of trial and error with no one to ask. It’s the part of GymDesk I’m proudest of.</p>
+            <p>It was also the hardest part, and it failed many times. My AI agent concluded the terminal couldn’t talk to my app directly, and that we needed a relay computer inside the gym. I didn’t accept that: most Bangladeshi gyms have no computer, so a relay would make GymDesk much harder to install.</p>
+            <p>We kept testing. The real causes were a missing network setting on the terminal and a faulty network switch. The terminal now connects straight to the app over the internet. The AI had given a confident wrong answer, and knowing how my customer’s gym works is why I pushed back.</p>
             <p>The real hardware taught things no manual did. One result code the terminal sent had been quietly logged as a normal entry; I found it, fixed it and recorded why.</p>
           </div>
         </div>
@@ -176,6 +179,24 @@
       </div>
     </section>
 
+    <!-- A wrong call, and the trade-offs. -->
+    <section class="case-sec" aria-labelledby="wrong-title">
+      <div class="container case-sec__grid">
+        <h2 id="wrong-title">A decision I got wrong.</h2>
+        <div class="case-sec__body">
+          <p>I had to choose how fees are counted: by calendar month, or from the member’s join date. I chose calendar month first, quickly. I now think that was wrong, and date to date should have come first. The app now supports both.</p>
+          <p>When one gym switched to date-based, the old data wasn’t converted, and 60 members wrongly showed as Expired. I fixed it with a tested conversion of 199 members. Monthly payment totals stayed the same.</p>
+          <p>A billing rule is a business decision. Changing it later means changing real people’s records.</p>
+          <p>Other trade-offs I made:</p>
+          <ul class="tradeoffs">
+            <li><strong>Phone first</strong>, because the gyms have no PC. I gave up dense desktop screens.</li>
+            <li><strong>Part payment is allowed.</strong> The member still gets the full period, the rest shows as due, and the gym carries that risk.</li>
+            <li><strong>The shop can sell below zero stock</strong>, so no sale goes unrecorded. Stock counts can need correcting.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- How it was built. -->
     <section class="case-sec case-sec--tint" aria-labelledby="build-title">
       <div class="container">
@@ -190,6 +211,23 @@
           <div><dt>database changes, all versioned</dt><dd>62</dd></div>
         </dl>
         <p class="stats-note">From the project’s repository, December 2026.</p>
+      </div>
+    </section>
+
+    <!-- Planned, not built. -->
+    <section class="case-sec" aria-labelledby="next-title">
+      <div class="container case-sec__grid">
+        <h2 id="next-title">What’s next.</h2>
+        <div class="case-sec__body">
+          <p>All of this is planned, not built:</p>
+          <ul class="tradeoffs">
+            <li>Native apps on the Play Store and Apple App Store. Today the Android app is a wrapper around the web app.</li>
+            <li>A WhatsApp connection, so gyms can send their offers.</li>
+            <li>Meta and Google ads tracking, so an owner sees the whole path from ad to paying member.</li>
+            <li>A faster app that works better on weak internet.</li>
+            <li>Longer term: serving gym chains.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
