@@ -124,7 +124,7 @@
   var cameFromSite = false;
   try { cameFromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
 
-  // an address like samin.cloud/#contact lands on that section once the page is ready
+  // an address like saminshorif.com/#contact lands on that section once the page is ready
   function goToHash() {
     if (!location.hash || location.hash.length < 2) return;
     var t = null;

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=20261210">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -62,12 +62,12 @@
 
           <div class="note stock note--learn">
             <p class="note__label">Learning now</p>
-            <p class="note__body">Evals, agent orchestration and context engineering</p>
+            <p class="note__body">Agents and MCP. Why some startups and products win big.</p>
           </div>
 
-          <div class="note stock note--off">
-            <p class="note__label">Outside work</p>
-            <p class="note__body">Powerlifting, physics and space</p>
+          <div class="note stock note--daily">
+            <p class="note__label">I use daily</p>
+            <p class="note__body">LifeOS, Samin Wealth and Gym Tracker. I built all three.</p>
           </div>
 
           <div class="note stock note--look">
@@ -152,13 +152,19 @@
             </blockquote>
           </div>
           <div class="feature__text">
-            <h3>GymDesk OS</h3>
+            <div class="brand">
+              <img class="brand__logo" src="img/gymdesk-logo.webp" width="160" height="160" alt="GymDesk OS logo">
+              <h3>GymDesk OS</h3>
+            </div>
             <p>A gym management platform built alongside a working gym. I learned how its memberships, renewals, payments and attendance actually run, built around those needs, and kept improving it from real use.</p>
             <dl class="facts">
               <div><dt>Built around</dt><dd>Memberships, renewals, payments, attendance</dd></div>
               <div><dt>My part</dt><dd>Product, UX, database, build, rollout</dd></div>
             </dl>
-            <a class="btn btn--card feature__link" href="gymdesk/">Read the GymDesk case study</a>
+            <div class="feature__links">
+              <a class="btn btn--card" href="gymdesk/">Read the GymDesk case study</a>
+              <a class="textlink" href="https://www.gymdeskos.com/welcome" target="_blank" rel="noopener">Visit gymdeskos.com<svg class="icon icon--sm" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></a>
+            </div>
           </div>
         </article>
 
@@ -170,9 +176,9 @@
           <tbody>
             <tr><th scope="row">Samin Wealth</th><td>My personal finance system. Bank and other accounts connected; income, expenses and the numbers I watch in one place.</td><td>Used daily, by me</td></tr>
             <tr><th scope="row">SuppleOS</th><td>Operations system for a supplement store.</td><td>In use at one store</td></tr>
-            <tr><th scope="row">Gym Tracker</th><td>Logs workouts and tracks progress over time.</td><td>Me and three lifters</td></tr>
-            <tr><th scope="row">LifeOS</th><td>Daily planning, focus sessions, journaling and habits in one app.</td><td>In development</td></tr>
-            <tr><th scope="row">AI automations</th><td>A voice agent on Vapi and Twilio, email sorting and drafting, WhatsApp flows.</td><td>Experiments</td></tr>
+            <tr><th scope="row">Gym Tracker</th><td>Logs workouts and tracks progress over time.</td><td>Used daily, by me and three lifters</td></tr>
+            <tr><th scope="row">LifeOS</th><td>Daily planning, focus sessions, journaling and habits in one app.</td><td>Used daily, by me</td></tr>
+            <tr><th scope="row">Automations</th><td>n8n workflows on Google Cloud: Facebook Messenger replies, a speed-to-lead system, a voice agent on Vapi and Twilio, email sorting.</td><td>Built and tested, not yet run for a business</td></tr>
           </tbody>
         </table>
       </div>
@@ -198,6 +204,38 @@
           </div>
         </div>
       </div>
+      <div class="container">
+        <div class="ledger tools stock">
+          <h3>Tools I live in</h3>
+          <div class="tools__row">
+            <p class="tools__label">Think</p>
+            <ul class="tools__list">
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-claude"/></svg><span>Claude</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-openai"/></svg><span>OpenAI</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-wispr"/></svg><span>Wispr Flow</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-excalidraw"/></svg><span>Excalidraw</span></li>
+            </ul>
+          </div>
+          <div class="tools__row">
+            <p class="tools__label">Build</p>
+            <ul class="tools__list">
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-claudecode"/></svg><span>Claude Code</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-codex"/></svg><span>Codex</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-antigravity"/></svg><span>Antigravity</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-aistudio"/></svg><span>Google AI Studio</span></li>
+            </ul>
+          </div>
+          <div class="tools__row">
+            <p class="tools__label">Ship and plan</p>
+            <ul class="tools__list">
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-github"/></svg><span>GitHub</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-vercel"/></svg><span>Vercel</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-linear"/></svg><span>Linear</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-notion"/></svg><span>Notion</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- The close, on the board. -->
@@ -208,12 +246,19 @@
           <p class="close__note">If you’re building something ambitious, hold a high bar and want someone who asks how the business works, let’s talk. A call or a WhatsApp message reaches me fastest. I’m on GMT+6 and flexible with hours.</p>
         </div>
         <div class="close__card stock">
+          <div class="close__who">
+            <img class="close__avatar" src="img/samin-print.webp" width="640" height="800" alt="">
+            <div>
+              <p class="close__name">Samin Shorif</p>
+              <p class="close__meta">Product builder · <span data-clock>GMT+6</span></p>
+            </div>
+          </div>
           <a class="btn btn--ink close__primary" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
           <ul class="close__links">
-            <li><a href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="mailto:saminshorif.ai@gmail.com">saminshorif.ai@gmail.com</a></li>
-            <li><a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-whatsapp"/></svg><span class="close__chan">WhatsApp</span><span class="close__hint">Fastest reply</span></a></li>
+            <li><a href="mailto:saminshorif.ai@gmail.com"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-gmail"/></svg><span class="close__chan">Email</span><span class="close__hint">saminshorif.ai@gmail.com</span></a></li>
+            <li><a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-linkedin"/></svg><span class="close__chan">LinkedIn</span><span class="close__hint">Experience</span></a></li>
+            <li><a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-github"/></svg><span class="close__chan">GitHub</span><span class="close__hint">Code</span></a></li>
           </ul>
         </div>
       </div>
@@ -221,12 +266,20 @@
   </main>
 
   <footer class="colophon">
-    <div class="container">
-      <p><strong>Samin Shorif</strong>, product builder. GymDesk OS screenshots show staging data. This site was designed and built with AI coding agents, the same way I build everything else. 2026.</p>
+    <div class="container colophon__row">
+      <p><strong>Samin Shorif</strong>, product builder</p>
+      <nav class="colophon__nav" aria-label="Footer">
+        <a href="#beliefs">Beliefs</a>
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="gymdesk/">GymDesk case study</a>
+      </nav>
+      <p class="colophon__end"><a href="#top">Back to top</a> · © 2026</p>
     </div>
   </footer>
 
   <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  <script src="clock.js" defer></script>
 </body>
 </html>

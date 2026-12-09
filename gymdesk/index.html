@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../site.css?v=20261210">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -49,6 +49,7 @@
       <div class="container case-hero__grid">
         <div class="case-hero__text">
           <p class="case-hero__crumb"><a href="../#work">What I’ve built</a></p>
+          <img class="brand__logo" src="../img/gymdesk-logo.webp" width="160" height="160" alt="GymDesk OS logo">
           <h1 id="case-title">GymDesk OS</h1>
           <p class="lead">Gym owners in Bangladesh couldn’t tell who had paid. I built the phone app that tells them, and five gyms now pay for it.</p>
           <dl class="facts">
@@ -56,7 +57,9 @@
             <div><dt>Timeline</dt><dd>May 2026 to today, in production</dd></div>
             <div><dt>My part</dt><dd>All of it, solo: product, UX, data model, build, door install, rollout</dd></div>
             <div><dt>Built with</dt><dd>Next.js, Supabase, Vercel, AI coding agents</dd></div>
+            <div><dt>Website</dt><dd><a class="textlink" href="https://www.gymdeskos.com/welcome" target="_blank" rel="noopener">gymdeskos.com<svg class="icon icon--sm" aria-hidden="true"><use href="../img/icons.svg#i-arrow"/></svg></a></dd></div>
           </dl>
+          <p class="case-hero__note">Screens on this page show a demo gym with sample data, not real members.</p>
         </div>
         <div class="case-hero__phones desk">
           <figure class="phone phone--tilt-l">
@@ -212,11 +215,19 @@
           <p class="close__note">If you’re building something ambitious and want someone who learns how the business works before building it, let’s talk. A call or a WhatsApp message reaches me fastest.</p>
         </div>
         <div class="close__card stock">
+          <div class="close__who">
+            <img class="close__avatar" src="../img/samin-print.webp" width="640" height="800" alt="">
+            <div>
+              <p class="close__name">Samin Shorif</p>
+              <p class="close__meta">Product builder · <span data-clock>GMT+6</span></p>
+            </div>
+          </div>
           <a class="btn btn--ink close__primary" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
           <ul class="close__links">
-            <li><a href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20read%20your%20GymDesk%20case%20study%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="mailto:saminshorif.ai@gmail.com">saminshorif.ai@gmail.com</a></li>
-            <li><a href="../">Back to the portfolio</a></li>
+            <li><a href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20read%20your%20GymDesk%20case%20study%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-whatsapp"/></svg><span class="close__chan">WhatsApp</span><span class="close__hint">Fastest reply</span></a></li>
+            <li><a href="mailto:saminshorif.ai@gmail.com"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-gmail"/></svg><span class="close__chan">Email</span><span class="close__hint">saminshorif.ai@gmail.com</span></a></li>
+            <li><a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-linkedin"/></svg><span class="close__chan">LinkedIn</span><span class="close__hint">Experience</span></a></li>
+            <li><a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-github"/></svg><span class="close__chan">GitHub</span><span class="close__hint">Code</span></a></li>
           </ul>
         </div>
       </div>
@@ -224,9 +235,17 @@
   </main>
 
   <footer class="colophon">
-    <div class="container">
-      <p><strong>Samin Shorif</strong>, product builder. GymDesk OS screens show a demo gym with sample data, not real members. 2026.</p>
+    <div class="container colophon__row">
+      <p><strong>Samin Shorif</strong>, product builder</p>
+      <nav class="colophon__nav" aria-label="Footer">
+        <a href="../#beliefs">Beliefs</a>
+        <a href="../#about">About</a>
+        <a href="../#work">Work</a>
+        <a href="https://www.gymdeskos.com/welcome" target="_blank" rel="noopener">gymdeskos.com</a>
+      </nav>
+      <p class="colophon__end"><a href="#main">Back to top</a> · © 2026</p>
     </div>
   </footer>
+  <script src="../clock.js" defer></script>
 </body>
 </html>
