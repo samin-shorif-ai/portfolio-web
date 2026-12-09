@@ -1,253 +1,232 @@
 <!DOCTYPE html>
-<!--
-  CASE-STUDY PAGE TEMPLATE  (this file is the GymDesk OS case study)
-
-  TO MAKE A NEW CASE STUDY
-  1. Copy this folder (e.g. gymdesk/ -> suppleos/) and edit index.html.
-  2. Change the title, description, canonical + og:url, and the content below.
-  3. Sections marked  hidden  stay invisible until you fill in the [brackets] and delete the word "hidden":
-     Role / Timeline (facts at a glance), Problem, Before, What I built, Result, Screenshots.
-  4. Real screenshots: put them in assets/, fill in the "case-shots" block, and delete the illustration frame above it.
-  5. On the home page, add a  link-arrow  to the new page at the end of that project's body (see GymDesk there).
-  Only write what is true: numbers, quotes and names must come from the real project.
--->
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GymDesk OS — Case study — Samin Shorif</title>
-  <meta name="description" content="How GymDesk OS puts a gym's members, billing, attendance and daily operations in one dashboard. In use at 4 gyms, managing 700+ members. A case study by Samin Shorif." />
-  <meta name="theme-color" content="#0d0e0c" />
-  <meta property="og:title" content="GymDesk OS — Case study — Samin Shorif" />
-  <meta property="og:description" content="An all-in-one gym management platform, in use at 4 gyms and managing 700+ members." />
-  <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://samin.cloud/gymdesk/" />
-  <meta property="og:site_name" content="Samin Shorif" />
-  <!-- TODO: a GymDesk-specific preview image (1200x630) would make this link stand out when pasted into LinkedIn/WhatsApp -->
-  <meta property="og:image" content="https://samin.cloud/assets/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GymDesk OS — Case study — Samin Shorif" />
-  <meta name="twitter:description" content="An all-in-one gym management platform, in use at 4 gyms and managing 700+ members." />
-  <meta name="twitter:image" content="https://samin.cloud/assets/og-image.jpg" />
-  <link rel="canonical" href="https://samin.cloud/gymdesk/" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e0c'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='32' font-weight='700' fill='%23d6fb41' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://api.fontshare.com" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="../css/tokens.css" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="stylesheet" href="../css/case.css" />
-
-  <script src="../js/analytics.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GymDesk OS, a case study by Samin Shorif</title>
+  <meta name="description" content="How Samin Shorif built GymDesk OS, phone-first gym software for Bangladesh. It runs members, fees, the door and the books at five paying gyms with 1,000+ members.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="GymDesk OS, a case study by Samin Shorif">
+  <meta property="og:description" content="Phone-first gym software, now paid for by five gyms with 1,000+ members.">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#f6f2ee">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
 </head>
-<body class="page-case">
+<body>
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+    <filter id="press">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.35" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in" result="inked"/>
+      <feOffset in="SourceAlpha" dx="0.6" dy="0.9" result="off"/>
+      <feComposite in="off" in2="SourceAlpha" operator="out" result="wall"/>
+      <feFlood flood-color="#3b2a22" flood-opacity="0.35"/>
+      <feComposite in2="wall" operator="in" result="shade"/>
+      <feMerge><feMergeNode in="inked"/><feMergeNode in="shade"/></feMerge>
+    </filter>
+  </svg>
 
-  <!-- ===================== CUSTOM CURSOR ===================== -->
-  <div class="cursor is-hidden" id="cursor" aria-hidden="true">
-    <div class="cursor__dot"></div>
-    <div class="cursor__label" id="cursorLabel"></div>
-    <div class="cursor__tip" id="cursorTip"></div>
-  </div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ===================== NAV (same as the home page; links go back to its sections) ===================== -->
-  <header class="nav" id="nav">
-    <a href="../" class="nav__logo" aria-label="Samin Shorif — home">
-      <span class="nav__logo-mark">S</span>
-      <span class="nav__logo-text">SAMIN&nbsp;SHORIF<em>©2026</em></span>
-    </a>
-
-    <nav class="nav__links" aria-label="Primary">
-      <a href="../#projects"><span>Projects</span></a>
-      <a href="../#lab"><span>Lab</span></a>
-      <a href="../#about"><span>About</span></a>
-      <a href="../#contact"><span>Contact</span></a>
-    </nav>
-
-    <a class="nav__cta btn btn--small" href="#contact" data-scroll-to="#contact" data-magnetic>
-      <span class="btn__text">Let's talk</span>
-    </a>
-
-    <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
+  <header class="masthead">
+    <div class="container masthead__row">
+      <nav class="masthead__links" aria-label="Back">
+        <a href="../#work">All work</a>
+      </nav>
+      <a class="masthead__mark" href="../">Samin Shorif</a>
+      <a class="btn btn--ink btn--sm masthead__cta" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
+    </div>
   </header>
 
-  <div class="menu" id="menu" aria-hidden="true">
-    <nav class="menu__links" aria-label="Mobile">
-      <a href="../#projects"><em>01</em>Projects</a>
-      <a href="../#lab"><em>02</em>Lab</a>
-      <a href="../#about"><em>03</em>About</a>
-      <a href="../#contact"><em>04</em>Contact</a>
-    </nav>
-    <div class="menu__footer">
-      <a href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" data-track="whatsapp">
-        <svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#i-whatsapp-logo"/></svg>WhatsApp</a>
-      <a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener" data-track="linkedin">
-        <svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#i-linkedin-logo"/></svg>LinkedIn</a>
-      <a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener" data-track="github">
-        <svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#i-github-logo"/></svg>GitHub</a>
-      <a href="mailto:saminshorif.ai@gmail.com" data-track="email">
-        <svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#i-envelope-simple"/></svg>Email</a>
-    </div>
-  </div>
-
-  <main id="top">
-
-    <!-- ===================== HEADER ===================== -->
-    <header class="case-head container">
-      <a class="case-back mono" href="../#projects">
-        <svg class="icon icon--sm" aria-hidden="true"><use href="../assets/sprite.svg#i-arrow-left"/></svg>All projects</a>
-      <p class="section__label mono" data-reveal>CASE&nbsp;STUDY</p>
-      <h1 class="case-title" data-reveal>GymDesk OS</h1>
-      <p class="case-lede" data-reveal>An all-in-one gym management platform — members, billing, attendance and
-        day-to-day operations in a single dashboard, so owners run the floor instead of spreadsheets.</p>
-
-      <dl class="case-meta" data-reveal>
-        <div><dt class="mono">Status</dt><dd><span class="status status--live"><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/sprite.svg#i-broadcast"/></svg>Live</span></dd></div>
-        <div><dt class="mono">Type</dt><dd>SaaS · B2B platform</dd></div>
-        <div><dt class="mono">Used by</dt><dd>4 gyms</dd></div>
-        <div hidden><dt class="mono">Role</dt><dd>[Your role, e.g. designed, built and runs it]</dd></div>
-        <div hidden><dt class="mono">Timeline</dt><dd>[e.g. first version in X weeks; live since month/year]</dd></div>
-      </dl>
-    </header>
-
-    <!-- ===================== VISUAL =====================
-         An illustration until real screenshots exist. When they do: fill in the .case-shots block and delete this frame. -->
-    <section class="case-visual container" data-reveal>
-      <div class="case-visual__frame" aria-hidden="true">
-        <svg viewBox="0 0 200 140" fill="none">
-          <rect x="10" y="12" width="42" height="116" rx="6" class="sv-panel"/>
-          <rect x="18" y="24" width="26" height="5" rx="2.5" class="sv-acc"/>
-          <rect x="18" y="38" width="26" height="4" rx="2" class="sv-dim"/>
-          <rect x="18" y="50" width="20" height="4" rx="2" class="sv-dim"/>
-          <rect x="18" y="62" width="24" height="4" rx="2" class="sv-dim"/>
-          <rect x="62" y="12" width="128" height="52" rx="6" class="sv-panel"/>
-          <path class="sv-line" d="M70 52 L88 40 L104 46 L122 30 L140 36 L158 24 L180 28"/>
-          <rect x="62" y="74" width="60" height="54" rx="6" class="sv-panel"/>
-          <rect x="70" y="112" width="8" height="8"  rx="2" class="sv-bar"/>
-          <rect x="84" y="100" width="8" height="20" rx="2" class="sv-bar"/>
-          <rect x="98" y="90"  width="8" height="30" rx="2" class="sv-acc"/>
-          <rect x="130" y="74" width="60" height="54" rx="6" class="sv-panel"/>
-          <circle cx="160" cy="98" r="14" class="sv-ring"/>
-          <path class="sv-acc-line" d="M160 84 A14 14 0 0 1 173 103"/>
-        </svg>
-      </div>
-      <!-- SCREENSHOTS (names blurred): delete "hidden", add images, delete the frame above
-      <div class="case-shots" hidden>
-        <img src="../assets/gymdesk-dashboard.jpg" width="1600" height="900" alt="GymDesk OS dashboard showing members and attendance" loading="lazy" />
-      </div> -->
-    </section>
-
-    <!-- ===================== PROOF ===================== -->
-    <section class="container" data-reveal>
-      <div class="case-proof">
-        <div><b>4</b><span class="mono">gyms use it</span></div>
-        <div><b>700+</b><span class="mono">members managed</span></div>
+  <main id="main">
+    <!-- Hero: the claim on the left, the real app on the desk. -->
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="container case-hero__grid">
+        <div class="case-hero__text">
+          <p class="case-hero__crumb"><a href="../#work">What I’ve built</a></p>
+          <h1 id="case-title">GymDesk OS</h1>
+          <p class="lead">Gym owners in Bangladesh couldn’t tell who had paid. I built the phone app that tells them, and five gyms now pay for it.</p>
+          <dl class="facts">
+            <div><dt>In use at</dt><dd>5 paying gyms, 1,000+ members</dd></div>
+            <div><dt>Timeline</dt><dd>May 2026 to today, in production</dd></div>
+            <div><dt>My part</dt><dd>All of it, solo: product, UX, data model, build, door install, rollout</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, Supabase, Vercel, AI coding agents</dd></div>
+          </dl>
+        </div>
+        <div class="case-hero__phones desk">
+          <figure class="phone phone--tilt-l">
+            <img src="../img/gd-phone-dashboard.webp" width="780" height="1688" alt="GymDesk OS dashboard on a phone: monthly revenue 138,200 TK, 128 active members, 30 unpaid members worth about 35,500 TK, and an alert that 3 members were turned away at the door today.">
+          </figure>
+          <figure class="phone phone--tilt-r">
+            <img src="../img/gd-phone-door.webp" width="780" height="1688" alt="GymDesk OS door log on a phone: today 37 members entered, 3 were denied, with each scan listed by time.">
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- ===================== STORY: Problem → Before → What I built → Result =====================
-         Each block stays hidden until you fill it in and delete "hidden". -->
-    <div class="container">
-      <section class="case-section" data-reveal hidden>
-        <p class="case-section__label mono">01 — Problem</p>
-        <div><h2>[One sentence: what was costing gym owners time or money?]</h2><p>[Two or three sentences with specifics: how often it happened, what it cost.]</p></div>
-      </section>
+    <!-- The problem, from the owner's chair. -->
+    <section class="case-sec" aria-labelledby="biz-title">
+      <div class="container case-sec__grid">
+        <h2 id="biz-title">The money was there. Nobody could see it.</h2>
+        <div class="case-sec__body">
+          <p>Most gyms here keep members in a register book, fees on paper, and dues in someone’s memory. So the owner can’t answer the basic questions: who hasn’t paid this month, how much came in today, is the gym actually making a profit.</p>
+          <p>The money leaks quietly. Members train for weeks after their fee runs out. Dues nobody chases. A staff mistake that nobody can trace.</p>
+          <p>GymDesk started at Muscle Freaks Gym. Before I designed a screen, I worked alongside the gym’s operations to learn how it really runs: how members join and renew, how plans are priced, who walks through the door, where the money goes.</p>
+        </div>
+      </div>
+    </section>
 
-      <section class="case-section" data-reveal hidden>
-        <p class="case-section__label mono">02 — Before</p>
-        <div><h2>[What they used before]</h2><p>[Paper, Excel, WhatsApp, other software? What broke down about it?]</p></div>
-      </section>
+    <!-- The user: staff on a phone with a member waiting. -->
+    <section class="case-sec case-sec--tint" aria-labelledby="user-title">
+      <div class="container">
+        <div class="decision">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-l">
+              <img src="../img/gd-phone-members.webp" width="780" height="1688" alt="GymDesk OS members list on a phone: each member shows a green Paid mark or a Collect Fee button, with plan and status, and a banner that 5 people are waiting for sign-up approval." loading="lazy">
+            </figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">Who it’s for</p>
+            <h2 id="user-title">Built for the person at the desk, not the owner’s laptop.</h2>
+            <p>The real user is a front-desk worker standing at a counter, phone in hand, with a member waiting. English is their second language. None of these gyms has a PC, so the whole product is designed for a phone first.</p>
+            <p>That set the rules. Every label is plain, basic English. A member is either a green <em>Paid</em> or a <em>Collect Fee</em> button, so the answer is a glance, not a read. And the app never acts for the user: it doesn’t pre-fill a money amount or guess, it shows what it worked out and lets staff change it.</p>
+            <p>Around that core: members and plans, payments in cash, bKash and Nagad, collections, expenses and profit, the gym shop, staff, SMS reminders, and online sign-up by QR code. English and Bangla.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <section class="case-section" data-reveal hidden>
-        <p class="case-section__label mono">03 — What I built</p>
+    <!-- Three decisions. -->
+    <section class="case-sec" aria-labelledby="dec-title">
+      <div class="container">
+        <div class="case-sec__head">
+          <h2 id="dec-title">Three problems worth telling</h2>
+          <p>Screens are the easy part. These are the places where the business logic had to be right.</p>
+        </div>
+
+        <!-- 1. The door. -->
+        <div class="decision">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-r">
+              <img src="../img/gd-phone-door-denied.webp" width="780" height="1688" alt="Door log: Israt Chowdhury, denied at 10:22 AM because the membership expired, with a Collect button to take the fee." loading="lazy">
+            </figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">01 · The door</p>
+            <h3>The door knows who has paid.</h3>
+            <p>The biggest leak was members training on an expired fee. So GymDesk talks directly to the gym’s face and fingerprint terminal. I built the receiver for the terminal’s own push protocol, with no vendor software in between.</p>
+            <p>When door control is on, a member whose fee has run out is stopped at the door and sent to the desk. The scan shows up on the staff’s phone as <em>Denied, Expired</em>, with a <em>Collect</em> button right on it. They pay, and the door opens again.</p>
+            <p>I installed the door myself too: the terminal, the magnetic lock, the power and the exit button. Getting every piece of the access system working together, then getting my app to talk to the terminal, took two hard weeks of trial and error with no one to ask. It’s the part of GymDesk I’m proudest of.</p>
+            <p>The real hardware taught things no manual did. One result code the terminal sent had been quietly logged as a normal entry; I found it, fixed it and recorded why.</p>
+          </div>
+        </div>
+
+        <!-- 2. Numbers an owner trusts. -->
+        <div class="decision decision--flip">
+          <div class="decision__visual desk">
+            <div class="phone-pair">
+              <div class="ledger-card stock">
+                <p class="note__label">Unpaid members this month</p>
+                <p class="ledger-card__big"><span class="fig">30</span></p>
+                <p class="ledger-card__rule">No payment covering December yet. Excludes canceled and frozen.</p>
+                <p class="ledger-card__foot">The rule, printed under the number</p>
+              </div>
+              <figure class="phone phone--tilt-r">
+                <img src="../img/gd-phone-finance.webp" width="780" height="1688" alt="Finance page: profit and loss for December with a switch between collected and earned, net profit 27,130 TK at a 16.4% margin." loading="lazy">
+              </figure>
+            </div>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">02 · The numbers</p>
+            <h3>Numbers an owner can trust, and question.</h3>
+            <p>An owner only acts on a number they believe. So each one has a precise rule, written on screen. “Unpaid” means no payment covers this month, and canceled or frozen members are left out, otherwise the list padded itself with people who were never going to pay.</p>
+            <p>Revenue switches between money <em>collected</em> and money <em>earned</em>: a six-month plan paid up front lands in one month but covers six, and the owner needs both views to read the gym honestly.</p>
+            <p>Underneath, coverage, balances and stock are worked out from the full payment and sales history, never stored as a counter that can drift. That’s why the app can always answer “why does it say that?”</p>
+          </div>
+        </div>
+
+        <!-- 3. Production bugs. -->
+        <div class="decision">
+          <div class="decision__visual desk">
+            <div class="incidents stock">
+              <h3>Money bugs found in production</h3>
+              <ol>
+                <li><span><strong>16,940 TK of phantom revenue</strong>Deleting members left their payments counted across three gyms.</span></li>
+                <li><span><strong>A paying member shown as Expired</strong>A payment-order rule flipped them on their first day.</span></li>
+                <li><span><strong>Revenue with an empty ledger</strong>A race between two saves split a payment from its record.</span></li>
+                <li><span><strong>Deleted staff could still log in</strong>Removing a person didn’t remove their access.</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">03 · When it broke</p>
+            <h3>Real money breaks in ways tests don’t predict.</h3>
+            <p>Running live at real gyms surfaced bugs that only show up with real members and real money. Each one is on the card, and each one ended the same way: a fix, a rule so it can’t come back, a test that proves it, and a written record of what happened.</p>
+            <p>Since then it runs like a product, not a project. Every change goes through checks and a staging copy with two demo gyms, so one gym’s data can never leak into another’s. Then a test on a real phone, a release checklist, and only then production, with error alerts, health checks and nightly backups behind it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it was built. -->
+    <section class="case-sec case-sec--tint" aria-labelledby="build-title">
+      <div class="container">
+        <div class="case-sec__head">
+          <h2 id="build-title">Built solo, with AI agents and an engineering process.</h2>
+          <p>I built GymDesk alone, from the first line of code to the lock on the door. I direct AI coding agents and own the product decisions, the data model, the reviews and what ships. That’s how one person built and runs a multi-gym system with hardware attached.</p>
+        </div>
+        <dl class="stats">
+          <div><dt>months, first commit to today</dt><dd>6.5</dd></div>
+          <div><dt>changes merged through review</dt><dd>183</dd></div>
+          <div><dt>automated test files</dt><dd>112</dd></div>
+          <div><dt>database changes, all versioned</dt><dd>62</dd></div>
+        </dl>
+        <p class="stats-note">From the project’s repository, December 2026.</p>
+      </div>
+    </section>
+
+    <!-- Result: the owner's words. -->
+    <section class="case-sec" aria-labelledby="res-title">
+      <div class="container case-result">
+        <h2 id="res-title" class="visually-hidden">What the owner says</h2>
+        <blockquote class="letter letter--big stock">
+          <p>“I should have started using the system much earlier.”</p>
+          <footer>Sadik Khan, owner, Muscle Freaks Gym</footer>
+        </blockquote>
+        <div class="case-result__text">
+          <p>Today five gyms pay for GymDesk, and it holds more than 1,000 members. Owners see who owes money, the door stops unpaid members, and the month’s profit is one tap away.</p>
+          <p>It started with learning one gym’s business. That’s still how I start.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="close board" id="contact" aria-labelledby="cl-title">
+      <div class="container close__grid">
         <div>
-          <h2>[One sentence: the system, in plain words]</h2>
-          <ul class="case-list">
-            <li><strong>[Feature]</strong> — [the problem it fixes]</li>
-            <li><strong>[Feature]</strong> — [the problem it fixes]</li>
-            <li><strong>[Feature]</strong> — [the problem it fixes]</li>
+          <h2 id="cl-title">Looking for a team to build with.</h2>
+          <p class="close__note">If you’re building something ambitious and want someone who learns how the business works before building it, let’s talk. A call or a WhatsApp message reaches me fastest.</p>
+        </div>
+        <div class="close__card stock">
+          <a class="btn btn--ink close__primary" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
+          <ul class="close__links">
+            <li><a href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20read%20your%20GymDesk%20case%20study%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:saminshorif.ai@gmail.com">saminshorif.ai@gmail.com</a></li>
+            <li><a href="../">Back to the portfolio</a></li>
           </ul>
         </div>
-      </section>
-
-      <section class="case-section" data-reveal hidden>
-        <p class="case-section__label mono">04 — Result</p>
-        <div><h2>[What's better now, with a number if you have one]</h2><p>[What changed for the owners and for their members.]</p></div>
-      </section>
-    </div>
-
-    <!-- ===================== QUOTE ===================== -->
-    <section class="case-quote-wrap" data-reveal>
-      <div class="container">
-        <figure class="project__quote">
-          <blockquote>“I should have started using the system much earlier.”</blockquote>
-          <figcaption class="mono">Sadik Khan — Owner, Muscle Freak Gym</figcaption>
-        </figure>
       </div>
     </section>
-
-    <!-- ===================== STACK ===================== -->
-    <section class="case-stack container" data-reveal>
-      <p class="section__label mono">BUILT&nbsp;WITH</p>
-      <ul class="project__stack mono">
-        <li><svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#t-nextdotjs"/></svg>Next.js</li>
-        <li><svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#t-tailwindcss"/></svg>Tailwind CSS</li>
-        <li><svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#t-supabase"/></svg>Supabase</li>
-        <li><svg class="icon" aria-hidden="true"><use href="../assets/sprite.svg#t-vercel"/></svg>Vercel</li>
-      </ul>
-    </section>
-
-    <!-- ===================== CLOSING CTA ===================== -->
-    <section class="case-cta" id="contact">
-      <div class="container">
-        <p class="case-cta__text" data-reveal>
-          I'm drawn to ambitious teams solving real problems. If you're building something interesting
-          and need someone who thinks deeply, takes ownership, and turns ideas into action, and action
-          into results, let's talk.
-        </p>
-        <div class="contact__actions" data-reveal>
-          <a class="btn btn--big btn--fill" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener" data-magnetic data-track="calendly">
-            <svg class="icon btn__icon" aria-hidden="true"><use href="../assets/sprite.svg#i-calendar-blank"/></svg>
-            <span class="btn__text">Book a call</span>
-            <svg class="icon btn__arrow" aria-hidden="true"><use href="../assets/sprite.svg#i-arrow-up-right"/></svg>
-          </a>
-          <a class="btn btn--big" href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" data-magnetic data-track="whatsapp">
-            <svg class="icon btn__icon" aria-hidden="true"><use href="../assets/sprite.svg#i-chat-circle-dots"/></svg>
-            <span class="btn__text">Message on WhatsApp</span>
-            <svg class="icon btn__arrow" aria-hidden="true"><use href="../assets/sprite.svg#i-arrow-up-right"/></svg>
-          </a>
-          <!-- one control: phones open the mail app; computers copy the address (see main.js) -->
-          <a class="btn btn--big btn--email" id="emailBtn" href="mailto:saminshorif.ai@gmail.com" data-track="email">
-            <svg class="icon btn__icon icon-mail" aria-hidden="true"><use href="../assets/sprite.svg#i-envelope-simple"/></svg>
-            <svg class="icon btn__icon icon-copy" aria-hidden="true"><use href="../assets/sprite.svg#i-copy"/></svg>
-            <svg class="icon btn__icon icon-check" aria-hidden="true"><use href="../assets/sprite.svg#i-check"/></svg>
-            <span class="btn__text" id="emailText" aria-live="polite">saminshorif.ai@gmail.com</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p class="mono">©2026 SAMIN SHORIF</p>
-      <p class="mono footer__time">LET'S&nbsp;GRIND</p>
-      <button class="footer__top mono" data-scroll-to="#top">BACK TO TOP
-        <svg class="icon icon--sm" aria-hidden="true"><use href="../assets/sprite.svg#i-arrow-up"/></svg></button>
+  <footer class="colophon">
+    <div class="container">
+      <p><strong>Samin Shorif</strong>, product builder. GymDesk OS screens show a demo gym with sample data, not real members. 2026.</p>
     </div>
   </footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="../js/main.js"></script>
 </body>
 </html>
