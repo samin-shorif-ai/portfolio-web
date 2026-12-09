@@ -57,7 +57,7 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 .note__body { font-size: var(--text-lg); font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
 .note--build { left: 36%; top: 56px; width: 290px; transform: rotate(1.5deg); }
 .note--build .pressed { justify-self: end; margin-top: var(--space-xs); }
-.note--learn { left: 63%; top: 40px; transform: rotate(-2deg); }
+.note--learn { left: 63%; top: 40px; width: 310px; transform: rotate(-2deg); }
 .note--daily { left: 44%; top: 262px; transform: rotate(-1deg); }
 .note--look { left: 70%; top: 264px; transform: rotate(2.5deg); }
 
@@ -148,7 +148,7 @@ a:hover { text-decoration-color: var(--color-accent-2); }
   .note { width: 210px; padding: var(--space-md); }
   .note__body { font-size: var(--text-md); }
   .note--build { left: 33%; width: 230px; }
-  .note--learn { left: 61%; }
+  .note--learn { left: 61%; width: 260px; }
   .note--daily { left: 38%; top: 250px; }
   .note--look { left: 64%; top: 210px; }
 }
@@ -341,3 +341,13 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 }
 .case-hero__note { font-size: var(--text-xs); color: var(--color-muted); }
 .case-hero__text .brand__logo { margin-bottom: calc(var(--space-sm) * -1); }
+
+/* full dashboard: sheet spans the desk, proof cards sit below it */
+.feature__sheet { grid-column: 1 / -1; }
+.feature__zoom { display: block; cursor: zoom-in; }
+.record { grid-column: 8 / 13; grid-row: 2; align-self: start; translate: 0; margin-top: var(--space-xl); }
+.letter { grid-column: 1 / 8; grid-row: 2; }
+@media (max-width: 60rem) {
+  .record { grid-column: 4 / -1; grid-row: 2; margin-top: var(--space-md); }
+  .letter { grid-column: 1 / -1; grid-row: 3; }
+}

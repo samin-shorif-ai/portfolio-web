@@ -13,3 +13,6 @@ assets/headshot.png
 # Only web-ready, metadata-stripped copies should ever be committed.
 assets/DSC_*
 assets/IMG_*
+
+# Private: staging demo logins, never publish
+gymdesk/showcase-logins.txt
