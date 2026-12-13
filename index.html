@@ -27,7 +27,7 @@
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"></noscript>
   <link rel="stylesheet" href="tokens.css?v=20261210e">
   <link rel="stylesheet" href="base.css?v=20261210e">
-  <link rel="stylesheet" href="site.css?v=20261213a">
+  <link rel="stylesheet" href="site.css?v=20261213b">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -58,44 +58,39 @@
   </header>
 
   <main id="main">
-    <!-- Hero: Ledge. His desk above, the head resting at its base. -->
+    <!-- Hero: promise and proof side by side, the ask on a ledge below. -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__desk desk">
-        <div class="container desktop">
-          <figure class="print stock">
-            <img src="img/samin-bench.webp" width="640" height="800" fetchpriority="high" alt="Samin Shorif sitting on a garden bench, smiling.">
-          </figure>
+      <div class="container hero__top">
+        <div class="hero__intro">
+          <h1 id="hero-title">Understand the business. Then build it.</h1>
+          <p class="lead">I’m Samin Shorif, a product builder who ships software businesses run on.</p>
+        </div>
 
-          <div class="note stock note--build">
-            <p class="note__label">Building now</p>
-            <p class="note__body">GymDesk OS, paid for by 5 gyms with 1,000+ members</p>
-            <span class="pressed">Live</span>
-          </div>
-
-          <div class="note stock note--learn">
-            <p class="note__label">Learning now</p>
-            <p class="note__body">Agents, MCP, evals and context engineering. Why some startups and products win big.</p>
-          </div>
-
-          <div class="note stock note--daily">
-            <p class="note__label">I use daily</p>
-            <p class="note__body">LifeOS, Samin Wealth and Gym Tracker. I built all three.</p>
-          </div>
-
-          <div class="note stock note--look">
-            <p class="note__label">Looking for</p>
-            <p class="note__body">An ambitious startup team to build with</p>
+        <div class="hero__desk desk">
+          <div class="proof">
+            <div class="proof__card stock">
+              <p class="proof__label">Building now</p>
+              <p class="proof__name">GymDesk OS</p>
+              <p class="proof__body">Paid for by 5 gyms with 1,000+ members</p>
+              <span class="pressed">Live</span>
+            </div>
+            <figure class="proof__print stock">
+              <img src="img/samin-bench.webp" width="640" height="800" fetchpriority="high" alt="Samin Shorif sitting on a garden bench, smiling.">
+            </figure>
           </div>
         </div>
       </div>
 
-      <div class="container hero__ledge">
-        <h1 id="hero-title">Understand the business. Then build it.</h1>
-        <div class="hero__side">
-          <p class="lead">I’m Samin Shorif, a product builder who ships software businesses run on.</p>
-          <div class="actions">
+      <div class="hero__ask">
+        <div class="container hero__ask-row">
+          <div>
+            <p class="hero__ask-label">Looking for</p>
+            <h2 class="hero__ask-title">An ambitious startup team to build with.</h2>
+          </div>
+          <p class="hero__ask-body">I'm looking for an environment surrounded by people who think big, move fast, and aren't afraid of difficult problems. I want to learn from great builders, contribute what I know, and push what's possible together.</p>
+          <div class="hero__ask-actions">
             <a class="btn btn--ink" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
-            <a class="btn btn--card" href="#beliefs">How I think</a>
+            <a class="hero__ask-link" href="#beliefs">How I think</a>
           </div>
         </div>
       </div>
