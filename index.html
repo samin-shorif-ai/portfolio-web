@@ -4,18 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Samin Shorif, product builder</title>
-  <meta name="description" content="Samin Shorif is a product builder who learns how a business works, then builds what it needs.">
+  <meta name="description" content="Samin Shorif is a product builder who learns how a business works, then builds what it needs. His gym software, GymDesk OS, is paid for by 5 gyms with 1,000+ members.">
+  <meta name="author" content="Samin Shorif">
+  <link rel="canonical" href="https://saminshorif.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Samin Shorif">
   <meta property="og:title" content="Samin Shorif, product builder">
   <meta property="og:description" content="I learn how a business works, then build what it needs.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://saminshorif.com/">
+  <meta property="og:image" content="https://saminshorif.com/img/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Samin Shorif's portfolio: Understand the business. Then build it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Samin Shorif","url":"https://saminshorif.com/","image":"https://saminshorif.com/img/samin-bench.webp","jobTitle":"Product builder","sameAs":["https://www.linkedin.com/in/samin-shorif","https://github.com/samin-shorif-ai","https://www.facebook.com/samin.shorif.2025"]}</script>
   <meta name="theme-color" content="#f6f2ee">
   <link rel="preconnect" href="https://api.fontshare.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261210d">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <!-- Fonts load without blocking the first paint; the system font shows for a moment on slow networks -->
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"></noscript>
+  <link rel="stylesheet" href="tokens.css?v=20261210e">
+  <link rel="stylesheet" href="base.css?v=20261210e">
+  <link rel="stylesheet" href="site.css?v=20261210e">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -51,7 +63,7 @@
       <div class="hero__desk desk">
         <div class="container desktop">
           <figure class="print stock">
-            <img src="img/samin-print.webp" width="640" height="800" alt="Portrait of Samin Shorif outdoors by a river.">
+            <img src="img/samin-bench.webp" width="640" height="800" fetchpriority="high" alt="Samin Shorif sitting on a garden bench, smiling.">
           </figure>
 
           <div class="note stock note--build">
@@ -115,7 +127,7 @@
       <div class="container about__grid">
         <figure class="about__photo stock">
           <div class="about__img" data-slot="portrait-2" data-alt="Samin Shorif">
-            <img src="img/samin-jacket.webp" width="1080" height="1350" alt="Samin Shorif in a denim jacket, smiling, outdoors.">
+            <img src="img/samin-jacket.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Samin Shorif in a denim jacket, smiling, outdoors.">
           </div>
         </figure>
         <div class="about__text">
@@ -137,10 +149,12 @@
 
         <article class="feature">
           <div class="feature__desk desk">
-            <figure class="feature__sheet stock">
-              <a class="feature__zoom" href="img/gymdesk-dashboard.webp" target="_blank" rel="noopener" aria-label="Open the dashboard screenshot full size"><img src="img/gymdesk-dashboard.webp" width="1600" height="1000" alt="GymDesk OS owner dashboard: monthly revenue 138,200 TK, 128 active members, 30 unpaid members, daily attendance, annual revenue by month and plan mix." loading="lazy"></a>
-              <figcaption>The owner’s dashboard, shown with a demo gym’s sample data.</figcaption>
-            </figure>
+            <div class="feature__phones">
+              <figure class="phone phone--tilt-l"><img src="img/gd-phone-members.webp" width="780" height="1688" loading="lazy" alt="GymDesk OS members list on a phone: each member shows a green Paid mark or a Collect Fee button."></figure>
+              <figure class="phone"><img src="img/gd-phone-dashboard.webp" width="780" height="1688" loading="lazy" alt="GymDesk OS owner dashboard on a phone: monthly revenue 138,200 TK, 128 active members, 30 unpaid members, and an alert that 3 members were turned away at the door today."></figure>
+              <figure class="phone phone--tilt-r"><img src="img/gd-phone-door.webp" width="780" height="1688" loading="lazy" alt="GymDesk OS door log on a phone: 37 members entered today, 3 were denied, each scan listed by time."></figure>
+              <p class="feature__caption">Built for the owner’s phone. Shown with a demo gym’s sample data.</p>
+            </div>
             <div class="record stock">
               <p class="note__label">In use at</p>
               <p class="record__big">5 gyms</p>
@@ -153,7 +167,7 @@
           </div>
           <div class="feature__text">
             <div class="brand">
-              <img class="brand__logo" src="img/gymdesk-logo.webp" width="160" height="160" alt="GymDesk OS logo">
+              <img class="brand__logo" src="img/gymdesk-logo.webp" width="160" height="160" loading="lazy" alt="GymDesk OS logo">
               <h3>GymDesk OS</h3>
             </div>
             <p>A gym management platform built alongside a working gym. I learned how its memberships, renewals, payments and attendance actually run, built around those needs, and kept improving it from real use.</p>
@@ -247,7 +261,7 @@
         </div>
         <div class="close__card stock">
           <div class="close__who">
-            <img class="close__avatar" src="img/samin-print.webp" width="640" height="800" alt="">
+            <img class="close__avatar" src="img/samin-bench.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
             <div>
               <p class="close__name">Samin Shorif</p>
               <p class="close__meta">Product builder · <span data-clock>GMT+6</span></p>
@@ -283,5 +297,7 @@
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
   <script src="clock.js" defer></script>
   <script src="email.js" defer></script>
+  <!-- PostHog analytics: ?ref= tagging and ?notrack are explained at the top of js/analytics.js -->
+  <script src="js/analytics.js" defer></script>
 </body>
 </html>

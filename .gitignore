@@ -16,3 +16,6 @@ assets/IMG_*
 
 # Private: staging demo logins, never publish
 gymdesk/showcase-logins.txt
+
+# Private agent notes (power-ups list); Pages would publish them
+docs/

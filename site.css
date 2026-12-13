@@ -4,8 +4,7 @@
 /* Hallmark · pre-emit critique: P3 H3 E3 S3 R3 V3 · weakest: S (other projects have no pictures), kept as a ruled index until real screenshots exist */
 /* waive 58/visible-words: the user asked for a moderately text-heavy page that explains his thinking; ~80 words per screen still holds */
 /* waive F4: Coral pairs an ink primary with a cotton letterpress card as the secondary (theme Controls); the card is the quiet variant here */
-@import url("./tokens.css");
-@import url("./base.css");
+/* tokens.css and base.css are linked from each page, so the browser fetches all three at once */
 
 /* ---------- shared ---------- */
 .skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-board); color: var(--color-board-type); border-radius: var(--radius-stock); }
@@ -352,3 +351,17 @@ a:hover { text-decoration-color: var(--color-accent-2); }
   .record { grid-column: 4 / -1; grid-row: 2; margin-top: var(--space-md); }
   .letter { grid-column: 1 / -1; grid-row: 3; }
 }
+
+/* GymDesk feature: phone screens in place of the desktop dashboard */
+.feature__phones { grid-column: 1 / -1; grid-row: 1; display: flex; justify-content: center; align-items: flex-start; gap: var(--space-md); flex-wrap: wrap; }
+.feature__phones .phone { flex: 1 1 0; max-width: 200px; padding: 5px; border-radius: 30px; }
+.feature__phones .phone img { border-radius: 25px; }
+.feature__phones .phone:nth-child(2) { margin-top: calc(var(--space-xl) * -0.5); position: relative; z-index: var(--z-base); }
+.feature__phones .phone--tilt-l, .feature__phones .phone--tilt-r { margin-top: var(--space-lg); }
+.feature__caption { flex-basis: 100%; text-align: center; font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-xs); }
+@media (max-width: 40rem) { .feature__phones .phone--tilt-r { display: none; } .feature__phones .phone { max-width: 170px; } }
+
+/* Primary call button: a soft glint crosses it, then rests ~4s */
+.btn--ink { position: relative; overflow: hidden; }
+.btn--ink::after { content: ""; position: absolute; inset: 0 auto 0 -60%; width: 45%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, oklch(97% 0.02 50 / 0.26), transparent); pointer-events: none; animation: btn-glint 5s var(--ease-in-out) 1.2s infinite; }
+@keyframes btn-glint { 0% { left: -60%; } 24%, 100% { left: 130%; } }
