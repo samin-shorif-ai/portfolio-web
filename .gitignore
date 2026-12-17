@@ -19,3 +19,10 @@ gymdesk/showcase-logins.txt
 
 # Private agent notes (power-ups list); Pages would publish them
 docs/
+
+# Private working files: personal context, raw photos/recordings, the stale v2 copy, a real-gym staging screenshot
+about-me.md
+public/
+v2/
+gymdesk/Screenshot_106.png
+.claude/

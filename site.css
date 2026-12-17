@@ -35,19 +35,20 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 .masthead__cta { justify-self: end; }
 
 /* ---------- hero: Ledge, the desk ---------- */
-.hero__top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; padding-block: var(--space-2xl); }
+.hero__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl); align-items: center; padding-block: var(--space-2xl); }
 .hero__intro { display: grid; gap: var(--space-lg); }
-.hero__intro h1 { max-width: 11ch; }
-.hero__desk { border-radius: var(--radius-card); padding: var(--space-2xl) var(--space-xl); display: grid; place-items: center; }
+.hero__intro h1 { max-width: none; font-size: clamp(2.25rem, 4.2vw, 3.75rem); }
+.hero__desk { border-radius: var(--radius-card); padding: var(--space-2xl) var(--space-lg); display: grid; place-items: center; }
 
 /* the proof: his photo lying on the GymDesk card */
-.proof { position: relative; width: min(100%, 480px); padding-top: var(--space-md); }
-.proof__card { min-height: 280px; padding: var(--space-xl) 46% var(--space-xl) var(--space-xl); display: grid; align-content: start; gap: var(--space-xs); transform: rotate(-1.5deg); }
+.proof { position: relative; width: min(100%, 560px); padding-top: var(--space-md); }
+.proof__card { min-height: 340px; padding: var(--space-xl) 50% var(--space-xl) var(--space-lg); display: grid; align-content: start; gap: var(--space-xs); transform: rotate(-1.5deg); }
 .proof__label { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
 .proof__name { font-size: var(--text-2xl); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
 .proof__body { font-size: var(--text-lg); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; color: var(--color-ink-2); }
+.proof__learned { line-height: 1.5; color: var(--color-ink-2); padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .proof__card .pressed { justify-self: start; margin-top: var(--space-md); }
-.proof__print { position: absolute; right: -8px; top: 0; width: 44%; margin: 0; padding: var(--space-sm) var(--space-sm) var(--space-xl); transform: rotate(4deg); }
+.proof__print { position: absolute; right: -8px; top: 0; width: 50%; margin: 0; padding: var(--space-sm) var(--space-sm) var(--space-xl); transform: rotate(4deg); }
 .proof__print img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; filter: saturate(0.85) sepia(0.05); }
 
 /* the desk settles once on load: each sheet drops into place, then stays still */
@@ -63,7 +64,6 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 .hero__ask-title { font-size: var(--text-2xl); line-height: 1.15; max-width: 18ch; }
 .hero__ask-body { line-height: 1.55; color: var(--color-ink-2); max-width: 52ch; }
 .hero__ask-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
-.hero__ask-link { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
 
 /* ---------- beliefs ---------- */
 .beliefs { padding-block: var(--section-gap); }
@@ -145,7 +145,8 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 @media (max-width: 75rem) {
   .hero__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl); }
   .hero__desk { padding: var(--space-xl) var(--space-md); }
-  .proof__card { padding: var(--space-lg) 46% var(--space-lg) var(--space-lg); }
+  .proof__card { padding: var(--space-lg) 48% var(--space-lg) var(--space-md); }
+  .proof__learned { font-size: var(--text-sm); }
   .proof__name { font-size: var(--text-xl); }
   .hero__ask-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg) var(--space-2xl); }
   .hero__ask-actions { grid-column: 2; }
@@ -180,11 +181,13 @@ a:hover { text-decoration-color: var(--color-accent-2); }
   .masthead__cta { min-height: 36px; padding: 0 var(--space-sm); }
   .hero__top { padding-block: var(--space-lg); }
   .hero__desk { padding: var(--space-lg) var(--space-sm); }
-  .proof__card { min-height: 0; padding: var(--space-md) 44% var(--space-md) var(--space-md); }
+  .hero__intro h1 { font-size: clamp(1.75rem, 8.4vw, 2.5rem); }
+  .proof { display: flex; flex-direction: column; padding-top: 0; }
+  .proof__card { min-height: 0; padding: var(--space-xl) var(--space-md) var(--space-md); }
   .proof__name { font-size: var(--text-xl); }
   .proof__body { font-size: var(--text-md); }
   .proof__card .pressed { font-size: var(--text-md); margin-top: var(--space-xs); }
-  .proof__print { right: 0; padding: var(--space-xs) var(--space-xs) var(--space-lg); }
+  .proof__print { position: relative; z-index: 1; order: -1; right: auto; align-self: center; width: 72%; margin-bottom: calc(-1 * var(--space-md)); padding: var(--space-xs) var(--space-xs) var(--space-lg); }
   .facts > div { grid-template-columns: 6rem 1fr; }
 }
 
