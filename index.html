@@ -27,7 +27,7 @@
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"></noscript>
   <link rel="stylesheet" href="tokens.css?v=20261210e">
   <link rel="stylesheet" href="base.css?v=20261210e">
-  <link rel="stylesheet" href="site.css?v=20261214a">
+  <link rel="stylesheet" href="site.css?v=20261217a">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -48,7 +48,6 @@
   <header class="masthead">
     <div class="container masthead__row">
       <nav class="masthead__links" aria-label="Sections">
-        <a href="#beliefs">Beliefs</a>
         <a href="#about">About</a>
         <a href="#work">Work</a>
       </nav>
@@ -95,27 +94,6 @@
       </div>
     </section>
 
-    <!-- Beliefs: three statements, set large. -->
-    <section class="beliefs" id="beliefs" aria-labelledby="bel-title">
-      <div class="container">
-        <h2 id="bel-title" class="beliefs__title">What I believe about building</h2>
-        <ol class="beliefs__list">
-          <li class="belief">
-            <h3>I start with how the business makes money.</h3>
-            <p>A product is worth building when it solves a problem people care about and the business can sustain it. So before I design anything, I learn the customers, the money and the operations.</p>
-          </li>
-          <li class="belief">
-            <h3>Most of what I know, I learned by building it.</h3>
-            <p>I’ve loved making things since I was a kid. Reading shows me what’s possible; putting something in front of real users shows me what works.</p>
-          </li>
-          <li class="belief">
-            <h3>I want the context, and the responsibility.</h3>
-            <p>Not a disconnected ticket, but who it’s for, how it makes money and what we’re trading off. Then I want to own whether it worked, and to say so when something could be better.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <!-- About: the person. -->
     <section class="about" id="about" aria-labelledby="ab-title">
       <div class="container about__grid">
@@ -125,10 +103,11 @@
           </div>
         </figure>
         <div class="about__text">
-          <h2 id="ab-title">Curious, competitive, still becoming.</h2>
-          <p>I’m a Computer Science and Engineering student, but my interests run well past code: how markets work, how companies make money, why some products feel right and others don’t.</p>
-          <p>I’m competitive, and I train as a powerlifter: a high bar and people pushing me bring out my best. I also read about physics and space, because I like ideas that challenge how I understand the world.</p>
-          <p>Right now I’m learning agents, MCP, evals and context engineering, and studying why some startups and products win big.</p>
+          <h2 id="ab-title">I start with how the business makes money.</h2>
+          <p>A product is worth building when it solves a problem people care about and the business can sustain it. So before I design anything, I learn the customers, the money and the operations.</p>
+          <p><strong>Most of what I know, I learned by building it.</strong> I’ve loved making things since I was a kid. Reading shows me what’s possible; putting something in front of real users shows me what works.</p>
+          <p><strong>I want the context, and the responsibility.</strong> Not a disconnected ticket, but who it’s for, how it makes money and what we’re trading off. Then I want to own whether it worked, and to say so when something could be better.</p>
+          <p>I’m a Computer Science and Engineering student and a powerlifter: a high bar and people pushing me bring out my best. Right now I’m learning agents, MCP, evals and context engineering, and studying why some startups and products win big.</p>
           <p class="about__rule">My rule for myself: curiosity finds the opportunity, execution turns it into results. So I pick what matters, commit, and ship.</p>
         </div>
       </div>
@@ -139,7 +118,7 @@
       <div class="container">
         <div class="work__head">
           <h2 id="work-title">What I’ve built</h2>
-          <p>From a working gym to my own bank accounts. Different domains, the same approach.</p>
+          <p>A business I built and run, and the products I’ve built along the way.</p>
         </div>
 
         <article class="feature">
@@ -161,14 +140,16 @@
             </blockquote>
           </div>
           <div class="feature__text">
+            <p class="feature__kicker">A business I built and run</p>
             <div class="brand">
               <img class="brand__logo" src="img/gymdesk-logo.webp" width="160" height="160" loading="lazy" alt="GymDesk OS logo">
               <h3>GymDesk OS</h3>
             </div>
-            <p>A gym management platform built alongside a working gym. I learned how its memberships, renewals, payments and attendance actually run, built around those needs, and kept improving it from real use.</p>
+            <p>Phone software that runs a gym: members, payments, door access, expenses and profit. It started inside one gym, where I learned how memberships, renewals and payments really work before I designed a screen. Five gyms now pay for it.</p>
+            <p>I ran the business side too. I found gyms by cold calling and walking in, closed the owners myself, set the pricing, and helped owners shape their membership packages and marketing. I installed the biometric doors on site, trained each gym’s staff, and I still handle support.</p>
             <dl class="facts">
-              <div><dt>Built around</dt><dd>Memberships, renewals, payments, attendance</dd></div>
-              <div><dt>My part</dt><dd>Product, UX, database, build, rollout</dd></div>
+              <div><dt>Product</dt><dd>Built solo, with AI coding agents</dd></div>
+              <div><dt>Business</dt><dd>Sales, pricing, door installs, training, support</dd></div>
             </dl>
             <div class="feature__links">
               <a class="btn btn--card" href="gymdesk/">Read the GymDesk case study</a>
@@ -198,7 +179,7 @@
       <div class="container craft__grid">
         <div class="craft__intro">
           <h2 id="craft-title">AI multiplies what I can build.</h2>
-          <p>I direct coding agents, give them the right context, then inspect, test and debug what they produce. It’s how one person built a system five gyms depend on. It’s part of how I work, not who I am: the judgment and the responsibility stay with me.</p>
+          <p>I direct coding agents, give them the right context, then inspect, test and debug what they produce. It’s how one person built and runs a product five gyms pay for. It’s part of how I work, not who I am: the judgment and the responsibility stay with me.</p>
         </div>
         <div class="craft__cols">
           <div class="ledger stock">
@@ -279,7 +260,6 @@
     <div class="container colophon__row">
       <p><strong>Samin Shorif</strong>, obsessed product builder</p>
       <nav class="colophon__nav" aria-label="Footer">
-        <a href="#beliefs">Beliefs</a>
         <a href="#about">About</a>
         <a href="#work">Work</a>
         <a href="gymdesk/">GymDesk case study</a>
