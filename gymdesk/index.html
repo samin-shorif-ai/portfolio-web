@@ -29,7 +29,7 @@
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap"></noscript>
   <link rel="stylesheet" href="../tokens.css?v=20261210e">
   <link rel="stylesheet" href="../base.css?v=20261210e">
-  <link rel="stylesheet" href="../site.css?v=20261217a">
+  <link rel="stylesheet" href="../site.css?v=20261217b">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -86,8 +86,22 @@
       </div>
     </section>
 
+    <!-- The whole story in five lines, for skimmers; each line jumps to its section. -->
+    <nav class="short" aria-labelledby="short-title">
+      <div class="container">
+        <h2 id="short-title" class="short__title">The short version</h2>
+        <ol class="short__list">
+          <li><a href="#problem"><span class="short__step">The problem</span><span class="short__line">Owners couldn’t tell who had paid.</span></a></li>
+          <li><a href="#door"><span class="short__step">The door</span><span class="short__line">Unpaid members now get stopped at the door.</span></a></li>
+          <li><a href="#bugs"><span class="short__step">What broke</span><span class="short__line">Real money found bugs. Each fix became a rule and a test.</span></a></li>
+          <li><a href="#wrong"><span class="short__step">My mistake</span><span class="short__line">I picked the wrong billing rule first, then fixed 199 records.</span></a></li>
+          <li><a href="#result"><span class="short__step">The result</span><span class="short__line">Five gyms pay for it, with 1,000+ members.</span></a></li>
+        </ol>
+      </div>
+    </nav>
+
     <!-- The problem, from the owner's chair. -->
-    <section class="case-sec" aria-labelledby="biz-title">
+    <section class="case-sec" id="problem" aria-labelledby="biz-title">
       <div class="container case-sec__grid">
         <h2 id="biz-title">The money was there. Nobody could see it.</h2>
         <div class="case-sec__body">
@@ -112,8 +126,7 @@
             <h2 id="user-title">Built for the person at the desk, not the owner’s laptop.</h2>
             <p>The real user is a front-desk worker standing at a counter, phone in hand, with a member waiting. English is their second language. None of these gyms has a PC, so the whole product is designed for a phone first.</p>
             <p>That set the rules. Every label is plain, basic English. A member is either a green <em>Paid</em> or a <em>Collect Fee</em> button, so the answer is a glance, not a read. And the app never acts for the user: it doesn’t pre-fill a money amount or guess, it shows what it worked out and lets staff change it.</p>
-            <p>Around that core: members and plans, payments in cash, bKash and Nagad, collections, expenses and profit, the gym shop, staff, SMS reminders, and online sign-up by QR code. English and Bangla.</p>
-            <p>Expense entry is very fast. It has its own number pad, because the phone keyboard covered the Save button. I like it so much that I reuse the design in my other apps.</p>
+            <p>Around that core: members and plans, cash, bKash and Nagad payments, expenses and profit, the gym shop, staff, SMS reminders and QR sign-up, in English and Bangla. Expense entry even has its own number pad, because the phone keyboard covered the Save button.</p>
           </div>
         </div>
       </div>
@@ -128,7 +141,7 @@
         </div>
 
         <!-- 1. The door. -->
-        <div class="decision">
+        <div class="decision" id="door">
           <div class="decision__visual desk">
             <figure class="phone phone--tilt-r">
               <img src="../img/gd-phone-door-denied.webp" width="780" height="1688" alt="Door log: Israt Chowdhury, denied at 10:22 AM because the membership expired, with a Collect button to take the fee." loading="lazy">
@@ -137,12 +150,13 @@
           <div class="decision__text">
             <p class="kicker">01 · The door</p>
             <h3>The door knows who has paid.</h3>
-            <p>The biggest leak was members training on an expired fee. So GymDesk talks directly to the gym’s face and fingerprint terminal. I built the receiver for the terminal’s own push protocol, with no vendor software in between.</p>
-            <p>When door control is on, a member whose fee has run out is stopped at the door and sent to the desk. The scan shows up on the staff’s phone as <em>Denied, Expired</em>, with a <em>Collect</em> button right on it. They pay, and the door opens again.</p>
-            <p>I installed the door myself too: the terminal, the magnetic lock, the power and the exit button. Getting every piece of the access system working together, then getting my app to talk to the terminal, took two hard weeks of trial and error with no one to ask. It’s the part of GymDesk I’m proudest of.</p>
-            <p>It was also the hardest part, and it failed many times. My AI agent concluded the terminal couldn’t talk to my app directly, and that we needed a relay computer inside the gym. I didn’t accept that: most Bangladeshi gyms have no computer, so a relay would make GymDesk much harder to install.</p>
-            <p>We kept testing. The real causes were a missing network setting on the terminal and a faulty network switch. The terminal now connects straight to the app over the internet. The AI had given a confident wrong answer, and knowing how my customer’s gym works is why I pushed back.</p>
-            <p>The real hardware taught things no manual did. One result code the terminal sent had been quietly logged as a normal entry; I found it, fixed it and recorded why.</p>
+            <p>The biggest leak was members training on an expired fee. So GymDesk talks directly to the gym’s face and fingerprint terminal, through a receiver I built for the terminal’s own protocol, with no vendor software in between.</p>
+            <p>When door control is on, an expired member is stopped and sent to the desk. Staff see <em>Denied, Expired</em> on their phone with a <em>Collect</em> button. They pay, and the door opens.</p>
+            <p>I installed the doors myself: the terminal, the magnetic lock, the power and the exit button. Making it all work, then getting my app to talk to the terminal, took two hard weeks with no one to ask. It’s the part I’m proudest of.</p>
+            <aside class="callout stock">
+              <p class="callout__title">My AI agent said it couldn’t be done.</p>
+              <p>It concluded the terminal couldn’t reach my app without a relay computer inside the gym. Most gyms here have no computer, so I didn’t accept that. We kept testing: the real causes were a missing network setting and a faulty switch. Knowing my customer’s gym is why I pushed back.</p>
+            </aside>
           </div>
         </div>
 
@@ -171,7 +185,7 @@
         </div>
 
         <!-- 3. Production bugs. -->
-        <div class="decision">
+        <div class="decision" id="bugs">
           <div class="decision__visual desk">
             <div class="incidents stock">
               <h3>Money bugs found in production</h3>
@@ -194,13 +208,19 @@
     </section>
 
     <!-- A wrong call, and the trade-offs. -->
-    <section class="case-sec" aria-labelledby="wrong-title">
+    <section class="case-sec" id="wrong" aria-labelledby="wrong-title">
       <div class="container case-sec__grid">
-        <h2 id="wrong-title">A decision I got wrong.</h2>
+        <div class="case-sec__side">
+          <h2 id="wrong-title">A decision I got wrong.</h2>
+          <div class="tally stock">
+            <div><p class="tally__big">60</p><p>members wrongly shown as Expired after one gym switched rules</p></div>
+            <div><p class="tally__big">199</p><p>members converted with a tested fix. Monthly totals unchanged.</p></div>
+          </div>
+        </div>
         <div class="case-sec__body">
-          <p>I had to choose how fees are counted: by calendar month, or from the member’s join date. I chose calendar month first, quickly. I now think that was wrong, and date to date should have come first. The app now supports both.</p>
-          <p>When one gym switched to date-based, the old data wasn’t converted, and 60 members wrongly showed as Expired. I fixed it with a tested conversion of 199 members. Monthly payment totals stayed the same.</p>
-          <p>A billing rule is a business decision. Changing it later means changing real people’s records.</p>
+          <p>I had to choose how fees are counted: by calendar month, or from the member’s join date. I chose calendar month first, quickly. Date to date should have come first. The app now supports both.</p>
+          <p>When one gym switched to date-based, the old data wasn’t converted, and members who had paid showed as Expired.</p>
+          <p class="pull">A billing rule is a business decision. Changing it later means changing real people’s records.</p>
           <p>Other trade-offs I made:</p>
           <ul class="tradeoffs">
             <li><strong>Phone first</strong>, because the gyms have no PC. I gave up dense desktop screens.</li>
@@ -211,8 +231,31 @@
       </div>
     </section>
 
+    <!-- Result: traction and the owner's words, on the desk. -->
+    <section class="case-sec case-sec--tint" id="result" aria-labelledby="res-title">
+      <div class="container case-result">
+        <div class="case-result__text">
+          <h2 id="res-title">Five gyms pay for it today.</h2>
+          <p>It holds more than 1,000 members. Owners see who owes money, the door stops unpaid members, and the month’s profit is one tap away.</p>
+          <p class="case-result__end">It started with learning one gym’s business. That’s still how I start.</p>
+        </div>
+        <div class="case-result__desk desk">
+          <blockquote class="letter stock">
+            <p>“I should have started using the system much earlier.”</p>
+            <footer>Sadik Khan, owner, Muscle Freaks Gym</footer>
+          </blockquote>
+          <div class="record stock">
+            <p class="note__label">In use at</p>
+            <p class="record__big">5 gyms</p>
+            <p class="record__line">1,000+ members on one system</p>
+            <span class="pressed">Paying</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- How it was built. -->
-    <section class="case-sec case-sec--tint" aria-labelledby="build-title">
+    <section class="case-sec" aria-labelledby="build-title">
       <div class="container">
         <div class="case-sec__head">
           <h2 id="build-title">Built solo, with AI agents and an engineering process.</h2>
@@ -228,41 +271,29 @@
       </div>
     </section>
 
-    <!-- Planned, not built. -->
-    <section class="case-sec" aria-labelledby="next-title">
-      <div class="container case-sec__grid">
-        <h2 id="next-title">What’s next.</h2>
-        <div class="case-sec__body">
-          <div class="redesign">
-            <figure class="phone phone--tilt-l"><img src="../img/gd-redesign-dashboard.webp" width="336" height="740" loading="lazy" alt="Redesigned GymDesk OS dashboard: revenue this month, active and new members, a card showing 30 members not paid for December with a progress bar and a Collect fees button, and an alert that 3 members were turned away at the door."></figure>
-            <div class="redesign__text">
-              <p><strong>In progress: redesigning the app.</strong> I built GymDesk before I knew much about design. Now I’m redesigning it from what owners actually use every day. The new dashboard puts the one job that matters first: who hasn’t paid, how far the month has got, and one button to collect.</p>
-              <p class="redesign__note">A design, not yet in the app. Sample data.</p>
+    <!-- What's next: the redesign in progress, then the plan. -->
+    <section class="case-sec case-sec--tint" aria-labelledby="next-title">
+      <div class="container">
+        <div class="decision decision--flip">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-r"><img src="../img/gd-redesign-dashboard.webp" width="336" height="740" loading="lazy" alt="Redesigned GymDesk OS dashboard: revenue this month, active and new members, a card showing 30 members not paid for December with a progress bar and a Collect fees button, and an alert that 3 members were turned away at the door."></figure>
+            <p class="shot-note">A design, not yet in the app. Sample data.</p>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">What’s next</p>
+            <h2 id="next-title">Redesigning it from what owners use every day.</h2>
+            <p>I built GymDesk before I knew much about design. The new dashboard puts the one job that matters first: who hasn’t paid, how far the month has got, and one button to collect.</p>
+            <div class="plan">
+              <p class="plan__title">Planned, not built</p>
+              <ul class="tradeoffs">
+                <li>Native apps on the Play Store and App Store. Today the Android app wraps the web app.</li>
+                <li>A WhatsApp connection, so gyms can send their offers.</li>
+                <li>Meta and Google ads tracking, from ad to paying member.</li>
+                <li>A faster app on weak internet.</li>
+                <li>Longer term: serving gym chains.</li>
+              </ul>
             </div>
           </div>
-          <p>All of this is planned, not built:</p>
-          <ul class="tradeoffs">
-            <li>Native apps on the Play Store and Apple App Store. Today the Android app is a wrapper around the web app.</li>
-            <li>A WhatsApp connection, so gyms can send their offers.</li>
-            <li>Meta and Google ads tracking, so an owner sees the whole path from ad to paying member.</li>
-            <li>A faster app that works better on weak internet.</li>
-            <li>Longer term: serving gym chains.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Result: the owner's words. -->
-    <section class="case-sec" aria-labelledby="res-title">
-      <div class="container case-result">
-        <h2 id="res-title" class="visually-hidden">What the owner says</h2>
-        <blockquote class="letter letter--big stock">
-          <p>“I should have started using the system much earlier.”</p>
-          <footer>Sadik Khan, owner, Muscle Freaks Gym</footer>
-        </blockquote>
-        <div class="case-result__text">
-          <p>Today five gyms pay for GymDesk, and it holds more than 1,000 members. Owners see who owes money, the door stops unpaid members, and the month’s profit is one tap away.</p>
-          <p>It started with learning one gym’s business. That’s still how I start.</p>
         </div>
       </div>
     </section>

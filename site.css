@@ -230,14 +230,56 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 .ledger-card__rule { font-size: var(--text-sm); padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); }
 .ledger-card__foot { font-size: var(--text-xs); color: var(--color-muted); }
 
-.case-result { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
-.letter--big { grid-column: auto; grid-row: auto; margin: 0; padding: var(--space-2xl); transform: rotate(-1deg); }
-.letter--big p { font-size: var(--text-2xl); line-height: 1.25; letter-spacing: -0.02em; }
+.case-result { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
 .case-result__text { display: grid; gap: var(--space-md); }
 .case-result__text p { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
+.case-result__text .case-result__end { color: var(--color-ink); font-weight: 500; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
+/* the payoff on the desk: the owner's letter, the count card tucked under its corner */
+.case-result__desk { border-radius: var(--radius-card); padding: var(--space-2xl) var(--space-xl) var(--space-xl); display: grid; }
+.case-result__desk .letter { grid-column: auto; grid-row: auto; margin: 0; padding: var(--space-2xl) var(--space-xl); transform: rotate(-1deg); }
+.case-result__desk .letter p { font-size: var(--text-2xl); line-height: 1.2; letter-spacing: -0.02em; max-width: 20ch; }
+.case-result__desk .record { grid-column: auto; grid-row: auto; justify-self: end; translate: 0; width: min(100%, 250px); margin: calc(var(--space-lg) * -1) var(--space-md) 0 0; position: relative; transform: rotate(2deg); }
+.case-result__desk .record .pressed { position: absolute; right: var(--space-md); top: var(--space-md); font-size: var(--text-md); }
+
+/* the short version: the whole story in five lines, each one a jump link */
+.short { padding-block: 0 var(--space-xl); }
+.short__title { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); margin-bottom: var(--space-sm); }
+.short__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1.5px solid var(--color-print); }
+.short__list li + li { border-left: var(--rule-hair) solid var(--color-rule-2); }
+.short__list a { display: grid; align-content: start; gap: var(--space-xs); height: 100%; padding: var(--space-md) var(--space-md) var(--space-sm); text-decoration: none; color: inherit; transition: background-color var(--dur-short) var(--ease-out); }
+.short__list li:first-child a { padding-left: 0; }
+.short__step { font-size: var(--text-sm); color: var(--color-paid); font-weight: 500; }
+.short__line { font-size: var(--text-md); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
+@media (hover: hover) { .short__list a:hover .short__line { text-decoration: underline; text-decoration-color: var(--color-accent-2); text-underline-offset: 3px; } }
+.case-sec[id], .decision[id] { scroll-margin-top: 88px; }
+
+/* left column of a text section: the heading stays in view while the body scrolls past */
+.case-sec__grid > h2, .case-sec__side { position: sticky; top: 104px; }
+.case-sec__side { display: grid; gap: var(--space-xl); align-content: start; }
+.tally { padding: var(--space-lg); display: grid; gap: var(--space-md); transform: rotate(-1deg); max-width: 360px; }
+.tally > div { display: grid; grid-template-columns: auto 1fr; gap: var(--space-md); align-items: baseline; }
+.tally > div + div { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.tally__big { font-size: var(--text-2xl); font-weight: 600; letter-spacing: -0.03em; line-height: 1; min-width: 2.6ch; }
+.tally p:not(.tally__big) { font-size: var(--text-sm); line-height: 1.45; }
+.case-sec__body .pull { font-size: var(--text-xl); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; color: var(--color-ink); padding-left: var(--space-lg); border-left: 3px solid var(--color-paid); }
+
+/* a note pinned inside a story: the part worth not missing */
+.callout { padding: var(--space-lg); display: grid; gap: var(--space-xs); margin-top: var(--space-xs); }
+.callout p { font-size: var(--text-sm); line-height: 1.55; }
+.callout .callout__title { font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; color: var(--color-print); }
+.decision__text h2 { font-size: var(--text-section); line-height: 1.08; }
+.plan { display: grid; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.plan__title { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.decision__visual .shot-note { margin-top: var(--space-lg); }
 
 @media (max-width: 60rem) {
   .case-hero__grid, .case-sec__grid, .case-sec__head, .decision, .case-result { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .case-sec__grid > h2, .case-sec__side { position: static; }
+  .short__list { grid-template-columns: minmax(0, 1fr); }
+  .short__list li + li { border-left: 0; border-top: var(--rule-hair) solid var(--color-rule-2); }
+  .short__list a { grid-template-columns: 7.5rem 1fr; padding: var(--space-sm) 0; }
+  .case-result__desk { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+  .case-result__desk .letter { padding: var(--space-xl) var(--space-lg); }
   .decision--flip .decision__visual { order: 0; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .case-hero__desk { min-height: 440px; }
@@ -245,7 +287,6 @@ a:hover { text-decoration-color: var(--color-accent-2); }
   .case-hero__chart { left: 26%; width: 70%; }
   .case-hero__card { left: auto; right: 6%; bottom: 24px; width: 180px; padding: var(--space-md); }
   .decision__visual { padding: var(--space-lg); min-height: 0; }
-  .letter--big { padding: var(--space-xl); }
 }
 @media (max-width: 40rem) {
   .case-hero__desk { min-height: 380px; }
@@ -365,8 +406,3 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 /* sticky header: anchor jumps land below it */
 html { scroll-padding-top: 88px; }
 
-/* case study: redesign in progress */
-.redesign { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--space-xl); align-items: center; margin-bottom: var(--space-xl); }
-.redesign .phone { max-width: 220px; }
-.redesign__note { font-size: var(--text-xs); color: var(--color-muted); }
-@media (max-width: 40rem) { .redesign { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
