@@ -48,7 +48,7 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 .proof__what { line-height: 1.45; color: var(--color-ink-2); margin-bottom: var(--space-xs); }
 .proof__body { font-size: var(--text-lg); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; color: var(--color-ink-2); }
 .proof__learned { line-height: 1.5; color: var(--color-ink-2); padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule-2); }
-.proof__card .pressed { justify-self: start; margin-top: var(--space-md); }
+.proof__live { color: var(--color-paid); font-weight: 600; }
 .proof__print { position: absolute; right: -8px; top: 0; width: 50%; margin: 0; padding: var(--space-sm) var(--space-sm) var(--space-xl); transform: rotate(4deg); }
 .proof__print img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; filter: saturate(0.85) sepia(0.05); }
 
@@ -113,8 +113,8 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 
 /* ---------- about ---------- */
 .about { padding-block: var(--section-gap); }
-.about__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
-.about__photo { margin: 0; padding: var(--space-sm); transform: rotate(1.5deg); max-width: 440px; }
+.about__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
+.about__photo { margin: 0; padding: var(--space-sm); transform: rotate(1.5deg); max-width: min(580px, 68vh); }
 .about__img { aspect-ratio: 4 / 5; border-radius: 4px; }
 .about__text { display: grid; gap: var(--space-lg); }
 .about__text p { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
@@ -168,7 +168,7 @@ a:hover { text-decoration-color: var(--color-accent-2); }
   .index tbody th, .index td { border: 0; padding: 0 0 var(--space-2xs); }
   .index td:last-child { color: var(--color-muted); font-size: var(--text-sm); }
   .index tbody th, .index td:last-child { width: auto; }
-  .about__photo { max-width: 340px; }
+  .about__photo { max-width: 480px; }
 }
 @media (max-width: 40rem) {
   .masthead__row { min-height: 60px; gap: var(--space-sm); }
@@ -181,7 +181,6 @@ a:hover { text-decoration-color: var(--color-accent-2); }
   .proof__card { min-height: 0; padding: var(--space-xl) var(--space-md) var(--space-md); }
   .proof__name { font-size: var(--text-xl); }
   .proof__body { font-size: var(--text-md); }
-  .proof__card .pressed { font-size: var(--text-md); margin-top: var(--space-xs); }
   .proof__print { position: relative; z-index: 1; order: -1; right: auto; align-self: center; width: 72%; margin-bottom: calc(-1 * var(--space-md)); padding: var(--space-xs) var(--space-xs) var(--space-lg); }
   .facts > div { grid-template-columns: 6rem 1fr; }
 }
@@ -378,7 +377,7 @@ a:hover { text-decoration-color: var(--color-accent-2); }
   .colophon__row { flex-direction: column; align-items: flex-start; }
 }
 .case-hero__note { font-size: var(--text-xs); color: var(--color-muted); }
-.case-hero__text .brand__logo { margin-bottom: calc(var(--space-sm) * -1); }
+.case-hero__text .brand h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); white-space: nowrap; }
 
 /* full dashboard: sheet spans the desk, proof cards sit below it */
 .feature__sheet { grid-column: 1 / -1; }
