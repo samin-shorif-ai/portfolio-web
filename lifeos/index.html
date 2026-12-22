@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeOS, a case study by Samin Shorif</title>
+  <meta name="description" content="How Samin Shorif built LifeOS, an opinionated app for running your day: three things that matter, a plan next to what really happened, and a weekly review with Claude.">
+  <meta name="author" content="Samin Shorif">
+  <link rel="canonical" href="https://saminshorif.com/lifeos/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Samin Shorif">
+  <meta property="og:title" content="LifeOS, a case study by Samin Shorif">
+  <meta property="og:description" content="An app that limits your day to three things, and shows you where the time really went.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://saminshorif.com/lifeos/">
+  <meta property="og:image" content="https://saminshorif.com/img/og-lifeos.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LifeOS case study by Samin Shorif, with the app on two phones.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f2ee">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking the first paint; the system font shows for a moment on slow networks -->
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap"></noscript>
+  <link rel="stylesheet" href="../tokens.css?v=20261210e">
+  <link rel="stylesheet" href="../base.css?v=20261210e">
+  <link rel="stylesheet" href="../site.css?v=20261222b">
+</head>
+<body>
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+    <filter id="press">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.35" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in" result="inked"/>
+      <feOffset in="SourceAlpha" dx="0.6" dy="0.9" result="off"/>
+      <feComposite in="off" in2="SourceAlpha" operator="out" result="wall"/>
+      <feFlood flood-color="#3b2a22" flood-opacity="0.35"/>
+      <feComposite in2="wall" operator="in" result="shade"/>
+      <feMerge><feMergeNode in="inked"/><feMergeNode in="shade"/></feMerge>
+    </filter>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="container masthead__row">
+      <nav class="masthead__links" aria-label="Back">
+        <a href="../#work">All work</a>
+      </nav>
+      <a class="masthead__mark" href="../">Samin Shorif</a>
+      <a class="btn btn--ink btn--sm masthead__cta" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the claim on the left, the real app on the desk. -->
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="container case-hero__grid">
+        <div class="case-hero__text">
+          <p class="case-hero__crumb"><a href="../#work">What I’ve built</a></p>
+          <div class="brand"><img class="brand__logo" src="../img/lifeos-logo.svg" width="160" height="160" alt="LifeOS logo">
+          <h1 id="case-title">LifeOS</h1></div>
+          <p class="lead">I was busy every day and still avoiding the work that mattered. So I built an app that allows three things a day, and shows me where the time really went.</p>
+          <dl class="facts">
+            <div><dt>In use</dt><dd>Every day by me, with friends in the beta</dd></div>
+            <div><dt>Timeline</dt><dd>November 2026 to today, in beta</dd></div>
+            <div><dt>My part</dt><dd>All of it, solo: product, rules, UX, data model, build</dd></div>
+            <div><dt>Built with</dt><dd>React, TypeScript, Supabase, Cloudflare, MCP, AI coding agents</dd></div>
+          </dl>
+          <p class="case-hero__note">Screens on this page show sample data, not anyone’s real days.</p>
+        </div>
+        <div class="case-hero__phones desk">
+          <figure class="phone phone--tilt-l">
+            <img src="../img/lo-phone-today.webp" width="780" height="1688" fetchpriority="high" alt="LifeOS Today screen on a phone: 3h 15m of a 4 hour focus goal, two of the day’s three things done, a record that says won 4 days in a row, and four habits with their streaks.">
+          </figure>
+          <figure class="phone phone--tilt-r">
+            <img src="../img/lo-phone-timeline.webp" width="780" height="1688" alt="LifeOS timeline on a phone: the planned day on the left, what really happened on the right, coloured by what the time was worth.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- The whole story in five lines, for skimmers; each line jumps to its section. -->
+    <nav class="short" aria-labelledby="short-title">
+      <div class="container">
+        <h2 id="short-title" class="short__title">The short version</h2>
+        <ol class="short__list">
+          <li><a href="#problem"><span class="short__step">The problem</span><span class="short__line">My old setup could do anything, so it never made me choose.</span></a></li>
+          <li><a href="#three"><span class="short__step">The limit</span><span class="short__line">Three things a day. The app refuses a fourth.</span></a></li>
+          <li><a href="#claude"><span class="short__step">The AI</span><span class="short__line">Claude reviews my week. It can’t write my goals.</span></a></li>
+          <li><a href="#wrong"><span class="short__step">My mistakes</span><span class="short__line">16 logged decisions undo an earlier one.</span></a></li>
+          <li><a href="#result"><span class="short__step">Where it stands</span><span class="short__line">I use it daily. Friends are testing it.</span></a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- The problem. -->
+    <section class="case-sec" id="problem" aria-labelledby="prob-title">
+      <div class="container case-sec__grid">
+        <h2 id="prob-title">Notion let me build anything. That was the problem.</h2>
+        <div class="case-sec__body">
+          <p>I ran my life in Notion: goals, tasks, a daily journal. It was slow, nothing was really connected, and it was so flexible that looking after the system became its own job.</p>
+          <p>The bigger problem was quieter. A long to-do list let small tasks feel like progress. I once went two months without doing the one thing that mattered most, and nothing in my setup pointed it out.</p>
+          <p>I didn’t need more features. I needed something that would make me choose, then tell me the truth about how the day went.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scope: what it does, and what it leaves out. -->
+    <section class="case-sec case-sec--tint" aria-labelledby="scope-title">
+      <div class="container">
+        <div class="decision">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-l">
+              <img src="../img/lo-phone-focus.webp" width="780" height="1688" alt="LifeOS focus screen on a phone: a large countdown clock for one to-do, with buttons to add five minutes, pause, or finish the to-do." loading="lazy">
+            </figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">What it does</p>
+            <h2 id="scope-title">It runs the day. It doesn’t hold a backlog.</h2>
+            <p>LifeOS plans the day in time blocks, runs the focus timer, keeps habits and a journal, and ties the week to quarterly targets and yearly goals.</p>
+            <p>Five days in, I cut the biggest feature from version one: task management. I already use Linear for that, and two task lists drift apart. So Linear decides <em>what</em> to do, and LifeOS records <em>how the time went</em>.</p>
+            <p>It opens fast on a phone and keeps working offline, because an app you use all day can’t make you wait.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three decisions. -->
+    <section class="case-sec" aria-labelledby="dec-title">
+      <div class="container">
+        <div class="case-sec__head">
+          <h2 id="dec-title">Three decisions that make it work</h2>
+          <p>Most apps in this space add options. The useful parts of LifeOS are the things it won’t let you do.</p>
+        </div>
+
+        <!-- 1. The limit. -->
+        <div class="decision" id="three">
+          <div class="decision__visual desk">
+            <div class="phone-pair">
+              <div class="ledger-card stock">
+                <p class="note__label">Try to add a fourth</p>
+                <p class="ledger-card__big"><span class="fig">3</span></p>
+                <p class="ledger-card__rule">“Ultra Focus holds three a day. Done ones count too: that is the point.”</p>
+                <p class="ledger-card__foot">The app’s own words</p>
+              </div>
+              <figure class="phone phone--tilt-r">
+                <img src="../img/lo-phone-lost.webp" width="780" height="1688" alt="LifeOS Today screen after a bad day: the record says lost yesterday, 1 of 3, and two to-dos are marked missed." loading="lazy">
+              </figure>
+            </div>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">01 · The limit</p>
+            <h3>Three things a day, and it remembers the ones you dodge.</h3>
+            <p>You choose three things that matter. Everything else goes in a small list called <em>Noise</em>, folded out of sight. Finished ones still count, so you can’t clear an easy one to make room.</p>
+            <p>Finish all three and the day is won. Push one to tomorrow and it isn’t quietly forgiven: today keeps it as missed, and the task carries <em>missed 2 days</em> until it’s done.</p>
+            <p>That came from a flaw I felt myself. Moving a task used to wipe it from the day I failed it, so something I’d avoided for weeks always looked brand new.</p>
+          </div>
+        </div>
+
+        <!-- 2. Plan vs actual. -->
+        <div class="decision decision--flip" id="truth">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-l">
+              <img src="../img/lo-phone-insights.webp" width="780" height="1688" alt="LifeOS Insights for a week: focus against a 4 hour goal, hours per area, and planned against logged hours." loading="lazy">
+            </figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">02 · The truth</p>
+            <h3>The plan stays next to what really happened.</h3>
+            <p>The timeline has two lanes: what I planned, and what I did. Most calendars let you drag the plan until it matches. Here the plan is never overwritten, because the gap between the two is the lesson.</p>
+            <p>Logged time is coloured by what it was worth: <em>great</em>, <em>productive</em>, <em>life</em> or <em>wasted</em>. So a glance answers “how did today go?”, not only “what was I doing?”</p>
+            <p>And only the timer counts as focus. Time I add by hand fills the record, but it can’t inflate the number I’m judged by.</p>
+          </div>
+        </div>
+
+        <!-- 3. Claude. -->
+        <div class="decision" id="claude">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-r">
+              <img src="../img/lo-phone-plan.webp" width="780" height="1688" alt="LifeOS Goals screen: this week’s three focus lines, monthly commitments, and one commitment suggested by Claude waiting with Confirm and Discard buttons." loading="lazy">
+            </figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">03 · The AI</p>
+            <h3>Claude can review my life. It can’t run it.</h3>
+            <p>I built an MCP server that connects LifeOS to Claude. It reads the week and the journal, asks at most three questions, and says when the record disagrees with me.</p>
+            <p>What it saves never goes straight into my data. It waits in a separate inbox, then passes through the same rules as if I’d typed it. A suggested commitment counts only after I tap <em>Confirm</em>.</p>
+            <aside class="callout stock">
+              <p class="callout__title">Why not let it plan for me?</p>
+              <p>Choosing what matters is the one part you can’t hand off. An AI that writes your goals gives you a tidy list you don’t believe in. So its job is to question, not to decide.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What daily use proved wrong. -->
+    <section class="case-sec" id="wrong" aria-labelledby="wrong-title">
+      <div class="container case-sec__grid">
+        <div class="case-sec__side">
+          <h2 id="wrong-title">Using it daily kept proving me wrong.</h2>
+          <div class="tally stock">
+            <div><p class="tally__big">154</p><p>design decisions written down, each with its reason</p></div>
+            <div><p class="tally__big">16</p><p>of them undo an earlier one, fully or in part</p></div>
+          </div>
+        </div>
+        <div class="case-sec__body">
+          <p>On 1 December I removed the evening “Close the day” button and gave the journal a calm, permanent spot at the bottom of the page. It looked better. I stopped journaling that week.</p>
+          <p>It was always there and never seen. Four days later I put a prompt back at the top, where I look first.</p>
+          <p class="pull">A cleaner screen isn’t better if people stop doing the thing it’s for.</p>
+          <p>Others I got wrong:</p>
+          <ul class="tradeoffs">
+            <li><strong>“I don’t take breaks.”</strong> I removed the break screen on that belief. Four days later I built it back: I work 25 minutes on, 5 to 10 off.</li>
+            <li><strong>Logging by hand should be hard</strong>, so the record stays honest. In practice, time I couldn’t log easily went missing, and the plan-against-actual gap was wrong.</li>
+            <li><strong>Celebrating every habit</strong> with rings and glow. It felt cheap within a day, so a tick is now just a good tick.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where it stands, honestly. -->
+    <section class="case-sec case-sec--tint" id="result" aria-labelledby="res-title">
+      <div class="container case-result">
+        <div class="case-result__text">
+          <h2 id="res-title">I’m its hardest user.</h2>
+          <p>LifeOS replaced my Notion setup, and I plan, work and review in it every day. Friends have now joined the beta, starting from a short first run that ends with their day planned.</p>
+          <p>What I can’t claim yet: that strangers want limits this strict, or would pay for them. That’s what the beta is for.</p>
+          <p class="case-result__end">I’m the customer here, so a bad decision annoys me the same day.</p>
+        </div>
+        <div class="case-result__desk desk">
+          <div class="letter stock">
+            <p>If it doesn’t work for me first, it isn’t worth selling.</p>
+            <footer>The rule I set for this product</footer>
+          </div>
+          <div class="record stock">
+            <p class="note__label">In use</p>
+            <p class="record__big">Daily</p>
+            <p class="record__line">By me, with friends testing it</p>
+            <span class="pressed">Beta</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it was built. -->
+    <section class="case-sec" aria-labelledby="build-title">
+      <div class="container">
+        <div class="case-sec__head">
+          <h2 id="build-title">First version to friends’ beta in five weeks.</h2>
+          <p>I direct AI coding agents and own the product, the rules and what ships. Every limit lives in one place in the code, so no screen, and no AI, can skip it. The reasons are written down, so an agent can’t undo a decision without knowing why I made it.</p>
+        </div>
+        <dl class="stats">
+          <div><dt>days, first commit to today</dt><dd>36</dd></div>
+          <div><dt>changes shipped</dt><dd>123</dd></div>
+          <div><dt>automated tests, all passing</dt><dd>168</dd></div>
+          <div><dt>decisions logged with a reason</dt><dd>154</dd></div>
+        </dl>
+        <p class="stats-note">From the project’s repository, 22 December 2026.</p>
+      </div>
+    </section>
+
+    <!-- What's next. -->
+    <section class="case-sec case-sec--tint" aria-labelledby="next-title">
+      <div class="container">
+        <div class="decision decision--flip">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-r"><img src="../img/lo-phone-time.webp" width="780" height="1688" loading="lazy" alt="LifeOS Time screen: 9 days left in 2026, the year drawn as one dot per day, and the focus hours left at the current pace."></figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">What’s next</p>
+            <h2 id="next-title">Learning whether it works for someone who isn’t me.</h2>
+            <p>I built this around my own habits, which is its strength and its risk. The beta should show which rules help other people focus, and which ones are only mine.</p>
+            <div class="plan">
+              <p class="plan__title">Planned, not finished</p>
+              <ul class="tradeoffs">
+                <li>A shared board, so friends can see each other’s progress.</li>
+                <li>Alerts that arrive on time when the app is closed.</li>
+                <li>An AI mentor inside the app. I’m still testing it on myself.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="close board" id="contact" aria-labelledby="cl-title">
+      <div class="container close__grid">
+        <div>
+          <h2 id="cl-title">Looking for a team to build with.</h2>
+          <p class="close__note">If you’re building something ambitious and want someone who learns how the business works before building it, let’s talk. A call or a WhatsApp message reaches me fastest.</p>
+        </div>
+        <div class="close__card stock">
+          <div class="close__who">
+            <img class="close__avatar" src="../img/samin-bench.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+            <div>
+              <p class="close__name">Samin Shorif</p>
+              <p class="close__meta">Product builder · <span data-clock>GMT+6</span></p>
+            </div>
+          </div>
+          <a class="btn btn--ink close__primary" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
+          <ul class="close__links">
+            <li><a href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20read%20your%20LifeOS%20case%20study%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-whatsapp"/></svg><span class="close__chan">WhatsApp</span><span class="close__hint">Fastest reply</span></a></li>
+            <li><a href="mailto:saminshorif.ai@gmail.com"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-gmail"/></svg><span class="close__chan">Email</span><span class="close__hint">saminshorif.ai@gmail.com</span></a></li>
+            <li><a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-linkedin"/></svg><span class="close__chan">LinkedIn</span><span class="close__hint">Experience</span></a></li>
+            <li><a href="https://www.facebook.com/samin.shorif.2025" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-facebook"/></svg><span class="close__chan">Facebook</span><span class="close__hint">Where I post</span></a></li>
+            <li><a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-github"/></svg><span class="close__chan">GitHub</span><span class="close__hint">Code</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="container colophon__row">
+      <p><strong>Samin Shorif</strong>, obsessed product builder</p>
+      <nav class="colophon__nav" aria-label="Footer">
+        <a href="../#about">About</a>
+        <a href="../#work">Work</a>
+        <a href="../gymdesk/">GymDesk case study</a>
+      </nav>
+      <p class="colophon__end"><a href="#main">Back to top</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../clock.js" defer></script>
+  <script src="../email.js" defer></script>
+  <script src="../js/analytics.js" defer></script>
+</body>
+</html>
