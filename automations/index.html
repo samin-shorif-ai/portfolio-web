@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="../tokens.css?v=20261210e">
   <link rel="stylesheet" href="../base.css?v=20261210e">
   <link rel="stylesheet" href="../site-20261223a.css">
-  <link rel="stylesheet" href="page-20261223a.css">
+  <link rel="stylesheet" href="page-20261223b.css">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -62,7 +62,7 @@
     <section class="case-hero auto-hero">
       <div class="container">
         <h1>Automations I built in n8n.</h1>
-        <p>AI agents, lead capture and follow-ups that connect everyday tools through their APIs. I built them to learn how the pieces fit together.</p>
+        <p>AI agents, lead capture and follow-ups that connect everyday tools through their APIs.</p>
       </div>
     </section>
 
@@ -93,56 +93,111 @@
     <section class="case-sec" aria-labelledby="flow-title">
       <div class="container">
         <h2 id="flow-title">The workflows</h2>
+        <p class="flows__hint">Open any of them to look closer.</p>
         <ul class="flows">
           <li class="flow">
             <div class="flow__text">
               <h3>Restaurant agent on WhatsApp</h3>
               <p>Understands text, voice notes and photos. It can send the menu, save a booking in Google Sheets and look up answers in the restaurant’s FAQ.</p>
             </div>
-            <a class="flow__pic stock" href="../img/auto-flow-restaurant-full.webp" data-zoom data-w="3126" data-h="1320"><img src="../img/auto-flow-restaurant.webp" width="2200" height="929" loading="lazy" decoding="async" alt="n8n workflow: a WhatsApp message is sorted into text, audio or image, goes to an AI agent with booking, menu and FAQ tools, and a reply is sent."><span class="flow__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5.2v3.6M5.2 7h3.6"/></svg>Zoom in</span><span class="visually-hidden"> Zoom in</span></a>
+            <a class="flow__pic stock" href="../img/auto-flow-restaurant-full.webp" data-zoom data-w="3126" data-h="1320"><img src="../img/auto-flow-restaurant.webp" width="2200" height="929" loading="lazy" decoding="async" alt="n8n workflow: a WhatsApp message is sorted into text, audio or image, goes to an AI agent with booking, menu and FAQ tools, and a reply is sent."><span class="visually-hidden"> Zoom in</span></a>
           </li>
           <li class="flow">
             <div class="flow__text">
               <h3>RAG system</h3>
               <p>Add a file to Google Drive and it is stored in Supabase. The agent then answers questions from it.</p>
             </div>
-            <a class="flow__pic stock" href="../img/auto-flow-rag-full.webp" data-zoom data-w="2671" data-h="647"><img src="../img/auto-flow-rag.webp" width="1900" height="460" loading="lazy" decoding="async" alt="n8n workflow: a new Google Drive file is downloaded and stored in Supabase; an AI agent uses that store to answer chat messages."><span class="flow__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5.2v3.6M5.2 7h3.6"/></svg>Zoom in</span><span class="visually-hidden"> Zoom in</span></a>
+            <a class="flow__pic stock" href="../img/auto-flow-rag-full.webp" data-zoom data-w="2671" data-h="647"><img src="../img/auto-flow-rag.webp" width="1900" height="460" loading="lazy" decoding="async" alt="n8n workflow: a new Google Drive file is downloaded and stored in Supabase; an AI agent uses that store to answer chat messages."><span class="visually-hidden"> Zoom in</span></a>
           </li>
           <li class="flow">
             <div class="flow__text">
               <h3>Lead qualification</h3>
               <p>Designed so three AI agents read a form, research the company and score the lead. HubSpot keeps the contact, and Slack gets it as hot, warm or cold.</p>
             </div>
-            <a class="flow__pic stock" href="../img/auto-flow-lead-full.webp" data-zoom data-w="3130" data-h="905"><img src="../img/auto-flow-lead.webp" width="1900" height="549" loading="lazy" decoding="async" alt="n8n workflow: a form goes through three AI agents, then HubSpot, then one of three Slack messages for hot, warm and cold leads."><span class="flow__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5.2v3.6M5.2 7h3.6"/></svg>Zoom in</span><span class="visually-hidden"> Zoom in</span></a>
+            <a class="flow__pic stock" href="../img/auto-flow-lead-full.webp" data-zoom data-w="3130" data-h="905"><img src="../img/auto-flow-lead.webp" width="1900" height="549" loading="lazy" decoding="async" alt="n8n workflow: a form goes through three AI agents, then HubSpot, then one of three Slack messages for hot, warm and cold leads."><span class="visually-hidden"> Zoom in</span></a>
           </li>
           <li class="flow">
             <div class="flow__text">
               <h3>Support email agent</h3>
               <p>Picks out support questions in Gmail, looks up the answer and writes a draft. A person still presses send.</p>
             </div>
-            <a class="flow__pic stock" href="../img/auto-flow-email-full.webp" data-zoom data-w="3072" data-h="968"><img src="../img/auto-flow-email.webp" width="1900" height="599" loading="lazy" decoding="async" alt="n8n workflow: a new Gmail message is checked, support questions go to an AI agent that looks up the answer, writes a draft and sends a Telegram message."><span class="flow__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5.2v3.6M5.2 7h3.6"/></svg>Zoom in</span><span class="visually-hidden"> Zoom in</span></a>
+            <a class="flow__pic stock" href="../img/auto-flow-email-full.webp" data-zoom data-w="3072" data-h="968"><img src="../img/auto-flow-email.webp" width="1900" height="599" loading="lazy" decoding="async" alt="n8n workflow: a new Gmail message is checked, support questions go to an AI agent that looks up the answer, writes a draft and sends a Telegram message."><span class="visually-hidden"> Zoom in</span></a>
           </li>
         </ul>
       </div>
     </section>
 
     <section class="case-sec case-sec--tint" aria-labelledby="tools-title">
-      <div class="container case-sec__grid">
+      <div class="container">
         <div class="auto-also">
           <h2 id="tools-title">What I connected</h2>
-          <p>I also built a speed-to-lead system, appointment booking on WhatsApp and voice agents in Vapi, and tried Messenger.</p>
-          <p>I set up the Google Cloud project and the Meta developer app they needed, and used ngrok to give the n8n on my computer a public address.</p>
+          <p>I self-host n8n in Docker on my own computer. ngrok gives it a public address, so Google Cloud and Meta can reach it.</p>
+          <p>With the same setup I also built a speed-to-lead system, appointment booking on WhatsApp and voice agents in Vapi.</p>
         </div>
-        <dl class="facts">
-          <div><dt>Messages</dt><dd>WhatsApp, Telegram, Messenger, Slack, Gmail</dd></div>
-          <div><dt>AI models</dt><dd>OpenAI, OpenRouter, Perplexity</dd></div>
-          <div><dt>Voice</dt><dd>Vapi, Twilio</dd></div>
-          <div><dt>Web data</dt><dd>Firecrawl, Apify, Tavily</dd></div>
-          <div><dt>Databases</dt><dd>Supabase, Pinecone, Airtable</dd></div>
-          <div><dt>Google</dt><dd>Sheets, Drive, Docs, Calendar</dd></div>
-          <div><dt>Leads</dt><dd>Tally, HubSpot</dd></div>
-          <div><dt>Setup</dt><dd>Google Cloud, Meta for Developers, ngrok</dd></div>
-        </dl>
+        <div class="ledger tools stock">
+          <div class="tools__row">
+            <p class="tools__label">Set up</p>
+            <ul class="tools__list">
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-n8n"/></svg><span>n8n</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-docker"/></svg><span>Docker</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-ngrok"/></svg><span>ngrok</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-googlecloud"/></svg><span>Google Cloud</span></li>
+            </ul>
+          </div>
+          <div class="tools__row">
+            <p class="tools__label">Messages</p>
+            <ul class="tools__list">
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-whatsapp"/></svg><span>WhatsApp</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-telegram"/></svg><span>Telegram</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-messenger"/></svg><span>Messenger</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-meta"/></svg><span>Meta for Developers</span></li>
+            </ul>
+          </div>
+          <div class="tools__row">
+            <p class="tools__label">AI and voice</p>
+            <ul class="tools__list">
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-openai"/></svg><span>OpenAI</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-openrouter"/></svg><span>OpenRouter</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-vapi"/></svg><span>Vapi</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-twilio"/></svg><span>Twilio</span></li>
+            </ul>
+          </div>
+          <div class="tools__row">
+            <p class="tools__label">Research</p>
+            <ul class="tools__list">
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-perplexity"/></svg><span>Perplexity</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-tavily"/></svg><span>Tavily</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-firecrawl"/></svg><span>Firecrawl</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-apify"/></svg><span>Apify</span></li>
+            </ul>
+          </div>
+          <div class="tools__row">
+            <p class="tools__label">Data</p>
+            <ul class="tools__list">
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-supabase"/></svg><span>Supabase</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-pinecone"/></svg><span>Pinecone</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-airtable"/></svg><span>Airtable</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-googlesheets"/></svg><span>Google Sheets</span></li>
+            </ul>
+          </div>
+          <div class="tools__row">
+            <p class="tools__label">Google</p>
+            <ul class="tools__list">
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-gmail"/></svg><span>Gmail</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-googlecalendar"/></svg><span>Calendar</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-googledrive"/></svg><span>Drive</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-googledocs"/></svg><span>Docs</span></li>
+            </ul>
+          </div>
+          <div class="tools__row">
+            <p class="tools__label">Leads</p>
+            <ul class="tools__list">
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-tally"/></svg><span>Tally</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-hubspot"/></svg><span>HubSpot</span></li>
+              <li class="tool"><svg class="icon" aria-hidden="true"><use href="../img/icons-automations.svg#i-slack"/></svg><span>Slack</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
