@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gym Tracker, a case study by Samin Shorif</title>
+  <meta name="description" content="How Samin Shorif built Gym Tracker, a strength-training app that logs a set in one tap, works offline, and leaves the decision to add weight with the lifter.">
+  <meta name="author" content="Samin Shorif">
+  <link rel="canonical" href="https://saminshorif.com/gymtracker/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Samin Shorif">
+  <meta property="og:title" content="Gym Tracker, a case study by Samin Shorif">
+  <meta property="og:description" content="A training log that takes one tap per set, and remembers instead of coaching.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://saminshorif.com/gymtracker/">
+  <meta property="og:image" content="https://saminshorif.com/img/og-gymtracker.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gym Tracker case study by Samin Shorif, with the app on two phones.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f2ee">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking the first paint; the system font shows for a moment on slow networks -->
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap"></noscript>
+  <link rel="stylesheet" href="../tokens.css?v=20261210e">
+  <link rel="stylesheet" href="../base.css?v=20261210e">
+  <link rel="stylesheet" href="../site.css?v=20261222c">
+</head>
+<body>
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+    <filter id="press">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.35" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in" result="inked"/>
+      <feOffset in="SourceAlpha" dx="0.6" dy="0.9" result="off"/>
+      <feComposite in="off" in2="SourceAlpha" operator="out" result="wall"/>
+      <feFlood flood-color="#3b2a22" flood-opacity="0.35"/>
+      <feComposite in2="wall" operator="in" result="shade"/>
+      <feMerge><feMergeNode in="inked"/><feMergeNode in="shade"/></feMerge>
+    </filter>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="container masthead__row">
+      <nav class="masthead__links" aria-label="Back">
+        <a href="../#work">All work</a>
+      </nav>
+      <a class="masthead__mark" href="../">Samin Shorif</a>
+      <a class="btn btn--ink btn--sm masthead__cta" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the claim on the left, the real app on the desk. -->
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="container case-hero__grid">
+        <div class="case-hero__text">
+          <p class="case-hero__crumb"><a href="../#work">What I’ve built</a></p>
+          <div class="brand"><img class="brand__logo" src="../img/gymtracker-logo.webp" width="160" height="160" alt="Gym Tracker logo">
+          <h1 id="case-title">Gym Tracker</h1></div>
+          <p class="lead">Between two heavy sets, nobody wants to use an app. So I built a training log that takes one tap per set, remembers last time, and then gets out of the way.</p>
+          <dl class="facts">
+            <div><dt>In use</dt><dd>Every workout by me, and by three other lifters</dd></div>
+            <div><dt>Timeline</dt><dd>July 2026 to today</dd></div>
+            <div><dt>My part</dt><dd>All of it, solo: product, UX, training rules, data model, build</dd></div>
+            <div><dt>Built with</dt><dd>React Native, Expo, TypeScript, SQLite, AI coding agents</dd></div>
+          </dl>
+          <p class="case-hero__note">Screens on this page show sample data, not anyone’s real training.</p>
+        </div>
+        <div class="case-hero__phones desk">
+          <figure class="phone phone--tilt-l">
+            <img src="../img/gt-phone-log.webp" width="780" height="1733" fetchpriority="high" alt="Gym Tracker during a workout: two of four bench press sets ticked, last time’s numbers beside each set, and a rest timer counting down from 2:29.">
+          </figure>
+          <figure class="phone phone--tilt-r">
+            <img src="../img/gt-phone-today.webp" width="780" height="1733" alt="Gym Tracker home screen: today’s Push workout with five exercises, about 45 minutes, one personal record in reach, and a Start workout button.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- The whole story in five lines, for skimmers; each line jumps to its section. -->
+    <nav class="short" aria-labelledby="short-title">
+      <div class="container">
+        <h2 id="short-title" class="short__title">The short version</h2>
+        <ol class="short__list">
+          <li><a href="#problem"><span class="short__step">The problem</span><span class="short__line">Training apps want your attention when you have the least to give.</span></a></li>
+          <li><a href="#remember"><span class="short__step">The call</span><span class="short__line">I deleted the feature that was meant to set it apart.</span></a></li>
+          <li><a href="#tap"><span class="short__step">The set</span><span class="short__line">One tap logs it and starts the rest.</span></a></li>
+          <li><a href="#wrong"><span class="short__step">My mistakes</span><span class="short__line">It closed itself at random. I found out why.</span></a></li>
+          <li><a href="#result"><span class="short__step">Where it stands</span><span class="short__line">Four of us train with it. The Play Store is next.</span></a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- The problem. -->
+    <section class="case-sec" id="problem" aria-labelledby="prob-title">
+      <div class="container case-sec__grid">
+        <h2 id="prob-title">I wanted a logbook. Every app wanted to be more than that.</h2>
+        <div class="case-sec__body">
+          <p>I’m a powerlifter, and I’d logged my training for years in a simple old app. It was fast, but it looked dated and knew nothing about the program I was following.</p>
+          <p>The newer ones each asked for something back. One kind puts the useful parts behind a subscription. Another kind is a social network, with a feed I never wanted.</p>
+          <p>What I needed was smaller: open the phone, see today’s workout, log the set, put the phone down. A workout has a lot of sets, so every extra tap is paid again and again.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scope: what it does, and what it leaves out. -->
+    <section class="case-sec case-sec--tint" aria-labelledby="scope-title">
+      <div class="container">
+        <div class="decision">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-l">
+              <img src="../img/gt-phone-trend.webp" width="780" height="1733" alt="Gym Tracker exercise page for the bench press: estimated one-rep max, top weight, and a line chart of the top set rising from July to December." loading="lazy">
+            </figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">What it does</p>
+            <h2 id="scope-title">Plan it, lift it, see it move.</h2>
+            <p>You plan a day, log it set by set, and watch each lift over time. It also keeps bodyweight, measurements and progress photos.</p>
+            <p>There is no account and no server. Everything lives on the phone, so it works on a gym floor with no signal, and you can export all of it whenever you like. History from my old app comes across in one import.</p>
+            <p>I left out a social feed, calorie counting and coaching videos. Other apps do those well, and none of them help in the ten seconds after a set.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three decisions. -->
+    <section class="case-sec" aria-labelledby="dec-title">
+      <div class="container">
+        <div class="case-sec__head">
+          <h2 id="dec-title">Three decisions that shaped it</h2>
+          <p>Each one came from training with it, not from a feature list.</p>
+        </div>
+
+        <!-- 1. Remember, don't coach. -->
+        <div class="decision" id="remember">
+          <div class="decision__visual desk">
+            <div class="phone-pair">
+              <div class="ledger-card stock">
+                <p class="note__label">Today starts from</p>
+                <p class="ledger-card__big">Last time</p>
+                <p class="ledger-card__rule">Same sets, same weights, same reps. You decide when to go up.</p>
+                <p class="ledger-card__foot">The only rule left</p>
+              </div>
+              <figure class="phone phone--tilt-r">
+                <img src="../img/gt-phone-last.webp" width="780" height="1733" alt="The start of a workout in Gym Tracker: every bench press set is already filled in, with last time’s weight and reps shown beside it." loading="lazy">
+              </figure>
+            </div>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">01 · The call</p>
+            <h3>I deleted the feature that was meant to set it apart.</h3>
+            <p>The first plan was a smart log: it would work out your next weight, and suggest backing off after three bad sessions. I built it and tested it.</p>
+            <p>Then I trained with it. By default it was raising the target on most of my exercises, whether or not I was ready. An app can’t know how I slept or how the last set felt.</p>
+            <p>So I took it out. Now every exercise starts as a copy of last time, and the choice to go heavier stays with the person under the bar.</p>
+          </div>
+        </div>
+
+        <!-- 2. One tap. -->
+        <div class="decision decision--flip" id="tap">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-l">
+              <img src="../img/gt-phone-record.webp" width="780" height="1733" alt="Four bench press sets logged in Gym Tracker. The last one, 97.5 kg for 5, is a personal record, so its tick has turned into an orange flame." loading="lazy">
+            </figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">02 · The set</p>
+            <h3>One tap logs the set and starts the rest.</h3>
+            <p>The numbers are already there, so a set that went to plan is one tap. The rest timer starts by itself, and Android rings it even if the phone is locked or the app is closed.</p>
+            <p>When a set beats your best, the tick turns into a flame. That’s the whole celebration: no pop-up to dismiss while your hands are full of chalk.</p>
+            <p>Each set is saved the moment you tap it. If the phone dies halfway through, the workout is still there when you come back.</p>
+          </div>
+        </div>
+
+        <!-- 3. Reward without punishing. -->
+        <div class="decision" id="reward">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-r">
+              <img src="../img/gt-phone-calendar.webp" width="780" height="1733" alt="Gym Tracker calendar for December: training days filled in blue and joined into runs, and record days shown as coloured flames for bench press, squat and deadlift." loading="lazy">
+            </figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">03 · The reward</p>
+            <h3>It rewards showing up, and never punishes rest.</h3>
+            <p>My first calendar marked a training day with a small dot. It was correct, and easy to forget. Now a trained day fills in, days in a row join up, and a record burns.</p>
+            <p>A rest day stays blank. No red, no warning, no broken chain.</p>
+            <aside class="callout stock">
+              <p class="callout__title">Why not a daily streak?</p>
+              <p>Because lifters need rest days. A daily streak would push people to train tired just to protect a number. So the streak counts weeks: hit your target for the week and it grows.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What the gym proved wrong. -->
+    <section class="case-sec" id="wrong" aria-labelledby="wrong-title">
+      <div class="container case-sec__grid">
+        <div class="case-sec__side">
+          <h2 id="wrong-title">The worst bug looked like bad luck.</h2>
+          <div class="tally stock">
+            <div><p class="tally__big">11</p><p>crash records pulled off my own phone</p></div>
+            <div><p class="tally__big">1</p><p>cause behind every one of them</p></div>
+          </div>
+        </div>
+        <div class="case-sec__body">
+          <p>For weeks the app closed itself at random. There was no pattern to it, and nothing I could repeat on purpose.</p>
+          <p>So I plugged the phone in and had my agents read Android’s own crash records. All eleven pointed to the same fault, inside an animation library the app depends on. The fix was one version bump.</p>
+          <p class="pull">Nobody trusts a training log that closes in the middle of a set.</p>
+          <p>Others I got wrong:</p>
+          <ul class="tradeoffs">
+            <li><strong>Old screens came back, twice.</strong> I sent updates to the phone from an unfinished branch. Now one command ships the app, and it refuses if any work is missing.</li>
+            <li><strong>Workouts tied to weekdays.</strong> Life moves Monday’s session to Tuesday. A program is now a list of workouts, and you put them on the days you like.</li>
+            <li><strong>Total weight lifted</strong> as the headline number. It climbs whatever you do and says nothing about the session, so I replaced it with sets, reps and time.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where it stands, honestly. -->
+    <section class="case-sec case-sec--tint" id="result" aria-labelledby="res-title">
+      <div class="container case-result">
+        <div class="case-result__text">
+          <h2 id="res-title">I built it for the lifter I know best.</h2>
+          <p>I use it for every workout, and three other lifters train with it too. Most changes start as a note about something that slowed me down in the gym.</p>
+          <p>What I can’t claim yet: that someone who has never met me would leave the app they use now. It isn’t on the Play Store, so that test hasn’t happened.</p>
+          <p class="case-result__end">I made this one for the love of it, and it shows in the details.</p>
+        </div>
+        <div class="case-result__desk desk">
+          <div class="letter stock">
+            <p>Every tap during a workout must earn its place.</p>
+            <footer>From the first page of the product spec</footer>
+          </div>
+          <div class="record stock">
+            <p class="note__label">In use</p>
+            <p class="record__big">4</p>
+            <p class="record__line">Lifters, me included</p>
+            <span class="pressed">Daily</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it was built. -->
+    <section class="case-sec" aria-labelledby="build-title">
+      <div class="container">
+        <div class="case-sec__head">
+          <h2 id="build-title">Tested in the gym, one workout at a time.</h2>
+          <p>I direct AI coding agents and own the product, the training rules and what ships. The maths that matters, such as records, streaks and what counts as last time, sits apart from the screens and is tested on its own. A redesign can’t quietly change a number you trained for.</p>
+        </div>
+        <dl class="stats">
+          <div><dt>days, first commit to today</dt><dd>165</dd></div>
+          <div><dt>changes made</dt><dd>305</dd></div>
+          <div><dt>automated tests, all passing</dt><dd>1,285</dd></div>
+          <div><dt>exercises built in</dt><dd>293</dd></div>
+        </dl>
+        <p class="stats-note">From the product’s repository, 22 December 2026.</p>
+      </div>
+    </section>
+
+    <!-- What's next. -->
+    <section class="case-sec case-sec--tint" aria-labelledby="next-title">
+      <div class="container">
+        <div class="decision decision--flip">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-r"><img src="../img/gt-phone-plan.webp" width="780" height="1733" loading="lazy" alt="Gym Tracker plan editor for tomorrow’s leg workout: five exercises, with a flame marking the two that would set a personal record."></figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">What’s next</p>
+            <h2 id="next-title">Putting it in front of lifters I’ve never met.</h2>
+            <p>The Play Store launch is the real test. A stranger won’t forgive what someone I know will, and won’t tell me why they left.</p>
+            <div class="plan">
+              <p class="plan__title">Planned, not finished</p>
+              <ul class="tradeoffs">
+                <li>Logging a missed lift. The weight you just failed is the one you’re training for, and today it leaves no trace.</li>
+                <li>Sharing a workout with a friend, so you can train the same plan.</li>
+                <li>Workouts you can reuse on their own, without building a program first.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="close board" id="contact" aria-labelledby="cl-title">
+      <div class="container close__grid">
+        <div>
+          <h2 id="cl-title">Looking for a team to build with.</h2>
+          <p class="close__note">If you’re building something ambitious and want someone who learns how the business works before building it, let’s talk. A call or a WhatsApp message reaches me fastest.</p>
+        </div>
+        <div class="close__card stock">
+          <div class="close__who">
+            <img class="close__avatar" src="../img/samin-bench.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+            <div>
+              <p class="close__name">Samin Shorif</p>
+              <p class="close__meta">Product builder · <span data-clock>GMT+6</span></p>
+            </div>
+          </div>
+          <a class="btn btn--ink close__primary" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
+          <ul class="close__links">
+            <li><a href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20read%20your%20Gym%20Tracker%20case%20study%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-whatsapp"/></svg><span class="close__chan">WhatsApp</span><span class="close__hint">Fastest reply</span></a></li>
+            <li><a href="mailto:saminshorif.ai@gmail.com"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-gmail"/></svg><span class="close__chan">Email</span><span class="close__hint">saminshorif.ai@gmail.com</span></a></li>
+            <li><a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-linkedin"/></svg><span class="close__chan">LinkedIn</span><span class="close__hint">Experience</span></a></li>
+            <li><a href="https://www.facebook.com/samin.shorif.2025" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-facebook"/></svg><span class="close__chan">Facebook</span><span class="close__hint">Where I post</span></a></li>
+            <li><a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-github"/></svg><span class="close__chan">GitHub</span><span class="close__hint">Code</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="container colophon__row">
+      <p><strong>Samin Shorif</strong>, obsessed product builder</p>
+      <nav class="colophon__nav" aria-label="Footer">
+        <a href="../#about">About</a>
+        <a href="../#work">Work</a>
+        <a href="../suppleos/">Next: SuppleOS</a>
+      </nav>
+      <p class="colophon__end"><a href="#main">Back to top</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../clock.js" defer></script>
+  <script src="../email.js" defer></script>
+  <script src="../js/analytics.js" defer></script>
+</body>
+</html>

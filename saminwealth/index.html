@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samin Wealth, a case study by Samin Shorif</title>
+  <meta name="description" content="How Samin Shorif built Samin Wealth, a personal money record: why the first version was the wrong app, and what replaced it.">
+  <meta name="author" content="Samin Shorif">
+  <link rel="canonical" href="https://saminshorif.com/saminwealth/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Samin Shorif">
+  <meta property="og:title" content="Samin Wealth, a case study by Samin Shorif">
+  <meta property="og:description" content="The first version tracked my net worth, and I stopped using it. This is the one that replaced it.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://saminshorif.com/saminwealth/">
+  <meta property="og:image" content="https://saminshorif.com/img/og-saminwealth.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Samin Wealth case study by Samin Shorif, with the app on two phones.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f2ee">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking the first paint; the system font shows for a moment on slow networks -->
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap"></noscript>
+  <link rel="stylesheet" href="../tokens.css?v=20261210e">
+  <link rel="stylesheet" href="../base.css?v=20261210e">
+  <link rel="stylesheet" href="../site.css?v=20261222c">
+</head>
+<body>
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+    <filter id="press">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.35" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in" result="inked"/>
+      <feOffset in="SourceAlpha" dx="0.6" dy="0.9" result="off"/>
+      <feComposite in="off" in2="SourceAlpha" operator="out" result="wall"/>
+      <feFlood flood-color="#3b2a22" flood-opacity="0.35"/>
+      <feComposite in2="wall" operator="in" result="shade"/>
+      <feMerge><feMergeNode in="inked"/><feMergeNode in="shade"/></feMerge>
+    </filter>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="container masthead__row">
+      <nav class="masthead__links" aria-label="Back">
+        <a href="../#work">All work</a>
+      </nav>
+      <a class="masthead__mark" href="../">Samin Shorif</a>
+      <a class="btn btn--ink btn--sm masthead__cta" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the claim on the left, the real app on the desk. -->
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="container case-hero__grid">
+        <div class="case-hero__text">
+          <p class="case-hero__crumb"><a href="../#work">What I’ve built</a></p>
+          <div class="brand"><img class="brand__logo" src="../img/saminwealth-logo.svg" width="160" height="160" alt="Samin Wealth logo">
+          <h1 id="case-title">Samin Wealth</h1></div>
+          <p class="lead">My first version tracked my net worth, and I stopped using it. This one asks for less: write down each movement of money while you still remember it.</p>
+          <dl class="facts">
+            <div><dt>In use</dt><dd>By me, for my own money. It isn’t public.</dd></div>
+            <div><dt>Timeline</dt><dd>November 2026 to today</dd></div>
+            <div><dt>My part</dt><dd>All of it, solo: product, UX, money rules, data model, build</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, TypeScript, PostgreSQL, Supabase, AI coding agents</dd></div>
+          </dl>
+          <p class="case-hero__note">Every name and number on these screens is invented. None of it is my money.</p>
+        </div>
+        <div class="case-hero__phones desk">
+          <figure class="phone phone--tilt-l">
+            <img src="../img/sw-phone-home.webp" width="780" height="1688" fetchpriority="high" alt="Samin Wealth home screen with sample data: Money now, listing five places and what each holds, then who owes you, and money in and out this month.">
+          </figure>
+          <figure class="phone phone--tilt-r">
+            <img src="../img/sw-phone-add.webp" width="780" height="1688" alt="Recording money out in Samin Wealth: an amount of 850 taka, the place it came from, and a category, each picked with one tap.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- The whole story in five lines, for skimmers; each line jumps to its section. -->
+    <nav class="short" aria-labelledby="short-title">
+      <div class="container">
+        <h2 id="short-title" class="short__title">The short version</h2>
+        <ol class="short__list">
+          <li><a href="#problem"><span class="short__step">The problem</span><span class="short__line">Money moved, and I couldn’t say where it went.</span></a></li>
+          <li><a href="#record"><span class="short__step">The record</span><span class="short__line">Four kinds of entry. One way to write each.</span></a></li>
+          <li><a href="#truth"><span class="short__step">The truth</span><span class="short__line">When the app and the bank disagree, the bank wins.</span></a></li>
+          <li><a href="#wrong"><span class="short__step">My mistakes</span><span class="short__line">I built the wrong app first.</span></a></li>
+          <li><a href="#result"><span class="short__step">Where it stands</span><span class="short__line">One user, on purpose.</span></a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- The problem. -->
+    <section class="case-sec" id="problem" aria-labelledby="prob-title">
+      <div class="container case-sec__grid">
+        <h2 id="prob-title">I knew roughly what I had. I didn’t know where it went.</h2>
+        <div class="case-sec__body">
+          <p>My money sits in several places: a bank, a mobile wallet, cash, a dollar card. Some of it is in taka and some in dollars. It comes in from different projects and leaves in small pieces.</p>
+          <p>None of those places can see the others. Each can tell me its own balance, and none can tell me who paid me, or what a month really cost.</p>
+          <p>My bank and mobile wallet don’t offer a data feed either, so no app can collect the whole picture for me. The numbers have to come from me. That makes the time it takes to write one down the most important thing in the design.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scope: what it does, and what it leaves out. -->
+    <section class="case-sec case-sec--tint" aria-labelledby="scope-title">
+      <div class="container">
+        <div class="decision">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-l">
+              <img src="../img/sw-phone-worth.webp" width="780" height="1688" alt="Further down the Samin Wealth home screen, with sample data: net worth as a line rising from June to November, and a reminder that the December check-in is due." loading="lazy">
+            </figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">What it does</p>
+            <h2 id="scope-title">Where my money is, who paid me, what’s due next.</h2>
+            <p>Home opens with what each place holds now, who owes whom, this month so far, and what’s due in the next two weeks.</p>
+            <p>Net worth is still there, further down. It comes out of the record for free, so I kept it. I just stopped designing around it.</p>
+            <p>It doesn’t keep the books for my projects, and it doesn’t give financial advice. It keeps a record good enough to make a decision from.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three decisions. -->
+    <section class="case-sec" aria-labelledby="dec-title">
+      <div class="container">
+        <div class="case-sec__head">
+          <h2 id="dec-title">Three decisions that shaped it</h2>
+          <p>All three are about the same thing: a record I’ll keep up.</p>
+        </div>
+
+        <!-- 1. Four kinds of entry. -->
+        <div class="decision" id="record">
+          <div class="decision__visual desk">
+            <div class="phone-pair">
+              <div class="ledger-card stock">
+                <p class="note__label">Worth writing down</p>
+                <p class="ledger-card__big">৳500</p>
+                <p class="ledger-card__rule">Anything bigger gets recorded. Anything smaller can be skipped.</p>
+                <p class="ledger-card__foot">About four dollars</p>
+              </div>
+              <figure class="phone phone--tilt-r">
+                <img src="../img/sw-phone-flow.webp" width="780" height="1688" alt="Samin Wealth cash flow for December, with sample data: net income, money in, money out, and six months of both side by side." loading="lazy">
+              </figure>
+            </div>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">01 · The record</p>
+            <h3>Four kinds of entry, and one way to write each.</h3>
+            <p>I’d stopped recording partly because it wasn’t clear how. Is money lent to a friend spending? Is topping up a card? If you have to think about it, you put it off.</p>
+            <p>Now there are four: money in, money out, a loan, and a move between my own places. Everything that happens fits exactly one of them.</p>
+            <p>When money comes in, the app asks who paid, and fills in the project from that. The sender’s name is what I have in front of me at that moment. The project isn’t.</p>
+          </div>
+        </div>
+
+        <!-- 2. The real balance wins. -->
+        <div class="decision decision--flip" id="truth">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-l">
+              <img src="../img/sw-phone-real.webp" width="780" height="1688" alt="Typing a real balance in Samin Wealth: the record says 24,160 taka, the wallet holds 23,900, and the app explains that the 260 difference shows as Unrecorded." loading="lazy">
+            </figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">02 · The truth</p>
+            <h3>When the app and the bank disagree, the bank wins.</h3>
+            <p>I will forget entries. In most money apps, one forgotten entry makes every later number wrong, and nobody notices.</p>
+            <p>So I can tap any place and type what it really holds. That number becomes the truth, and the difference is shown as “Unrecorded”. It’s never hidden, and nothing is adjusted to make it go away.</p>
+            <p>It also makes the ৳500 rule safe. The small things I skip still get counted, all together, in that one line.</p>
+          </div>
+        </div>
+
+        <!-- 3. AI reads, I decide. -->
+        <div class="decision" id="review">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-r">
+              <img src="../img/sw-phone-repeating.webp" width="780" height="1688" alt="The Repeating screen in Samin Wealth, with sample data: a phone plan, hosting and a client’s monthly fee, each with its next due date." loading="lazy">
+            </figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">03 · The review</p>
+            <h3>AI reads the record. I make the decision.</h3>
+            <p>I set up a money review that Claude runs when I ask. It goes through the record place by place and looks for gaps, missed payments and spending that broke my own rules.</p>
+            <p>Then it drafts the entries it thinks are missing and waits for my yes. It’s told never to make up an amount. What it can’t explain stays unexplained.</p>
+            <aside class="callout stock">
+              <p class="callout__title">Why does it end with one question?</p>
+              <p>Because a page of advice is easy to agree with and easy to ignore. Each review ends with exactly one decision for me to make, and the answer goes into a decision log.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The first version. -->
+    <section class="case-sec" id="wrong" aria-labelledby="wrong-title">
+      <div class="container case-sec__grid">
+        <div class="case-sec__side">
+          <h2 id="wrong-title">I built the wrong app first.</h2>
+          <div class="tally stock">
+            <div><p class="tally__big">1</p><p>number the first version was built around: net worth</p></div>
+            <div><p class="tally__big">24</p><p>days from the first commit to the rebuild</p></div>
+          </div>
+        </div>
+        <div class="case-sec__body">
+          <p>Version one had net worth, milestones, and a score for how close I was to financial freedom. Once a month it asked me to type the balance of every account.</p>
+          <p>And I stopped using it. Net worth moves after everything has already happened, so there was never anything to do about it. The real question was where the money goes, and it couldn’t answer that.</p>
+          <p class="pull">I’d designed for the number I wanted to look at, not the habit I needed.</p>
+          <p>Others I got wrong:</p>
+          <ul class="tradeoffs">
+            <li><strong>Every balance in one sitting.</strong> That chore is a big part of why I stopped. Now I tap one place and only that place changes.</li>
+            <li><strong>A button that recorded the same bill twice.</strong> Tapping it over and over once made 70 fake entries in a minute. Now the database refuses a second entry for the same due date.</li>
+            <li><strong>Asking whether each project pays for itself.</strong> Most of my tools serve all of them at once, so splitting the cost told me nothing. They’re judged together now, against everything I earn.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where it stands, honestly. -->
+    <section class="case-sec case-sec--tint" id="result" aria-labelledby="res-title">
+      <div class="container case-result">
+        <div class="case-result__text">
+          <h2 id="res-title">It has one user, on purpose.</h2>
+          <p>I use it for my own money, in two currencies, and I have no plan to launch it publicly now. It has to stay small enough that it never competes with my real work.</p>
+          <p>What I can’t claim yet: that the habit will last. The plan was to use the rebuilt version for 30 days without building anything new. I was changing it again two days later.</p>
+          <p class="case-result__end">A money app only works if you keep telling it the truth. That part is on me.</p>
+        </div>
+        <div class="case-result__desk desk">
+          <div class="letter stock">
+            <p>The record is the product. The decisions it makes possible are the reason for keeping it.</p>
+            <footer>From the product’s vision document</footer>
+          </div>
+          <div class="record stock">
+            <p class="note__label">In use</p>
+            <p class="record__big">1</p>
+            <p class="record__line">Owner, me</p>
+            <span class="pressed">Real money</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it was built. -->
+    <section class="case-sec" aria-labelledby="build-title">
+      <div class="container">
+        <div class="case-sec__head">
+          <h2 id="build-title">The lock is on the data, not the screen.</h2>
+          <p>I direct AI coding agents and own the product, the money rules and what ships. Sign-ups are switched off, and the database itself refuses anyone who isn’t the owner. Before each release, automated checks act as a stranger and as a second user, and try to read or change my records. If one gets through, the release stops.</p>
+        </div>
+        <dl class="stats">
+          <div><dt>days, first commit to today</dt><dd>44</dd></div>
+          <div><dt>changes made</dt><dd>28</dd></div>
+          <div><dt>tests on the money maths and rules, all passing</dt><dd>118</dd></div>
+          <div><dt>checks on the database itself, all passing</dt><dd>49</dd></div>
+        </dl>
+        <p class="stats-note">From the product’s repository, 22 December 2026.</p>
+      </div>
+    </section>
+
+    <!-- What's next. -->
+    <section class="case-sec case-sec--tint" aria-labelledby="next-title">
+      <div class="container">
+        <div class="decision decision--flip">
+          <div class="decision__visual desk">
+            <figure class="phone phone--tilt-r"><img src="../img/sw-phone-projects.webp" width="780" height="1688" loading="lazy" alt="The Projects screen in Samin Wealth, with sample data: what each project earned this month and in total, and who pays for it."></figure>
+          </div>
+          <div class="decision__text">
+            <p class="kicker">What’s next</p>
+            <h2 id="next-title">Using it more than building it.</h2>
+            <p>The next version should come from a few months of real entries, not from another idea of mine. So the list is short.</p>
+            <div class="plan">
+              <p class="plan__title">Planned, not finished</p>
+              <ul class="tradeoffs">
+                <li>A waiting list for things I want, so a bigger purchase has to survive a week first.</li>
+                <li>A history screen. Every change is already kept, but today only the database can show it.</li>
+                <li>Renaming and merging categories, once I can see which ones I really use.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="close board" id="contact" aria-labelledby="cl-title">
+      <div class="container close__grid">
+        <div>
+          <h2 id="cl-title">Looking for a team to build with.</h2>
+          <p class="close__note">If you’re building something ambitious and want someone who learns how the business works before building it, let’s talk. A call or a WhatsApp message reaches me fastest.</p>
+        </div>
+        <div class="close__card stock">
+          <div class="close__who">
+            <img class="close__avatar" src="../img/samin-bench.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+            <div>
+              <p class="close__name">Samin Shorif</p>
+              <p class="close__meta">Product builder · <span data-clock>GMT+6</span></p>
+            </div>
+          </div>
+          <a class="btn btn--ink close__primary" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
+          <ul class="close__links">
+            <li><a href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20read%20your%20Samin%20Wealth%20case%20study%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-whatsapp"/></svg><span class="close__chan">WhatsApp</span><span class="close__hint">Fastest reply</span></a></li>
+            <li><a href="mailto:saminshorif.ai@gmail.com"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-gmail"/></svg><span class="close__chan">Email</span><span class="close__hint">saminshorif.ai@gmail.com</span></a></li>
+            <li><a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-linkedin"/></svg><span class="close__chan">LinkedIn</span><span class="close__hint">Experience</span></a></li>
+            <li><a href="https://www.facebook.com/samin.shorif.2025" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-facebook"/></svg><span class="close__chan">Facebook</span><span class="close__hint">Where I post</span></a></li>
+            <li><a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-github"/></svg><span class="close__chan">GitHub</span><span class="close__hint">Code</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="container colophon__row">
+      <p><strong>Samin Shorif</strong>, obsessed product builder</p>
+      <nav class="colophon__nav" aria-label="Footer">
+        <a href="../#about">About</a>
+        <a href="../#work">Work</a>
+        <a href="../gymdesk/">Next: GymDesk OS</a>
+      </nav>
+      <p class="colophon__end"><a href="#main">Back to top</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../clock.js" defer></script>
+  <script src="../email.js" defer></script>
+  <script src="../js/analytics.js" defer></script>
+</body>
+</html>

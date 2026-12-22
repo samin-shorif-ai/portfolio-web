@@ -29,7 +29,7 @@
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap"></noscript>
   <link rel="stylesheet" href="../tokens.css?v=20261210e">
   <link rel="stylesheet" href="../base.css?v=20261210e">
-  <link rel="stylesheet" href="../site.css?v=20261222b">
+  <link rel="stylesheet" href="../site.css?v=20261222c">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -92,7 +92,7 @@
         <ol class="short__list">
           <li><a href="#problem"><span class="short__step">The problem</span><span class="short__line">My old setup could do anything, so it never made me choose.</span></a></li>
           <li><a href="#three"><span class="short__step">The limit</span><span class="short__line">Three things a day. The app refuses a fourth.</span></a></li>
-          <li><a href="#claude"><span class="short__step">The AI</span><span class="short__line">Claude reviews my week. It can’t write my goals.</span></a></li>
+          <li><a href="#claude"><span class="short__step">The AI</span><span class="short__line">Claude shows me where my time leaks. It can’t write my goals.</span></a></li>
           <li><a href="#wrong"><span class="short__step">My mistakes</span><span class="short__line">16 logged decisions undo an earlier one.</span></a></li>
           <li><a href="#result"><span class="short__step">Where it stands</span><span class="short__line">I use it daily. Friends are testing it.</span></a></li>
         </ol>
@@ -111,6 +111,22 @@
       </div>
     </section>
 
+    <!-- Where the thinking came from, credited, and what each idea became. -->
+    <section class="case-sec case-sec--join" id="ideas" aria-labelledby="ideas-title">
+      <div class="container case-sec__grid">
+        <h2 id="ideas-title">The ideas are borrowed. The app makes me keep them.</h2>
+        <div class="case-sec__body">
+          <p>I didn’t invent this way of working. I learned it from people I follow, ran my own version of it, and then built LifeOS around it.</p>
+          <dl class="facts facts--ideas">
+            <div><dt>Kevin O’Leary</dt><dd>Signal and noise: a few things matter today, and the rest is noise. <span>This is the main idea. The app keeps three things in front of me, and folds everything else into a list called Noise.</span></dd></div>
+            <div><dt>Ali Abdaal</dt><dd>A resolution for the year, a quest for the quarter, goals for the week. <span>LifeOS connects them: today’s task can serve this month’s goal, which moves a target for the quarter, which serves the year.</span></dd></div>
+            <div><dt>Alex Hormozi</dt><dd>How focus works. <span>So a focus session shows one thing and a clock.</span></dd></div>
+          </dl>
+          <p>Knowing all this wasn’t enough. In Notion I could ignore my own system and nothing happened. LifeOS pushes back.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Scope: what it does, and what it leaves out. -->
     <section class="case-sec case-sec--tint" aria-labelledby="scope-title">
       <div class="container">
@@ -125,7 +141,7 @@
             <h2 id="scope-title">It runs the day. It doesn’t hold a backlog.</h2>
             <p>LifeOS plans the day in time blocks, runs the focus timer, keeps habits and a journal, and ties the week to quarterly targets and yearly goals.</p>
             <p>Five days in, I cut the biggest feature from version one: task management. I already use Linear for that, and two task lists drift apart. So Linear decides <em>what</em> to do, and LifeOS records <em>how the time went</em>.</p>
-            <p>It opens fast on a phone and keeps working offline, because an app you use all day can’t make you wait.</p>
+            <p>It also makes time feel urgent. One screen counts the days left in the year, and the focus hours I’ll really get from them at my current pace.</p>
           </div>
         </div>
       </div>
@@ -158,7 +174,7 @@
             <p class="kicker">01 · The limit</p>
             <h3>Three things a day, and it remembers the ones you dodge.</h3>
             <p>You choose three things that matter. Everything else goes in a small list called <em>Noise</em>, folded out of sight. Finished ones still count, so you can’t clear an easy one to make room.</p>
-            <p>Finish all three and the day is won. Push one to tomorrow and it isn’t quietly forgiven: today keeps it as missed, and the task carries <em>missed 2 days</em> until it’s done.</p>
+            <p>Finish all three and the day is won. Leave one open and it’s lost, and the app says so. Push one to tomorrow and it isn’t quietly forgiven: today keeps it as missed, and the task carries <em>missed 2 days</em> until it’s done.</p>
             <p>That came from a flaw I felt myself. Moving a task used to wipe it from the day I failed it, so something I’d avoided for weeks always looked brand new.</p>
           </div>
         </div>
@@ -188,9 +204,10 @@
           </div>
           <div class="decision__text">
             <p class="kicker">03 · The AI</p>
-            <h3>Claude can review my life. It can’t run it.</h3>
-            <p>I built an MCP server that connects LifeOS to Claude. It reads the week and the journal, asks at most three questions, and says when the record disagrees with me.</p>
-            <p>What it saves never goes straight into my data. It waits in a separate inbox, then passes through the same rules as if I’d typed it. A suggested commitment counts only after I tap <em>Confirm</em>.</p>
+            <h3>I made Claude my ruthless mentor.</h3>
+            <p>This is the part that matters most to me. I built an MCP server that connects LifeOS to Claude, so my agent can read every day of my week: the three things, the focus hours, the habits, the journal.</p>
+            <p>It sums up what I did and shows me where my time is leaking. When the record disagrees with my story, it says so. Then we agree on what to fix, and what’s working and deserves more of my time.</p>
+            <p>It can’t quietly change my plan, though. A commitment it suggests counts only after I tap <em>Confirm</em>.</p>
             <aside class="callout stock">
               <p class="callout__title">Why not let it plan for me?</p>
               <p>Choosing what matters is the one part you can’t hand off. An AI that writes your goals gives you a tidy list you don’t believe in. So its job is to question, not to decide.</p>
@@ -235,8 +252,8 @@
         </div>
         <div class="case-result__desk desk">
           <div class="letter stock">
-            <p>If it doesn’t work for me first, it isn’t worth selling.</p>
-            <footer>The rule I set for this product</footer>
+            <p>Only three important things a day. And I have to finish them.</p>
+            <footer>The rule I set for myself</footer>
           </div>
           <div class="record stock">
             <p class="note__label">In use</p>
@@ -261,7 +278,7 @@
           <div><dt>automated tests, all passing</dt><dd>168</dd></div>
           <div><dt>decisions logged with a reason</dt><dd>154</dd></div>
         </dl>
-        <p class="stats-note">From the project’s repository, 22 December 2026.</p>
+        <p class="stats-note">From the product’s repository, 22 December 2026.</p>
       </div>
     </section>
 
@@ -322,7 +339,7 @@
       <nav class="colophon__nav" aria-label="Footer">
         <a href="../#about">About</a>
         <a href="../#work">Work</a>
-        <a href="../gymdesk/">GymDesk case study</a>
+        <a href="../gymtracker/">Next: Gym Tracker</a>
       </nav>
       <p class="colophon__end"><a href="#main">Back to top</a> · © 2026</p>
     </div>

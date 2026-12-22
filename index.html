@@ -153,19 +153,52 @@
           </div>
         </article>
 
-        <table class="index">
-          <caption class="visually-hidden">Other projects</caption>
-          <thead>
-            <tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Where it stands</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Samin Wealth</th><td>My personal finance system. Bank and other accounts connected; income, expenses and the numbers I watch in one place.</td><td>Used daily, by me</td></tr>
-            <tr><th scope="row">SuppleOS</th><td>Operations system for a supplement store.</td><td>In use at one store</td></tr>
-            <tr><th scope="row">Gym Tracker</th><td>Logs workouts and tracks progress over time.</td><td>Used daily, by me and three lifters</td></tr>
-            <tr><th scope="row">LifeOS</th><td>Allows three things a day, then shows where the time really went. Planning, focus, habits and a journal in one app. <a class="textlink" href="lifeos/">Read the LifeOS case study</a></td><td>Used daily by me, with friends in the beta</td></tr>
-            <tr><th scope="row">Automations</th><td>n8n workflows on Google Cloud: Facebook Messenger replies, a speed-to-lead system, a voice agent on Vapi and Twilio, email sorting.</td><td>Built and tested, not yet run for a business</td></tr>
-          </tbody>
-        </table>
+        <!-- The other products, standing in one line on the same desk. -->
+        <ul class="lineup">
+          <li class="lineup__item">
+            <figure class="lineup__stage"><div class="phone"><img src="img/lo-phone-today.webp" width="780" height="1688" loading="lazy" alt="LifeOS Today screen: focus hours so far, and the day’s three things."></div></figure>
+            <div class="lineup__text">
+              <h3>LifeOS</h3>
+              <p class="lineup__what">Allows three things a day, shows where the time really went, and lets my AI agent call me out on it.</p>
+              <p class="lineup__stand">Used daily by me, with friends in the beta</p>
+              <a class="textlink lineup__link" href="lifeos/">Read the case study<span class="visually-hidden">: LifeOS</span></a>
+            </div>
+          </li>
+          <li class="lineup__item">
+            <figure class="lineup__stage"><div class="phone"><img src="img/gt-phone-log.webp" width="780" height="1688" loading="lazy" alt="Gym Tracker during a workout: sets logged with weight and reps."></div></figure>
+            <div class="lineup__text">
+              <h3>Gym Tracker</h3>
+              <p class="lineup__what">Logs a set in one tap and remembers last time, so the lifter decides when to add weight.</p>
+              <p class="lineup__stand">Used daily, by me and three lifters</p>
+              <a class="textlink lineup__link" href="gymtracker/">Read the case study<span class="visually-hidden">: Gym Tracker</span></a>
+            </div>
+          </li>
+          <li class="lineup__item">
+            <figure class="lineup__stage"><div class="phone"><img src="img/so-phone-dashboard.webp" width="780" height="1688" loading="lazy" alt="SuppleOS dashboard for a sample shop: sales, profit and money owed."></div></figure>
+            <div class="lineup__text">
+              <h3>SuppleOS</h3>
+              <p class="lineup__what">Runs a supplement shop from a phone, and shows what it really made. I built the shop’s website too.</p>
+              <p class="lineup__stand">In use at one store</p>
+              <a class="textlink lineup__link" href="suppleos/">Read the case study<span class="visually-hidden">: SuppleOS</span></a>
+            </div>
+          </li>
+          <li class="lineup__item">
+            <figure class="lineup__stage"><div class="phone"><img src="img/sw-phone-home.webp" width="780" height="1688" loading="lazy" alt="Samin Wealth home screen with sample data: what each place holds now."></div></figure>
+            <div class="lineup__text">
+              <h3>Samin Wealth</h3>
+              <p class="lineup__what">A record of my own money: where it is, who paid me and where it went. AI reads it, I decide.</p>
+              <p class="lineup__stand">In use, by me</p>
+              <a class="textlink lineup__link" href="saminwealth/">Read the case study<span class="visually-hidden">: Samin Wealth</span></a>
+            </div>
+          </li>
+        </ul>
+        <p class="lineup__note">All screens show sample data.</p>
+
+        <div class="also">
+          <h3>Automations</h3>
+          <p class="also__what">n8n workflows on Google Cloud: Facebook Messenger replies, a speed-to-lead system, a voice agent on Vapi and Twilio, email sorting.</p>
+          <p class="also__stand">Built and tested, not yet run for a business</p>
+        </div>
       </div>
     </section>
 
@@ -258,7 +291,6 @@
         <a href="#about">About</a>
         <a href="#work">Work</a>
         <a href="gymdesk/">GymDesk case study</a>
-        <a href="lifeos/">LifeOS case study</a>
       </nav>
       <p class="colophon__end"><a href="#top">Back to top</a> · © 2026</p>
     </div>
