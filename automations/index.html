@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automations by Samin Shorif</title>
+  <meta name="description" content="AI agents, a RAG system, lead capture and follow-ups that Samin Shorif built in n8n, with recordings and the workflows behind them.">
+  <meta name="author" content="Samin Shorif">
+  <link rel="canonical" href="https://saminshorif.com/automations/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Samin Shorif">
+  <meta property="og:title" content="Automations by Samin Shorif">
+  <meta property="og:description" content="AI agents, a RAG system, lead capture and follow-ups, built in n8n.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://saminshorif.com/automations/">
+  <meta property="og:image" content="https://saminshorif.com/img/og-automations.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A lead qualification workflow in n8n.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f2ee">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking the first paint; the system font shows for a moment on slow networks -->
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap"></noscript>
+  <link rel="stylesheet" href="../tokens.css?v=20261210e">
+  <link rel="stylesheet" href="../base.css?v=20261210e">
+  <link rel="stylesheet" href="../site-20261222d.css">
+  <link rel="stylesheet" href="page-20261223a.css">
+</head>
+<body>
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+    <filter id="press">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.35" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in" result="inked"/>
+      <feOffset in="SourceAlpha" dx="0.6" dy="0.9" result="off"/>
+      <feComposite in="off" in2="SourceAlpha" operator="out" result="wall"/>
+      <feFlood flood-color="#3b2a22" flood-opacity="0.35"/>
+      <feComposite in2="wall" operator="in" result="shade"/>
+      <feMerge><feMergeNode in="inked"/><feMergeNode in="shade"/></feMerge>
+    </filter>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="container masthead__row">
+      <nav class="masthead__links" aria-label="Back">
+        <a href="../#work">All work</a>
+      </nav>
+      <a class="masthead__mark" href="../">Samin Shorif</a>
+      <a class="btn btn--ink btn--sm masthead__cta" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero auto-hero">
+      <div class="container">
+        <h1>Automations I built in n8n.</h1>
+        <p>AI agents, lead capture and follow-ups that connect everyday tools through their APIs. I built them to learn how the pieces fit together.</p>
+      </div>
+    </section>
+
+    <section class="auto-demos" aria-labelledby="demo-title">
+      <div class="container">
+        <h2 id="demo-title">Three of them working</h2>
+        <ul class="demos desk">
+          <li class="demo">
+            <div class="phone"><video controls muted playsinline preload="none" width="540" height="1200" poster="../img/auto-poster-restaurant.webp" aria-label="Restaurant agent answering a customer on Telegram, 30 seconds, no sound"><source src="restaurant-agent.mp4" type="video/mp4"></video></div>
+            <h3>Restaurant agent</h3>
+            <p>Answers customers on Telegram: opening hours, parking, the menu, today’s special.</p>
+          </li>
+          <li class="demo">
+            <div class="phone"><video controls muted playsinline preload="none" width="540" height="1200" poster="../img/auto-poster-lead.webp" aria-label="Lead capture from a QR code to a Google Sheet, 33 seconds, no sound"><source src="lead-capture.mp4" type="video/mp4"></video></div>
+            <h3>Lead capture</h3>
+            <p>Scan a QR code, answer three questions, get a coupon. The answers land in a Google Sheet.</p>
+          </li>
+          <li class="demo">
+            <div class="phone"><video controls muted playsinline preload="none" width="540" height="1200" poster="../img/auto-poster-birthday.webp" aria-label="Birthday offer and review request on Telegram, 18 seconds, no sound"><source src="birthday-offer.mp4" type="video/mp4"></video></div>
+            <h3>Birthday offer</h3>
+            <p>Sends a birthday offer, then asks for a review after the visit.</p>
+          </li>
+        </ul>
+        <p class="lineup__note">Screen recordings of a demo restaurant, no sound.</p>
+      </div>
+    </section>
+
+    <section class="case-sec" aria-labelledby="flow-title">
+      <div class="container">
+        <h2 id="flow-title">The workflows</h2>
+        <ul class="flows">
+          <li class="flow">
+            <div class="flow__text">
+              <h3>Restaurant agent on WhatsApp</h3>
+              <p>Understands text, voice notes and photos. It can send the menu, save a booking in Google Sheets and look up answers in the restaurant’s FAQ.</p>
+            </div>
+            <a class="flow__pic stock" href="../img/auto-flow-restaurant-full.webp" data-zoom data-w="3126" data-h="1320"><img src="../img/auto-flow-restaurant.webp" width="2200" height="929" loading="lazy" decoding="async" alt="n8n workflow: a WhatsApp message is sorted into text, audio or image, goes to an AI agent with booking, menu and FAQ tools, and a reply is sent."><span class="flow__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5.2v3.6M5.2 7h3.6"/></svg>Zoom in</span><span class="visually-hidden"> Zoom in</span></a>
+          </li>
+          <li class="flow">
+            <div class="flow__text">
+              <h3>RAG system</h3>
+              <p>Add a file to Google Drive and it is stored in Supabase. The agent then answers questions from it.</p>
+            </div>
+            <a class="flow__pic stock" href="../img/auto-flow-rag-full.webp" data-zoom data-w="2671" data-h="647"><img src="../img/auto-flow-rag.webp" width="1900" height="460" loading="lazy" decoding="async" alt="n8n workflow: a new Google Drive file is downloaded and stored in Supabase; an AI agent uses that store to answer chat messages."><span class="flow__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5.2v3.6M5.2 7h3.6"/></svg>Zoom in</span><span class="visually-hidden"> Zoom in</span></a>
+          </li>
+          <li class="flow">
+            <div class="flow__text">
+              <h3>Lead qualification</h3>
+              <p>Designed so three AI agents read a form, research the company and score the lead. HubSpot keeps the contact, and Slack gets it as hot, warm or cold.</p>
+            </div>
+            <a class="flow__pic stock" href="../img/auto-flow-lead-full.webp" data-zoom data-w="3130" data-h="905"><img src="../img/auto-flow-lead.webp" width="1900" height="549" loading="lazy" decoding="async" alt="n8n workflow: a form goes through three AI agents, then HubSpot, then one of three Slack messages for hot, warm and cold leads."><span class="flow__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5.2v3.6M5.2 7h3.6"/></svg>Zoom in</span><span class="visually-hidden"> Zoom in</span></a>
+          </li>
+          <li class="flow">
+            <div class="flow__text">
+              <h3>Support email agent</h3>
+              <p>Picks out support questions in Gmail, looks up the answer and writes a draft. A person still presses send.</p>
+            </div>
+            <a class="flow__pic stock" href="../img/auto-flow-email-full.webp" data-zoom data-w="3072" data-h="968"><img src="../img/auto-flow-email.webp" width="1900" height="599" loading="lazy" decoding="async" alt="n8n workflow: a new Gmail message is checked, support questions go to an AI agent that looks up the answer, writes a draft and sends a Telegram message."><span class="flow__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5.2v3.6M5.2 7h3.6"/></svg>Zoom in</span><span class="visually-hidden"> Zoom in</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-sec case-sec--tint" aria-labelledby="tools-title">
+      <div class="container case-sec__grid">
+        <div class="auto-also">
+          <h2 id="tools-title">What I connected</h2>
+          <p>I also built a speed-to-lead system, appointment booking on WhatsApp and voice agents in Vapi, and tried Messenger.</p>
+          <p>I set up the Google Cloud project and the Meta developer app they needed, and used ngrok to give the n8n on my computer a public address.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Messages</dt><dd>WhatsApp, Telegram, Messenger, Slack, Gmail</dd></div>
+          <div><dt>AI models</dt><dd>OpenAI, OpenRouter, Perplexity</dd></div>
+          <div><dt>Voice</dt><dd>Vapi, Twilio</dd></div>
+          <div><dt>Web data</dt><dd>Firecrawl, Apify, Tavily</dd></div>
+          <div><dt>Databases</dt><dd>Supabase, Pinecone, Airtable</dd></div>
+          <div><dt>Google</dt><dd>Sheets, Drive, Docs, Calendar</dd></div>
+          <div><dt>Leads</dt><dd>Tally, HubSpot</dd></div>
+          <div><dt>Setup</dt><dd>Google Cloud, Meta for Developers, ngrok</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="close board" id="contact" aria-labelledby="cl-title">
+      <div class="container close__grid">
+        <div>
+          <h2 id="cl-title">Looking for a team to build with.</h2>
+          <p class="close__note">If you’re building something ambitious and want someone who learns how the business works before building it, let’s talk. A call or a WhatsApp message reaches me fastest.</p>
+        </div>
+        <div class="close__card stock">
+          <div class="close__who">
+            <img class="close__avatar" src="../img/samin-bench.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+            <div>
+              <p class="close__name">Samin Shorif</p>
+              <p class="close__meta">Product builder · <span data-clock>GMT+6</span></p>
+            </div>
+          </div>
+          <a class="btn btn--ink close__primary" href="https://calendly.com/saminshorif-ai/intro-call" target="_blank" rel="noopener">Book an intro call</a>
+          <ul class="close__links">
+            <li><a href="https://wa.me/8801849371018?text=Hi%20Samin%2C%20I%20saw%20your%20automations%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-whatsapp"/></svg><span class="close__chan">WhatsApp</span><span class="close__hint">Fastest reply</span></a></li>
+            <li><a href="mailto:saminshorif.ai@gmail.com"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-gmail"/></svg><span class="close__chan">Email</span><span class="close__hint">saminshorif.ai@gmail.com</span></a></li>
+            <li><a href="https://www.linkedin.com/in/samin-shorif" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-linkedin"/></svg><span class="close__chan">LinkedIn</span><span class="close__hint">Experience</span></a></li>
+            <li><a href="https://www.facebook.com/samin.shorif.2025" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-facebook"/></svg><span class="close__chan">Facebook</span><span class="close__hint">Where I post</span></a></li>
+            <li><a href="https://github.com/samin-shorif-ai" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-github"/></svg><span class="close__chan">GitHub</span><span class="close__hint">Code</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="container colophon__row">
+      <p><strong>Samin Shorif</strong>, obsessed product builder</p>
+      <nav class="colophon__nav" aria-label="Footer">
+        <a href="../#about">About</a>
+        <a href="../#work">Work</a>
+        <a href="../gymdesk/">Next: GymDesk OS</a>
+      </nav>
+      <p class="colophon__end"><a href="#main">Back to top</a> · © 2026</p>
+    </div>
+  </footer>
+  <dialog class="zoom" aria-labelledby="zoom-name">
+    <div class="zoom__bar">
+      <p class="zoom__name" id="zoom-name"></p>
+      <button type="button" data-out aria-label="Zoom out">−</button>
+      <button type="button" data-in aria-label="Zoom in">+</button>
+      <button type="button" data-close>Close</button>
+    </div>
+    <div class="zoom__stage"></div>
+  </dialog>
+  <script src="zoom-20261223a.js" defer></script>
+  <script src="../clock.js" defer></script>
+  <script src="../email.js" defer></script>
+  <script src="../js/analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* Automations: three recordings, four workflow pictures, one list */
+.auto-hero { padding-bottom: var(--space-2xl); }
+.auto-hero h1 { font-size: var(--text-display-s); line-height: 1.05; max-width: 16ch; }
+.auto-hero p { margin-top: var(--space-lg); max-width: 60ch; font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
+.auto-demos h2, #flow-title, #tools-title { font-size: var(--text-2xl); letter-spacing: -0.02em; }
+.auto-demos h2, #flow-title { margin-bottom: var(--space-lg); }
+.demos, .flows { list-style: none; margin: 0; padding: 0; }
+.demos { border-radius: var(--radius-card); padding: var(--space-2xl) var(--space-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+.demo { display: grid; grid-template-rows: auto auto 1fr; justify-items: center; gap: var(--space-xs); text-align: center; }
+.demo .phone { margin-bottom: var(--space-md); }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 540 / 1200; border-radius: 31px; background: oklch(20% 0.02 240); }
+.demo h3, .flow h3 { font-size: var(--text-title); letter-spacing: -0.02em; line-height: 1.2; }
+.demo p { max-width: 32ch; color: var(--color-ink-2); }
+.flow { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); align-items: center; padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.flow__text { display: grid; gap: var(--space-sm); }
+.flow__text p { color: var(--color-ink-2); }
+.flow__pic { position: relative; display: block; overflow: hidden; padding: var(--space-sm); background: #fbf9f6; cursor: zoom-in; }
+.flow__pic img { display: block; width: 100%; height: auto; }
+.flow__zoom { position: absolute; right: var(--space-sm); bottom: var(--space-sm); display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: var(--radius-input); background: var(--color-ink); color: var(--color-paper); font-size: var(--text-xs); font-weight: 500; }
+.flow__pic:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+.auto-also { display: grid; gap: var(--space-md); }
+.auto-also p { color: var(--color-ink-2); max-width: 40ch; }
+@media (max-width: 60rem) {
+  .demos { padding: var(--space-xl) var(--space-md); gap: var(--space-md); }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+}
+@media (max-width: 40rem) {
+  .demos { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+  .demo .phone { max-width: 240px; }
+  .demo video { border-radius: 23px; }
+  /* show the start of the workflow at a readable size; tapping opens all of it */
+  .flow__pic img { height: 200px; object-fit: cover; object-position: 0 50%; }
+}
+
+/* zoom view: drag to move, scroll or pinch to zoom */
+.zoom { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fbf9f6; color: var(--color-ink); overflow: hidden; }
+.zoom[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.zoom::backdrop { background: #fbf9f6; }
+.zoom__bar { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--gutter); border-bottom: var(--rule-hair) solid var(--color-rule-2); background: var(--color-paper); }
+.zoom__name { margin-right: auto; font-weight: 600; letter-spacing: -0.01em; }
+.zoom__bar button { min-width: 44px; height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); background: var(--color-cotton); color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+.zoom__bar button:hover { border-color: var(--color-ink); }
+.zoom__bar button:disabled { opacity: 0.4; cursor: default; border-color: var(--color-rule-2); }
+.zoom__bar button:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.zoom__stage { position: relative; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.zoom__stage.is-dragging { cursor: grabbing; }
+.zoom__stage img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; }
+.zoom__stage.is-easing img { transition: transform var(--dur-short) var(--ease-out); }
