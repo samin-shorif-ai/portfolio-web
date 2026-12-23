@@ -94,41 +94,48 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 .facts dt { font-size: var(--text-sm); color: var(--color-muted); }
 .facts dd { margin: 0; font-weight: 500; }
 
-/* the other products: four real screens rising from one desk edge, text hanging under each */
-.lineup { --stage: 400px; position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap-columns); }
-.lineup::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--stage); border-radius: var(--radius-card); background-color: var(--color-desk); background-image: radial-gradient(90% 120% at 0% 30%, var(--color-cotton), transparent 62%), var(--tex-desk); }
-.lineup__item { position: relative; display: flex; flex-direction: column; }
-.lineup__stage { margin: 0; height: var(--stage); overflow: hidden; display: flex; justify-content: center; align-items: flex-start; padding-top: var(--space-2xl); }
-.lineup__stage .phone { flex: none; width: min(78%, 240px); transition: translate var(--dur-long) var(--ease-out); }
-.lineup__text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xs); padding-top: var(--space-lg); }
-.lineup__text h3, .also h3 { font-size: var(--text-title); letter-spacing: -0.02em; line-height: 1.2; }
-.lineup__what { color: var(--color-ink-2); }
-.lineup__stand { font-size: var(--text-sm); color: var(--color-muted); }
-.lineup__link { margin-top: auto; }
-.lineup__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-card); }
-.lineup__link:focus-visible { outline: none; }
-.lineup__link:focus-visible::after { outline: 2px solid var(--color-ink); outline-offset: 4px; }
-@media (hover: hover) { .lineup__item:hover .phone { translate: 0 -14px; } }
-.lineup__note { margin-top: var(--space-xl); font-size: var(--text-xs); color: var(--color-muted); }
-.also { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap-columns); margin-top: var(--space-md); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
-.also__what { grid-column: 2 / 4; color: var(--color-ink-2); }
-.also__stand { font-size: var(--text-sm); color: var(--color-muted); }
-@media (max-width: 64rem) {
-  .lineup { --stage: 340px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-2xl); }
-  .lineup::before { content: none; }
-  .lineup__stage { border-radius: var(--radius-card); background-color: var(--color-desk); background-image: var(--tex-desk); }
-}
-@media (max-width: 40rem) {
-  .lineup { --stage: 212px; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
-  .lineup__item { display: grid; grid-template-columns: 124px minmax(0, 1fr); column-gap: var(--space-md); align-items: start; }
-  .lineup__stage { padding-top: var(--space-md); }
-  .lineup__stage .phone { width: 96px; padding: 3px; border-radius: 17px; }
-  .lineup__stage .phone img { border-radius: 14px; }
-  .lineup__text { padding-top: 0; }
-  .also { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xs); }
-  .also__what { grid-column: auto; }
-}
-@media (prefers-reduced-motion: reduce) { .lineup__stage .phone { transition: none; } }
+/* the other products: no boxes. Each one stands whole on a shelf, on the device it is really used on,
+   and the wide places go to the products with a desktop screen. */
+.shelves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); row-gap: var(--space-2xl); }
+.shelf { position: relative; display: grid; grid-template-rows: auto 1fr; }
+.shelf__set { margin: 0; display: flex; align-items: flex-end; justify-content: center; min-height: 384px; }
+.shelf__board { height: 10px; background-color: var(--color-cotton); background-image: var(--tex-cotton); box-shadow: inset 0 1px 0 oklch(var(--lit) / 0.9), 0 -0.5px 0 oklch(var(--shade) / 0.22), 0 1px 0 oklch(var(--shade) / 0.16), 0 12px 14px -8px oklch(var(--shade) / 0.28); }
+.shelf:nth-child(odd) .shelf__board { border-radius: 3px 0 0 3px; }
+.shelf:nth-child(even) .shelf__board { border-radius: 0 3px 3px 0; }
+.shelf__set .phone { flex: none; width: 162px; padding: 5px; box-shadow: inset 0 0 0 1.5px oklch(32% 0.012 40), 0 0 0 0.5px oklch(var(--shade) / 0.4), 0 6px 7px -4px oklch(var(--shade) / 0.6), 12px 2px 22px -10px oklch(var(--shade) / 0.45); }
+.shelf__set .phone + .phone { margin-left: var(--space-xl); }
+.shelf__text { display: grid; align-content: start; gap: var(--space-xs); padding-top: var(--space-xl); }
+.shelf:nth-child(even) .shelf__text { padding-left: var(--space-xl); }
+.shelf__text h3 { font-size: var(--text-2xl); letter-spacing: -0.025em; line-height: 1.15; }
+.shelf__what { color: var(--color-ink-2); max-width: 52ch; }
+.shelf__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-2xs); }
+.shelf__foot .textlink::after { content: ""; position: absolute; inset: 0; }
+.shelf__foot .textlink:focus-visible { outline: none; }
+.shelf__foot .textlink:focus-visible::after { outline: 2px solid var(--color-focus); outline-offset: 6px; border-radius: var(--radius-card); }
+.shelf__stand { font-size: var(--text-sm); color: var(--color-muted); }
+/* a monitor on its foot, and an open laptop: same dark metal as the phones */
+.monitor, .laptop { flex: none; display: grid; justify-items: center; }
+.monitor { width: min(76%, 560px); }
+.laptop { width: min(80%, 590px); }
+.monitor .screen, .laptop .screen { width: 100%; box-shadow: inset 0 0 0 1.5px oklch(32% 0.012 40), 0 0 0 0.5px oklch(var(--shade) / 0.4); }
+.monitor .screen { padding: 6px; border-radius: 11px; } .monitor .screen img { border-radius: 6px; }
+.monitor::before { content: ""; order: 2; width: 92px; height: 24px; background: linear-gradient(oklch(15% 0.01 40), oklch(27% 0.012 40)); }
+.monitor::after { content: ""; order: 3; width: 190px; height: 6px; border-radius: 4px 4px 0 0; background: oklch(24% 0.012 40); box-shadow: inset 0 1px 0 oklch(42% 0.012 40), 0 5px 7px -3px oklch(var(--shade) / 0.6); }
+.laptop .screen { width: 90%; padding: 6px 6px 8px; border-radius: 11px 11px 0 0; } .laptop .screen img { border-radius: 6px 6px 2px 2px; }
+.laptop::after { content: ""; width: 100%; height: 11px; border-radius: 2px 2px 9px 9px; background: linear-gradient(oklch(38% 0.012 40), oklch(22% 0.012 40)); box-shadow: 0 5px 7px -3px oklch(var(--shade) / 0.6); }
+.monitor + .phone { margin-left: -34px; }
+.laptop + .phone { margin-left: -58px; }
+
+/* automations close the section: a chat with one agent, in front of the workflow of another */
+.auto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; margin-top: var(--space-2xl); }
+.auto .shelf__text { position: relative; padding: 0; }
+.auto__pic { margin: 0; display: grid; align-items: center; }
+.auto__pic > * { grid-area: 1 / 1; }
+.auto__flow { margin-left: 76px; padding: var(--space-lg) var(--space-lg) var(--space-lg) 96px; }
+.auto__flow img { display: block; width: 100%; height: auto; }
+.auto__pic .phone { position: relative; width: 150px; padding: 5px; }
+@media (max-width: 80rem) and (min-width: 64.0625rem) { .shelf__set { min-height: 330px; } .shelf__set .phone { width: 138px; } .shelf:nth-child(odd) .shelf__set { padding-right: var(--space-lg); } .auto__pic .phone { width: 124px; } }
+.products__note { margin-top: var(--space-lg); font-size: var(--text-xs); color: var(--color-muted); }
 
 /* ---------- craft ---------- */
 .craft { padding-block: var(--section-gap-s) var(--section-gap); }
@@ -324,8 +331,8 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 .feature__link { justify-self: start; margin-top: var(--space-xs); }
 
 /* GymDesk case: phones on the desk, stat row, incident ledger */
-.phone { margin: 0; width: 100%; max-width: 280px; padding: 7px; border-radius: 38px; background: oklch(17% 0.01 40); box-shadow: inset 0 0 0 1.5px oklch(32% 0.012 40), 0 0 0 0.5px oklch(var(--shade) / 0.4), 14px 18px 30px -14px oklch(var(--shade) / 0.55); }
-.phone img { display: block; width: 100%; height: auto; border-radius: 31px; }
+.phone { margin: 0; width: 100%; max-width: 280px; padding: 7px; border-radius: 13.6% / 6%; background: oklch(17% 0.01 40); box-shadow: inset 0 0 0 1.5px oklch(32% 0.012 40), 0 0 0 0.5px oklch(var(--shade) / 0.4), 14px 18px 30px -14px oklch(var(--shade) / 0.55); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 11.7% / 5.05%; } /* corners are a share of the phone, and every screen has a status bar (docs/tools/phone-screens.mjs), so content is never cut */
 .phone--tilt-l { transform: rotate(-3deg); }
 .phone--tilt-r { transform: rotate(2.5deg); }
 .case-hero__phones { position: relative; border-radius: var(--radius-card); min-height: 600px; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; justify-items: center; padding: var(--space-2xl) var(--space-xl); }
@@ -354,8 +361,7 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 @media (max-width: 40rem) {
   .case-hero__phones, .phone-pair { gap: var(--space-sm); }
   .case-hero__phones { padding-inline: var(--space-sm); }
-  .phone { padding: 5px; border-radius: 28px; }
-  .phone img { border-radius: 23px; }
+  .phone { padding: 5px; }
   .stats dd { font-size: var(--text-2xl); }
   .incidents { padding: var(--space-lg); }
 }
@@ -417,8 +423,7 @@ a:hover { text-decoration-color: var(--color-accent-2); }
 
 /* GymDesk feature: phone screens in place of the desktop dashboard */
 .feature__phones { grid-column: 1 / -1; grid-row: 1; display: flex; justify-content: center; align-items: flex-start; gap: var(--space-md); flex-wrap: wrap; }
-.feature__phones .phone { flex: 1 1 0; max-width: 200px; padding: 5px; border-radius: 30px; }
-.feature__phones .phone img { border-radius: 25px; }
+.feature__phones .phone { flex: 1 1 0; max-width: 200px; padding: 5px; }
 .feature__phones .phone:nth-child(2) { margin-top: calc(var(--space-xl) * -0.5); position: relative; z-index: var(--z-base); }
 .feature__phones .phone--tilt-l, .feature__phones .phone--tilt-r { margin-top: var(--space-lg); }
 .feature__caption { flex-basis: 100%; text-align: center; font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-xs); }
@@ -445,3 +450,47 @@ html { scroll-padding-top: 88px; }
 .store__phone img { border-radius: 20px; }
 .store__link { justify-self: start; }
 @media (max-width: 40rem) { .facts--ideas > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } .store__phone { width: 32%; border-radius: 17px; } .store__phone img { border-radius: 14px; } }
+
+/* a computer screen, cousin of .phone, for products people use on a desktop */
+.screen { margin: 0; padding: 7px; border-radius: 14px; background: oklch(17% 0.01 40); box-shadow: inset 0 0 0 1.5px oklch(32% 0.012 40), 0 0 0 0.5px oklch(var(--shade) / 0.4), 14px 18px 30px -14px oklch(var(--shade) / 0.5); }
+.screen img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.showcase { position: relative; border-radius: var(--radius-card); padding: var(--space-2xl) 13% var(--space-2xl) var(--space-2xl); }
+.showcase__phone { position: absolute; right: var(--space-2xl); bottom: var(--space-xl); width: 19%; max-width: 250px; }
+.case-sec__grid .kicker { margin-bottom: var(--space-sm); }
+@media (max-width: 60rem) {
+  .showcase { padding: var(--space-lg) 10% var(--space-xl) var(--space-lg); }
+  .showcase__phone { right: var(--space-lg); bottom: var(--space-md); }
+}
+@media (max-width: 40rem) {
+  .screen { padding: 4px; border-radius: 9px; } .screen img { border-radius: 6px; }
+  .showcase { padding: var(--space-md) var(--space-md) 34%; }
+  .showcase__phone { width: 34%; }
+}
+
+@media (max-width: 64rem) {
+  .shelves { grid-template-columns: minmax(0, 1fr); }
+  .shelf:nth-child(n) .shelf__board { border-radius: 3px; }
+  .shelf:nth-child(even) .shelf__text { padding-left: 0; }
+  .shelf__set { min-height: 0; }
+  .shelf__text { padding-top: var(--space-lg); }
+  .auto { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); margin-top: var(--space-2xl); }
+  .auto__pic { order: -1; }
+}
+@media (max-width: 40rem) {
+  .shelves { row-gap: var(--space-2xl); }
+  .shelf__set .phone { width: 128px; padding: 4px; }
+  .shelf__set .phone + .phone { margin-left: var(--space-lg); }
+  .monitor { width: 80%; } .laptop { width: 82%; }
+  .shelf__set .monitor + .phone, .shelf__set .laptop + .phone { width: 92px; padding: 3px; margin-left: -34px; }
+  .monitor .screen, .laptop .screen { padding: 4px; border-radius: 8px; } .laptop .screen { border-radius: 8px 8px 0 0; }
+  .monitor::before { width: 56px; height: 16px; } .monitor::after { width: 112px; height: 5px; } .laptop::after { height: 8px; }
+  .auto__flow { margin-left: 44px; padding: var(--space-xl) var(--space-sm) var(--space-xl) 64px; } .auto__pic .phone { width: 96px; padding: 3px; }
+}
+
+/* two pictures side by side, each with its own words under it */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--gap-columns); }
+.pair__stage { border-radius: var(--radius-card); padding: var(--space-xl); margin-bottom: var(--space-lg); }
+.pair h3 { font-size: var(--text-xl); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: var(--space-xs); }
+.pair p { color: var(--color-ink-2); max-width: 58ch; }
+.case-sec__more { margin-top: var(--space-xl); }
+@media (max-width: 40rem) { .pair { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); margin-top: var(--space-xl); } .pair__stage { padding: var(--space-md); margin-bottom: var(--space-md); } }

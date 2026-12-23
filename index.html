@@ -27,7 +27,7 @@
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"></noscript>
   <link rel="stylesheet" href="tokens.css?v=20261210e">
   <link rel="stylesheet" href="base.css?v=20261210e">
-  <link rel="stylesheet" href="site-20261223a.css">
+  <link rel="stylesheet" href="site-20261223c.css">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -153,60 +153,80 @@
           </div>
         </article>
 
-        <!-- The other products, two cards to a row. -->
-        <ul class="products">
-          <li class="product">
-            <figure class="product__stage desk product__stage--screen"><div class="screen"><img src="img/lo-desk-today.webp" width="1680" height="1050" loading="lazy" alt="LifeOS on a computer screen: the day’s three things and habits on the left, the planned day beside what really happened on the right."></div></figure>
-            <div class="product__text">
+        <!-- The other products, each standing on the device it is used on. -->
+        <ul class="shelves">
+          <li class="shelf">
+            <div>
+              <figure class="shelf__set"><div class="monitor"><div class="screen"><img src="img/lo-desk-today.webp" width="1680" height="1050" loading="lazy" alt="LifeOS on a monitor: the day’s three things and habits on the left, the planned day beside what really happened on the right."></div></div><div class="phone"><img src="img/lo-app-today.webp" width="780" height="1808" loading="lazy" alt="The same day in LifeOS on a phone."></div></figure>
+              <div class="shelf__board"></div>
+            </div>
+            <div class="shelf__text">
               <h3>LifeOS</h3>
-              <p class="product__what">Allows three things a day, shows where the time really went, and lets my AI agent call me out on it.</p>
-              <div class="product__foot">
-                <p class="product__stand">On my second monitor all day. In beta with friends.</p>
-                <a class="btn btn--card" href="lifeos/">Read the case study<span class="visually-hidden">: LifeOS</span></a>
+              <p class="shelf__what">Allows three things a day, shows where the time really went, and lets my AI agent call me out on it.</p>
+              <div class="shelf__foot">
+                <a class="textlink" href="lifeos/">Read the case study<span class="visually-hidden">: LifeOS</span></a>
+                <p class="shelf__stand">On my second monitor all day</p>
               </div>
             </div>
           </li>
-          <li class="product">
-            <figure class="product__stage desk"><div class="phone"><img src="img/gt-app-log.webp" width="780" height="1765" loading="lazy" alt="Gym Tracker during a workout: sets logged with weight and reps."></div><div class="phone"><img src="img/gt-app-record.webp" width="780" height="1765" loading="lazy" alt="Gym Tracker marking the last set as a new record."></div></figure>
-            <div class="product__text">
+          <li class="shelf">
+            <div>
+              <figure class="shelf__set"><div class="phone"><img src="img/gt-app-log.webp" width="780" height="1765" loading="lazy" alt="Gym Tracker during a workout: sets logged with weight and reps."></div><div class="phone"><img src="img/gt-app-today.webp" width="780" height="1765" loading="lazy" alt="Gym Tracker’s Today screen, with the next workout planned."></div></figure>
+              <div class="shelf__board"></div>
+            </div>
+            <div class="shelf__text">
               <h3>Gym Tracker</h3>
-              <p class="product__what">Logs a set in one tap and remembers last time, so the lifter decides when to add weight.</p>
-              <div class="product__foot">
-                <p class="product__stand">Used daily, by me and three lifters</p>
-                <a class="btn btn--card" href="gymtracker/">Read the case study<span class="visually-hidden">: Gym Tracker</span></a>
+              <p class="shelf__what">Logs a set in one tap and remembers last time, so the lifter decides when to add weight.</p>
+              <div class="shelf__foot">
+                <a class="textlink" href="gymtracker/">Read the case study<span class="visually-hidden">: Gym Tracker</span></a>
+                <p class="shelf__stand">Used daily, by me and three lifters</p>
               </div>
             </div>
           </li>
-          <li class="product">
-            <figure class="product__stage desk"><div class="phone"><img src="img/so-app-dashboard.webp" width="780" height="1808" loading="lazy" alt="The shop app’s dashboard: sales, profit, money owed by customers and stock value."></div><div class="phone"><img src="img/so-app-shelf.webp" width="780" height="1808" loading="lazy" alt="The shop app’s sell screen: products as a shelf of photos with prices."></div></figure>
-            <div class="product__text">
+          <li class="shelf">
+            <div>
+              <figure class="shelf__set"><div class="laptop"><div class="screen"><img src="img/store-desk-home.webp" width="1680" height="945" loading="lazy" alt="The Daily F&amp;N website in dark mode on a laptop: Genuine supplements, delivered to your door, beside shelves of products."></div></div><div class="phone"><img src="img/so-app-dashboard.webp" width="780" height="1808" loading="lazy" alt="The owner’s app: sales, profit, money owed by customers and stock value."></div></figure>
+              <div class="shelf__board"></div>
+            </div>
+            <div class="shelf__text">
               <h3>Daily F&amp;N Store</h3>
-              <p class="product__what">Runs a supplement shop from the owner’s phone: sales, stock, suppliers, who owes what, and the real profit.</p>
-              <div class="product__foot">
-                <p class="product__stand">In use at the shop since September 2026</p>
-                <a class="btn btn--card" href="daily-fn-store/">Read the case study<span class="visually-hidden">: Daily F&amp;N Store</span></a>
+              <p class="shelf__what">Runs a supplement shop from the owner’s phone, from the first sale to the real profit. I designed its website too.</p>
+              <div class="shelf__foot">
+                <a class="textlink" href="daily-fn-store/">Read the case study<span class="visually-hidden">: Daily F&amp;N Store</span></a>
+                <p class="shelf__stand">In use at the shop since September 2026</p>
               </div>
             </div>
           </li>
-          <li class="product">
-            <figure class="product__stage desk"><div class="phone"><img src="img/sw-app-home.webp" width="780" height="1808" loading="lazy" alt="Samin Wealth home screen: what each place holds now."></div><div class="phone"><img src="img/sw-app-flow.webp" width="780" height="1808" loading="lazy" alt="Samin Wealth cash flow: money in and out this month."></div></figure>
-            <div class="product__text">
+          <li class="shelf">
+            <div>
+              <figure class="shelf__set"><div class="phone"><img src="img/sw-app-home.webp" width="780" height="1808" loading="lazy" alt="Samin Wealth home screen: what each place holds now."></div><div class="phone"><img src="img/sw-app-flow.webp" width="780" height="1808" loading="lazy" alt="Samin Wealth cash flow: money in and out this month."></div></figure>
+              <div class="shelf__board"></div>
+            </div>
+            <div class="shelf__text">
               <h3>Samin Wealth</h3>
-              <p class="product__what">A record of my own money: where it is, who paid me and where it went. AI reads it, I decide.</p>
-              <div class="product__foot">
-                <p class="product__stand">In use, by me</p>
-                <a class="btn btn--card" href="saminwealth/">Read the case study<span class="visually-hidden">: Samin Wealth</span></a>
+              <p class="shelf__what">A record of my own money: where it is, who paid me and where it went. AI reads it, I decide.</p>
+              <div class="shelf__foot">
+                <a class="textlink" href="saminwealth/">Read the case study<span class="visually-hidden">: Samin Wealth</span></a>
+                <p class="shelf__stand">In use, by me</p>
               </div>
             </div>
           </li>
         </ul>
-        <p class="products__note">All screens show sample data.</p>
 
-        <div class="also">
-          <h3>Automations</h3>
-          <p class="also__what">AI agents, a RAG system, lead capture and follow-ups, built in n8n with tools like WhatsApp, Supabase and HubSpot.</p>
-          <p><a class="textlink" href="automations/">See the workflows</a></p>
-        </div>
+        <article class="auto">
+          <div class="shelf__text">
+            <h3>Automations</h3>
+            <p class="shelf__what">Restaurant agents that answer customers on Telegram and WhatsApp, a RAG system, lead capture and follow-ups, all built in n8n.</p>
+            <div class="shelf__foot">
+              <a class="textlink" href="automations/">See the workflows</a>
+            </div>
+          </div>
+          <figure class="auto__pic">
+            <div class="auto__flow stock"><img src="img/auto-flow-restaurant.webp" width="2200" height="929" loading="lazy" alt="n8n workflow for a restaurant agent on WhatsApp: text, voice notes and photos go to one AI agent that can send the menu, save bookings and look up answers."></div>
+            <div class="phone"><img src="img/auto-poster-restaurant.webp" width="540" height="1200" loading="lazy" alt="A customer asking a demo restaurant’s agent about gluten-free food and today’s special."></div>
+          </figure>
+        </article>
+        <p class="products__note">All screens show sample data.</p>
       </div>
     </section>
 
