@@ -85,6 +85,17 @@
       </div>
     </section>
 
+    <!-- The film from the home page. The resume links straight here (#film). -->
+    <section id="film" class="container" aria-label="GymDesk OS product film" style="padding-bottom: var(--space-xl); scroll-margin-top: var(--space-lg)">
+        <div class="film">
+          <video controls playsinline preload="none" width="1920" height="1080" poster="../img/gymdesk-film.webp" aria-label="GymDesk OS product film, 1 minute 6 seconds, with captions">
+            <source src="gymdeskos-demo.mp4" type="video/mp4" media="(max-width: 40rem)">
+            <source src="gymdeskos-demo-1080.mp4" type="video/mp4">
+          </video>
+          <button class="film__play" type="button" aria-label="Play video: the GymDesk OS film, 1 minute 6 seconds" hidden><span class="film__button"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg><span>Play<span class="film__more"> video</span></span><span class="film__time">1:06</span></span></button>
+        </div>
+    </section>
+
     <!-- The whole story in five lines, for skimmers; each line jumps to its section. -->
     <nav class="short" aria-labelledby="short-title">
       <div class="container">
@@ -336,6 +347,7 @@
   </footer>
   <script src="../clock.js" defer></script>
   <script src="../email.js" defer></script>
+  <script src="../film.js" defer></script>
   <script src="../js/analytics.js" defer></script>
 </body>
 </html>
