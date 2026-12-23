@@ -27,7 +27,7 @@
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"></noscript>
   <link rel="stylesheet" href="tokens.css?v=20261210e">
   <link rel="stylesheet" href="base.css?v=20261210e">
-  <link rel="stylesheet" href="site-20261223d.css">
+  <link rel="stylesheet" href="site-20261223e.css">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -121,32 +121,36 @@
           <p>A business I built and run, and the products I’ve built along the way.</p>
         </div>
 
-        <article class="feature">
-          <div class="feature__desk desk">
-            <div class="feature__phones">
-              <figure class="phone phone--tilt-l"><img src="img/gd-app-members.webp" width="780" height="1808" loading="lazy" alt="GymDesk OS members list on a phone: each member shows a green Paid mark or a Collect Fee button."></figure>
-              <figure class="phone"><img src="img/gd-app-dashboard.webp" width="780" height="1808" loading="lazy" alt="GymDesk OS owner dashboard on a phone: monthly revenue 138,200 TK, 128 active members, 30 unpaid members, and an alert that 3 members were turned away at the door today."></figure>
-              <figure class="phone phone--tilt-r"><img src="img/gd-app-door.webp" width="780" height="1808" loading="lazy" alt="GymDesk OS door log on a phone: 37 members entered today, 3 were denied, each scan listed by time."></figure>
-            </div>
-            <blockquote class="letter stock">
-              <p>“I should have started using the system much earlier.”</p>
-              <footer>Sadik Khan, owner, Muscle Freaks Gym</footer>
-            </blockquote>
+        <article class="lead-work">
+          <div class="film">
+            <video controls playsinline preload="none" width="1920" height="1080" poster="img/gymdesk-film.webp" aria-label="GymDesk OS product film, 1 minute 6 seconds, with captions">
+              <source src="gymdesk/gymdeskos-demo.mp4" type="video/mp4" media="(max-width: 40rem)">
+              <source src="gymdesk/gymdeskos-demo-1080.mp4" type="video/mp4">
+            </video>
+            <button class="film__play" type="button" aria-label="Play the GymDesk OS film, 1 minute 6 seconds" hidden><span class="film__pill"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg><span class="film__time">1:06</span></span></button>
           </div>
-          <div class="feature__text">
-            <div class="brand">
-              <img class="brand__logo" src="img/gymdesk-logo.webp" width="160" height="160" loading="lazy" alt="GymDesk OS logo">
-              <h3>GymDesk OS</h3>
+          <div class="lead-work__text">
+            <div>
+              <div class="brand">
+                <img class="brand__logo" src="img/gymdesk-logo.webp" width="160" height="160" loading="lazy" alt="GymDesk OS logo">
+                <h3>GymDesk OS</h3>
+              </div>
+              <p class="lead-work__what">Runs a gym from the owner’s phone: members, payments, door access, expenses and profit. It started inside one gym, where I learned how the business really works before I designed a screen. Five gyms now pay for it.</p>
+              <blockquote class="letter stock">
+                <p>“I should have started using the system much earlier.”</p>
+                <footer>Sadik Khan, owner, Muscle Freaks Gym</footer>
+              </blockquote>
             </div>
-            <p>Runs a gym from the owner’s phone: members, payments, door access, expenses and profit. It started inside one gym, where I learned how the business really works before I designed a screen. Five gyms now pay for it.</p>
-            <dl class="facts">
+            <div>
+              <dl class="facts">
               <div><dt>Product</dt><dd>Built solo, with AI coding agents</dd></div>
               <div><dt>Sales</dt><dd>Cold calls and gym visits. I set the price and closed every owner myself.</dd></div>
               <div><dt>Rollout</dt><dd>Door installs on site, staff training, ongoing support</dd></div>
             </dl>
-            <div class="feature__links">
+              <div class="feature__links">
               <a class="btn btn--card" href="gymdesk/">Read the GymDesk case study</a>
               <a class="textlink" href="https://www.gymdeskos.com/welcome" target="_blank" rel="noopener">Visit gymdeskos.com<svg class="icon icon--sm" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></a>
+            </div>
             </div>
           </div>
         </article>
@@ -178,7 +182,7 @@
             </div>
           </li>
           <li class="shelf">
-              <figure class="shelf__set"><div class="laptop"><div class="screen"><img src="img/store-desk-home.webp" width="1680" height="945" loading="lazy" alt="The Daily F&amp;N website in dark mode on a laptop: Genuine supplements, delivered to your door, beside shelves of products."></div></div><div class="phone"><img src="img/so-app-dashboard.webp" width="780" height="1808" loading="lazy" alt="The owner’s app: sales, profit, money owed by customers and stock value."></div></figure>
+              <figure class="shelf__set"><div class="monitor monitor--wide"><div class="screen"><img src="img/store-desk-home.webp" width="1680" height="945" loading="lazy" alt="The Daily F&amp;N website in dark mode on a desktop monitor: Genuine supplements, delivered to your door, beside shelves of products."></div></div><div class="phone"><img src="img/so-app-dashboard.webp" width="780" height="1808" loading="lazy" alt="The owner’s app: sales, profit, money owed by customers and stock value."></div></figure>
               <div class="shelf__board"></div>
             <div class="shelf__text">
               <h3>Daily F&amp;N Store</h3>
@@ -317,6 +321,7 @@
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
   <script src="clock.js" defer></script>
   <script src="email.js" defer></script>
+  <script src="film.js" defer></script>
   <!-- PostHog analytics: ?ref= tagging and ?notrack are explained at the top of js/analytics.js -->
   <script src="js/analytics.js" defer></script>
 </body>
